@@ -1,4 +1,4 @@
-A summary of the supported assertions of snapd.
+The following assertions are currently supported:
 
 ## account
 
