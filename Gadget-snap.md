@@ -6,7 +6,20 @@ For example, the brand may know that the device is actually a special VM to be u
 
 Canonical publishes some reference gadget snaps as well as gadget snaps for main Canonical models such as official Ubuntu Core VMs on various certified public clouds, as well as general purpose computing images for popular physical devices like the 64-bit x86 PC and Raspberry Pi 2 and 3.
 
-# Defining a gadget snap
+# Setup files
+
+In additional to traditional snap metadata, the gadget snap also holds some setup files fundamental to the initialization and lifecycle of the device:
+
+- `meta/snap.yaml` - Traditional snap details, with `type: gadget` explicitly defined.
+- `meta/gadget.yaml` - Gadget-specific information. See below.
+- `grub.conf` - Required grub configuration when using this bootloader
+- `u-boot.conf` - Required u-boot configuration when using this bootloader
+- `cloud.conf` - Optional cloud-init configuration; cloud-init is disabled if missing.
+
+Sample configuration files may be found in the reference gadget snaps.
+
+
+# gadget.yaml
 
 <!---
 Source: https://github.com/CanonicalLtd/ubuntu-image/blob/master/docs/gadget-yaml.rst
@@ -14,7 +27,9 @@ Source: https://github.com/CanonicalLtd/ubuntu-image/blob/master/docs/gadget-yam
 Source should probably be removed once this is completed.
 -->
 
-The gadget snap has a `meta/snap.yaml` which may have the same metadata as application snaps, but must be defined with `type: gadget` explicitly. It must also hold an additional `meta/gadget.yaml` file with the following content:
+The `meta/gadget.yaml` file contains the basic metadata for gadget-specific functionality, including a detailed specification of which structure items composed an image. The latter is used both by snapd and by ubuntu-image when creating images for these devices.
+
+The following specification defines what is supported in `gadget.yaml`:
 
 ```
 # Default configuration options for the defined snaps, applied on installation.
@@ -98,17 +113,6 @@ volumes:
               offset-write: (see respective item above)
               size: <bytes> | <bytes/2^20>M | <bytes/2^30>G
 ```
-
-# Configuration files
-
-The gadget snap also contains at its root directory some configuration
-files fundamental to the initialization and lifecycle of the device
-
-- `grub.conf` - required grub configuration when using this bootloader
-- `u-boot.conf` - required u-boot configuration when using this bootloader
-- `cloud.conf` - optional cloud-init configuration; cloud-init is missing
-
-Sample configuration files may be found in the reference gadget snaps.
 
 <a name="prepare-device"/>
 # The prepare-device hook
