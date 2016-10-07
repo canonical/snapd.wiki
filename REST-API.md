@@ -1,7 +1,3 @@
-# Snappy Ubuntu Core REST API
-
-Version: v2pre0
-
 ## Versioning
 
 As the API evolves, some changes are deemed backwards-compatible (such
