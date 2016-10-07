@@ -2,8 +2,8 @@
 
 **[[Home]]**  
 
-#### [[Basics]]  
-#### [[Configuration]]  
+##### **[[Basics]]**  
+##### **[[Configuration]]**  
 **[[Snap format]]**  
 **[[Gadget snap]]**  
 **[[Kernel snap]]**  
