@@ -59,33 +59,46 @@ volumes:
             # GPT unique partition id, unsupported on MBR volumes.
             id: <id>
 
-            # Required type of structure. May be specified as a two-hex-digit MBR partition type,
-            # a GPT partition type GUID, or both comma-separated for hybrid schemas. It may also
-            # be "mbr" for the Master Boot Record of a disk (maximum size of 446 bytes).
+            # Required type of structure. May be specified as a two-hex-digit
+            # MBR partition type, a GPT partition type GUID, or both for hybrid
+            # schemas. It may also be "mbr" for the Master Boot Record of a disk.
             type: <mbr type> | <gpt guid> | <mbr type>,<gpt guide> | mbr
 
-            # Required size of the structure.
-            offset: <bytes> | <bytes/2^20>M | <bytes/2^30>G
+            # Required size of the structure. Maximum of 446 for the "mbr" type.
+            size: <bytes> | <bytes/2^20>M | <bytes/2^30>G
 
             # The offset from the beginning of the image. Defaults to right after
             # prior structure item.
             offset: <bytes> | <bytes/2^20>M | <bytes/2^30>G
 
-            # Optional location in which the offset of this structure is written into.
-            # It may be specified relative to another structure item, and is written
-            # in LBA48 pointer format (32-bit little-endian with index of disk sector).
-            offset-write: [<name>+]<bytes> | [<name>+]<bytes/2^20>M | [<name>+]<bytes/2^30>G
+            # Optional location in which the offset of this structure is written
+            # into. It may be specified relative to another structure item, and
+            # is written in LBA48 pointer format (32-bit little-endian with index
+            # of disk sector).
+            offset-write: [<name>+]<bytes> |
+                          [<name>+]<bytes/2^20>M |
+                          [<name>+]<bytes/2^30>G
 
-            # Filesystem type for structure item. Defaults to none.
-            filesystem: none | vfat | ext4
+            filesystem: none | vfat | ext4  # Defaults to none.
+            filesystem-label: <label>       # Defaults to structure item name.
 
-            # Filesystem label, defaults to structure item name.
-            filesystem-label: <label>
+            # Content to be copied from gadget snap into the structure. This
+            # field takes a list of one of the following formats:
+            content:
 
+                # Copy source (relative to gadget base directory) into filesystem
+                # at target (relative to root). Directories must end in a slash.
+                - source: <filename> | <dir>/
+                  target: <filename> | <dir>/
 
-
-            
-            
+                # Dump image (relative to gadget base directory) of the raw data
+                # as-is into the structure at offset. If offset is omitted it
+                # defaults to right after prior content item. If size is omitted,
+                # defaults to size of contained data.
+                - image: <filename>
+                  offset: <bytes> | <bytes/2^20>M | <bytes/2^30>G
+                  offset-write: (see respective item above)
+                  size: <bytes> | <bytes/2^20>M | <bytes/2^30>G
 ```
 
 # Bootloader configuration
