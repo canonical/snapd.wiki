@@ -8,8 +8,6 @@ Canonical publishes some reference gadget snaps as well as gadget snaps for main
 
 # Defining a gadget snap
 
-A list of one or more layouts that must be present in this volume, their properties and content. In general all of the content of the image is either pre-computed as a part of the gadget snap or must be assembled as a file system from the content provided by the gadget snap.
-
 <!---
 Source: https://github.com/CanonicalLtd/ubuntu-image/blob/master/docs/gadget-yaml.rst
 
