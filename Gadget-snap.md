@@ -8,6 +8,8 @@ Canonical publishes some reference gadget snaps as well as gadget snaps for main
 
 # Defining a gadget snap
 
+A list of one or more layouts that must be present in this volume, their properties and content. In general all of the content of the image is either pre-computed as a part of the gadget snap or must be assembled as a file system from the content provided by the gadget snap.
+
 <!---
 Source: https://github.com/CanonicalLtd/ubuntu-image/blob/master/docs/gadget-yaml.rst
 
@@ -17,9 +19,9 @@ Source should probably be removed once this is completed.
 The gadget snap has a `meta/snap.yaml` which may have the same metadata as application snaps, but must be defined with `type: gadget` explicitly. It must also hold an additional `meta/gadget.yaml` file with the following content:
 
 ```
-# Default configuration options for other snaps, applied on installation.
+# Default configuration options for the defined snaps, applied on installation.
 defaults:
-    <snap-id>:
+    <snap id>:
         <key>: <value>
 
 # If device-tree is specified, `dtbs/<filename>` must exist in kernel or
@@ -28,15 +30,62 @@ defaults:
 device-tree: <filename>
 device-tree-origin: kernel
 
-
 # Volumes defining the structure and content for the images to be written
-# into one ore more block devices of the gadget device.
+# into one ore more block devices of the gadget device. Each volume in
+# in the structure represents a different image for a "disk" in the device.
 volumes:
-    <volume-id>:
+
+    # Name of volume and image file generated. Must be formed by [a-z-]+.
+    <volume name>:
+
+        # 2-digit hex code for MBR disk ID or GUID for GPT disk id.
+        id: <id>
+                  
+        # Bootloader in the volume. Required in at least one volume.
         bootloader: grub | u-boot
-        (WRITE ME)
+
+        # Which partitioning schema to use. Defaults to gpt.
+        schema: mbr | gpt | mbr,gpt
+
+        # Layout of what goes into the volume, their properties and content.
         structure:
-            (WRITE ME)
+          - # Structure is a list of items.
+
+            # Optional structure item name. There's an implementation-specific
+            # constraint on the maximum length. The maximum length of a
+            # partition name for GPT is 36 characters in the UTF-16 character set.
+            name: <name>
+
+            # GPT unique partition id, unsupported on MBR volumes.
+            id: <id>
+
+            # Required type of structure. May be specified as a two-hex-digit MBR partition type,
+            # a GPT partition type GUID, or both comma-separated for hybrid schemas. It may also
+            # be "mbr" for the Master Boot Record of a disk (maximum size of 446 bytes).
+            type: <mbr type> | <gpt guid> | <mbr type>,<gpt guide> | mbr
+
+            # Required size of the structure.
+            offset: <bytes> | <bytes/2^20>M | <bytes/2^30>G
+
+            # The offset from the beginning of the image. Defaults to right after
+            # prior structure item.
+            offset: <bytes> | <bytes/2^20>M | <bytes/2^30>G
+
+            # Optional location in which the offset of this structure is written into.
+            # It may be specified relative to another structure item, and is written
+            # in LBA48 pointer format (32-bit little-endian with index of disk sector).
+            offset-write: [<name>+]<bytes> | [<name>+]<bytes/2^20>M | [<name>+]<bytes/2^30>G
+
+            # Filesystem type for structure item. Defaults to none.
+            filesystem: none | vfat | ext4
+
+            # Filesystem label, defaults to structure item name.
+            filesystem-label: <label>
+
+
+
+            
+            
 ```
 
 # Bootloader configuration
