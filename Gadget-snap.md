@@ -1,3 +1,13 @@
+# Contents
+
+<!--- These entries need two spaces at the end of line to be properly formatted. -->
+
+[Introduction](#intro)  
+[Setup files](#setup)  
+[gadget.yaml](#gadget.yaml)  
+[prepare-device hook](#prepare-device)  
+
+<a name="intro">
 # Introduction
 
 The _gadget_ snap is responsible for defining and manipulating the system properties which are specific to one or more devices that will usually look similar to one another from an implementation perspective. This snap must necessarily be produced and signed by the device brand, which is defined via the model assertion. The brand knows where and how that device will be used, and designs the gadget snap accordingly.
@@ -6,19 +16,20 @@ For example, the brand may know that the device is actually a special VM to be u
 
 Canonical publishes some reference gadget snaps as well as gadget snaps for main Canonical models such as official Ubuntu Core VMs on various certified public clouds, as well as general purpose computing images for popular physical devices like the 64-bit x86 PC and Raspberry Pi 2 and 3.
 
+<a name="setup">
 # Setup files
 
 In additional to traditional snap metadata, the gadget snap also holds some setup files fundamental to the initialization and lifecycle of the device:
 
 - `meta/snap.yaml` - Traditional snap details, with `type: gadget` explicitly defined.
 - `meta/gadget.yaml` - Gadget-specific information. See below.
-- `grub.conf` - Required grub configuration when using this bootloader
-- `u-boot.conf` - Required u-boot configuration when using this bootloader
+- `grub.conf` - Required grub configuration when using this bootloader.
+- `u-boot.conf` - Required u-boot configuration when using this bootloader.
 - `cloud.conf` - Optional cloud-init configuration; cloud-init is disabled if missing.
 
 Sample configuration files may be found in the reference gadget snaps.
 
-
+<a name="gadget.yaml">
 # gadget.yaml
 
 <!---
@@ -115,7 +126,7 @@ volumes:
 ```
 
 <a name="prepare-device"/>
-# The prepare-device hook
+# prepare-device hook
 
 The optional `prepare-device` hook will be called on the gadget at the
 start of the device initialization process, after the gadget snap has
