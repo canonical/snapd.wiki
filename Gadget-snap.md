@@ -101,19 +101,48 @@ volumes:
               size: <bytes> | <bytes/2^20>M | <bytes/2^30>G
 ```
 
-# Bootloader configuration
+# Configuration files
 
-The bootloader configuration is expected to be at the toplevel of the
-gadget snap. The filename must be either _grub.conf_ or _u-boot.conf_,
-depending on which bootloader was specified in the respective `gadget.yaml`
-field.
+The gadget snap also contains at its root directory some configuration
+files fundamental to the initialization and lifecycle of the device
 
-A cloud-init configuration may also be provided at the top level of the
-gadget snap as `cloud.conf`.
+- `grub.conf` - required grub configuration when using this bootloader
+- `u-boot.conf` - required u-boot configuration when using this bootloader
+- `cloud.conf` - optional cloud-init configuration; cloud-init is missing
 
 Sample configuration files may be found in the reference gadget snaps.
 
-
+<a name="prepare-device"/>
 # The prepare-device hook
 
-_WRITE ME_
+The optional `prepare-device` hook will be called on the gadget at the
+start of the device initialization process, after the gadget snap has
+been installed. The hook will also be called if this process is retried
+later from scratch in case of initialization failures.
+
+The device initialization process is for example responsible of setting
+the serial identification of the device through an exchange with a
+device service. The `prepare-device` hook can for example redirect this
+exchange and dynamically set options relevant to it.
+
+#### Example
+
+```bash
+#!/bin/sh
+
+# optionally set the url of the service
+snapctl set device-service.url="https://device-service"
+# set optional extra HTTP headers for requests to the service
+snapctl set device-service.headers='{"token": "TOKEN"}'
+
+# set an optional proposed serial identifier, depending on the service
+# this can end up being ignored;
+# this might need to be obtained dynamically
+snapctl set registration.proposed-serial="DEVICE-SERIAL"
+
+# optionally pass details of the device as the body of registration request,
+# the body is text, typically YAML;
+# this might need to be obtained dynamically
+snapctl set registration.body='mac: "00:00:00:00:ff:00"'
+
+```
