@@ -1,3 +1,5 @@
+# Automatic refreshes
+
 Installed snaps are automatically refreshed a few times a day, assuming a different revision is available on the channel being tracked.
 
 More details about when it is to be triggered may be obtained via:
