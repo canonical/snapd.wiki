@@ -4,12 +4,12 @@
 
 **[[Basics]]**  
 **[[Configuration]]**  
+**[[Interfaces]]**  
 **[[Snap format]]**  
 **[[Gadget snap]]**  
 **[[Kernel snap]]**  
-**[[Interfaces]]**  
-**[[Assertions]]**  
 **[[Security]]**  
+**[[Assertions]]**  
 
 **[[REST API]]**  
 
