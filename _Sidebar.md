@@ -5,15 +5,15 @@
 **[[Basics]]**  
 **[[Configuration]]**  
 **[[Interfaces]]**  
+**[[Security]]**  
+**[[Assertions]]**  
 **[[Snap format]]**  
 **[[Gadget snap]]**  
 **[[Kernel snap]]**  
-**[[Security]]**  
-**[[Assertions]]**  
 
 **[[REST API]]**  
 
-**[[Development]]**  
 **[[Get in touch]]**  
+**[[Development]]**  
 
 **[snapcraft.io](http://snapcraft.io)**
