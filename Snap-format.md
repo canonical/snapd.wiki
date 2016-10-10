@@ -10,9 +10,17 @@
 <a name="intro">
 # Introduction
 
-A snap is a squashfs file carrying content and a bit of metadata that tells the system how to manipulate it. When installed the squashfs file is mounted read-only under `/snap/<snap name>/<revision>/`. This means fast and extremely predictable installations, with no left-overs and no way for the content to be mutated over traditional means. Either it's all installed and available as it was originally built, or it is not available at all.
+A snap is a squashfs file carrying content and a bit of metadata that tells the system how to manipulate it. When installed the squashfs file is mounted read-only under
 
-Applications declared in the snap become commands under `/snap/bin/<snap name>[.<app name>]`, with the suffix omitted if `<app name>` matches `<snap name>`. That file is not the actual application, though, but rather a command that will trigger the real application to be run under the proper isolation and confinement rules, as specified via the snap metadata and the choices made via the local system configuration.
+  * `/snap/<snap name>/<revision>/`
+
+This means fast and extremely predictable installations, with no leftovers and no way for the content to be mutated over traditional means. Either it's all installed and available as originally built, or it is not available at all.
+
+Applications declared in the snap become commands at
+
+  * `/snap/bin/<snap name>[.<app name>]`
+
+The suffix is omitted if `<app name>` matches `<snap name>`. That file is not the actual application, though, but rather a command that will trigger the real application to be run under the proper isolation and confinement rules, as specified via the snap metadata and the choices made via the local system configuration.
 
 <a name="files">
 # Setup files
