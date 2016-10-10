@@ -25,7 +25,7 @@ In additional to traditional snap metadata, the gadget snap also holds some setu
 - `meta/gadget.yaml` - Gadget-specific information. See below.
 - `grub.conf` - Required grub configuration when using this bootloader.
 - `u-boot.conf` - Required u-boot configuration when using this bootloader.
-- `cloud.conf` - Optional cloud-init configuration; cloud-init is disabled if missing.
+- `cloud.conf` - Optional [cloud-init](https://cloudinit.readthedocs.io/en/latest/) configuration; cloud-init is disabled if missing.
 
 Sample configuration files may be found in the reference gadget snaps.
 
@@ -52,7 +52,7 @@ defaults:
 # gadget snap (depends on origin) and `snap_device_tree_origin` and
 # and `snap_device_tree` are made available for u-boot and grub .
 device-tree: <filename>
-device-tree-origin: kernel
+device-tree-origin: kernel # Defaults to gadget.
 
 # Volumes defining the structure and content for the images to be written
 # into one ore more block devices of the gadget device. Each volume in
@@ -71,7 +71,7 @@ volumes:
     # Which partitioning schema to use. Defaults to gpt.
     schema: mbr | gpt | mbr,gpt
 
-    # Layout of what goes into the volume, their properties and content.
+    # Required layout of what goes into the volume.
     structure:
       - # Structure is a list of items.
 
@@ -80,7 +80,7 @@ volumes:
         # partition name for GPT is 36 characters in the UTF-16 character set.
         name: <name>
 
-        # GPT unique partition id, unsupported on MBR volumes.
+        # Optional GPT unique partition id, unsupported on MBR volumes.
         id: <id>
 
         # Required type of structure. May be specified as a two-hex-digit
@@ -95,10 +95,11 @@ volumes:
         # prior structure item.
         offset: <bytes> | <bytes/2^20>M | <bytes/2^30>G
 
-        # Optional location in which the offset of this structure is written
-        # into. It may be specified relative to another structure item, and
-        # is written in LBA48 pointer format (32-bit little-endian with index
-        # of disk sector).
+        # If given, the offset of this structure (in units of 512-byte
+        # sectors) is written to this position within the image in LBA48
+        # pointer format (32-bit little-endian).  This position may be
+        # specified as a byte-offset relative to the start of another named
+        # structure item.
         offset-write: [<name>+]<bytes> |
                       [<name>+]<bytes/2^20>M |
                       [<name>+]<bytes/2^30>G
