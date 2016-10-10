@@ -13,6 +13,7 @@
 
 **[[REST API]]**  
 
-**[[Contributing]]**  
+**[[Development]]**  
+**[[Get in touch]]**  
 
 **[snapcraft.io](http://snapcraft.io)**
