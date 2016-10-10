@@ -1,3 +1,46 @@
+# Contents
+
+<!--- These entries need two spaces at the end of line to be properly formatted. -->
+
+[Introduction](#intro)  
+[Setup files](#files)  
+[snap.yaml](#snap.yaml)  
+[Hooks](#hooks)  
+
+<a name="intro">
+# Introduction
+
+A snap is a squashfs file carrying content and a bit of metadata that tells the system how to manipulate it. When installed the squashfs file is mounted read-only under `/snap/<snap name>/<revision>/`. This means fast and extremely predictable installations, with no left-overs and no way for the content to be mutated over traditional means. Either it's all installed and available as it was originally built, or it is not available at all.
+
+Applications declared in the snap become commands under `/snap/bin/<snap name>[.<app name>]`, with the suffix omitted if `<app name>` matches `<snap name>`. That file is not the actual application, though, but rather a command that will trigger the real application to be run under the proper isolation and confinement rules, as specified via the snap metadata and the choices made via the local system configuration.
+
+<a name="files">
+# Setup files
+
+The following files control the behavior of a snap:
+
+- `meta/snap.yaml` - Basic snap details. See below.
+- `meta/hooks/` - Hooks called on specific events. See below.
+
+<a name="snap.yaml">
+# snap.yaml
+
+The `meta/snap.yaml` file contains the basic metadata and is a requirement for all snaps.
+
+The following specification defines what is supported inside it:
+
+```
+name: <name>
+
+```
+
+<a name="hooks"/>
+# Hooks
+
+
+----
+**PENDING CONTENT TO ORGANIZE:**
+
 # Package metadata
 
 This document describes the meta data of a snappy package. All files
