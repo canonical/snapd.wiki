@@ -12,11 +12,11 @@ In additional to traditional snap metadata, the kernel snap also holds some setu
 
 The current layout for a kernel snap is very simple:
 
-- `meta/snap.yaml` - Traditional snap details, with `type: kernel` explicitly defined.
-- `kernel.img` - The kernel image
-- `initrd.img` - The initrd image
-- `modules/<version>/` - Kernel modules; the version must match the one specified in `snap.yaml`.
+- `meta/snap.yaml` - Traditional snap details, with `type: kernel` explicitly defined
+- `kernel.img` - The actual kernel image
+- `initrd.img` - The respective initrd image
+- `modules/<version>/` - Kernel modules; version must match the one in `snap.yaml`
 - `firmware/` - Optional firmware files.
-- `dtbs/` - Optional binary device-tree files, when `device-tree-origin` is `kernel` in [gadget.yaml](Gadget-snap#gadget.yaml)
+- `dtbs/` - Optional binary device-tree files, if [gadget.yaml](Gadget-snap#gadget.yaml) states `device-tree-origin: kernel`
 
 Sample configuration files may be found in the reference gadget snaps.
