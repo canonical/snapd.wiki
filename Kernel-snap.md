@@ -15,7 +15,7 @@ The current layout for a kernel snap is very simple:
 - `meta/snap.yaml` - Traditional snap details, with `type: kernel` explicitly defined.
 - `kernel.img` - The kernel image
 - `initrd.img` - The initrd image
-- `modules/<version>/ - Kernel modules; the version must match the one specified in `snap.yaml`.
+- `modules/<version>/` - Kernel modules; the version must match the one specified in `snap.yaml`.
 - `firmware/` - Optional firmware files.
 - `dtbs/` - Optional binary device-tree files, when `device-tree-origin` is `kernel` in [gadget.yaml](Gadget-snap#gadget.yaml)
 
