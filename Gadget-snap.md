@@ -83,7 +83,7 @@ volumes:
         # for GPT is 36 characters in the UTF-16 character set. (optional)
         name: <name>
 
-        # GPT unique partition id, unsupported on MBR volumes. (optional)
+        # GPT unique partition id, disallowed on MBR volumes. (optional)
         id: <id>
 
         # Type of structure. May be specified as a two-hex-digit MBR partition
