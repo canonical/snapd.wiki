@@ -96,10 +96,11 @@ volumes:
         role: mbr | system-boot | system-data
 
         # Type of structure. May be specified as a two-hex-digit MBR partition
-        # type, a GPT partition type GUID, or both on hybrid schemas. (required)
+        # type, a GPT partition type GUID, or both on hybrid schemas.
+        # (required)
         type: <mbr type> | <gpt guid> | <mbr type>,<gpt guide>
 
-        # Size for structure item. Maximum of 446 for the "mbr" type. (required)
+        # Size for structure item. Maximum of 446 for the mbr role. (required)
         size: <bytes> | <bytes/2^20>M | <bytes/2^30>G
 
         # The offset from the beginning of the image. Defaults to right after
