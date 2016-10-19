@@ -43,7 +43,8 @@ The `meta/gadget.yaml` file contains the basic metadata for gadget-specific func
 The following specification defines what is supported in `gadget.yaml`:
 
 ```
-# Default configuration options for the defined snaps, applied on installation (optional).
+# Default configuration options for defined snaps, applied on installation.
+# (optional)
 defaults:
     <snap id>:
         <key>: <value>
@@ -58,16 +59,17 @@ device-tree-origin: kernel
 
 # Volumes defining the structure and content for the images to be written
 # into one ore more block devices of the gadget device. Each volume in
-# in the structure represents a different image for a "disk" in the device. (optional)
+# in the structure represents a different image for a "disk" in the device.
+# (optional)
 volumes:
 
-  # Name of volume and image file generated. Must be formed by [a-z-]+. (required)
+  # Name of volume and output image file. Must match [a-z-]+. (required)
   <volume name>:
 
     # 2-digit hex code for MBR disk ID or GUID for GPT disk id. (optional)
     id: <id>
                   
-    # Bootloader in the volume. Required in at least one volume. (required/optional)
+    # Bootloader in the volume. Required in one volume. (required/optional)
     bootloader: grub | u-boot
 
     # Which partitioning schema to use. Defaults to gpt. (optional)
@@ -86,10 +88,16 @@ volumes:
         # GPT unique partition id, disallowed on MBR volumes. (optional)
         id: <id>
 
+        # Role defines a special role for this item in the image. (optional)
+        # Must be either unset, or one of:
+        #   mbr - Master Boot Record of the image.
+        #   system-boot - Partition holding the boot assets.
+        #   system-data - Partition holding the main operating system data.
+        role: mbr | system-boot | system-data
+
         # Type of structure. May be specified as a two-hex-digit MBR partition
-        # type, a GPT partition type GUID, or both for hybrid schemas. It may
-        # also be "mbr" for the Master Boot Record of a disk. (required)
-        type: <mbr type> | <gpt guid> | <mbr type>,<gpt guide> | mbr
+        # type, a GPT partition type GUID, or both for hybrid schemas. (required)
+        type: <mbr type> | <gpt guid> | <mbr type>,<gpt guide>
 
         # Size for structure item. Maximum of 446 for the "mbr" type. (required)
         size: <bytes> | <bytes/2^20>M | <bytes/2^30>G
