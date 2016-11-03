@@ -43,6 +43,11 @@ The `meta/gadget.yaml` file contains the basic metadata for gadget-specific func
 The following specification defines what is supported in `gadget.yaml`:
 
 ```
+# Define the format of this file. The default and latest format is zero.
+# Clients reading this file must reject it the format is greater than
+# the supported one. (optional)
+format: <int>
+
 # Default configuration options for defined snaps, applied on installation.
 # (optional)
 defaults:
