@@ -121,6 +121,15 @@ webcams.
 
 * Auto-Connect: no
 
+### dcdbas-control
+
+Can interact with the Dell Systems Management Base Driver which provides
+a sysfs interface for systems management software such as Dell OpenManage
+to perform system management interrupts and host control actions (system
+power cycle or power off after OS shutdown) on certain Dell systems.
+
+* Auto-Connect: no
+
 ### gsettings
 
 Can access global gsettings of the user's session which gives privileged access
@@ -186,6 +195,12 @@ and media application. Recording not supported but will be in a future release.
 ### removable-media
 
 Can access files from removable media in /media and /run/media
+
+* Auto-Connect: no
+
+### shutdown
+
+Can control the system power state and rebooting, powering off or halting the system.
 
 * Auto-Connect: no
 
