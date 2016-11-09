@@ -37,7 +37,7 @@ when running the application.
 Under the hood, the application runner:
 
 * Sets up various environment variables:
-    * `HOME`: set to `SNAP_DATA` for daemons and `SNAP_USER_DATA` for user commands
+    * `HOME`: set to `SNAP_USER_DATA` for all commands
     * `SNAP`: read-only install directory
     * `SNAP_ARCH`: the architecture of device (eg, amd64, arm64, armhf, i386, etc)
     * `SNAP_DATA`: writable area for a particular revision of the snap
@@ -48,10 +48,9 @@ Under the hood, the application runner:
     * `SNAP_USER_DATA`: per-user writable area for a particular revision of the snap
     * `SNAP_USER_COMMON`: per-user writable area common across all revisions of the snap
     * `SNAP_VERSION`: snap version (from `snap.yaml`)
-    * `TMPDIR`: set to `/tmp`
 * When hardware is assigned to the snap, sets up a device cgroup with default
   devices (eg, /dev/null, /dev/urandom, etc) and any devices that are assigned
-  to this snap
+  to this snap. Hardware is assigned via interface connections.
 * Sets up a private mount namespace shared across all commands of the snap
 * Sets up a private /tmp using a per-snap private mount namespace and
   mounting a per-snap directory on /tmp
@@ -175,7 +174,8 @@ A seccomp violation will look something like:
 
     audit: type=1326 audit(1430766107.122:16): auid=1000 uid=1000 gid=1000 ses=15 pid=1491 comm="env" exe="/bin/bash" sig=31 arch=40000028 syscall=983045 compat=0 ip=0xb6fb0bd6 code=0x0
 
-The `syscall=983045` can be resolved with the `scmp\_sys\_resolver` command:
+The `syscall=983045` can be resolved by running the `scmp\_sys\_resolver` command
+on a system of the same architecture as the one with the seccomp violation:
 
     $ scmp_sys_resolver 983045
     set_tls
