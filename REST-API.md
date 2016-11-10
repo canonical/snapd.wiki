@@ -503,6 +503,13 @@ Sample result:
             "connections": [
                 {"snap": "keyboard-lights", "plug": "capslock-led"}
             ]
+        },
+        {
+            "snap":  "canonical-pi2",
+            "slot":  "port-0",
+            "interface":  "serial-port",
+            "label": "Serial Port 0",
+            "attrs": {"path": "/dev/ttyS0"}
         }
     ],
     "plugs": [
