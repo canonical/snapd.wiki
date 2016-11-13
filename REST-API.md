@@ -595,11 +595,18 @@ Generally the UUID of a background operation you are interested in.
 ```javascript
 {
     "snap-id": "2kkitQurgOkL3foImG4wDwn9CIANuHlt",
-    "snap-name": "moon-buggy",
     "price": 2.99,
     "currency": "USD"
 }
 ```
+
+#### Fields in input object
+
+ field      | Description
+------------|------------
+ `snap-id`  | id of the snap being purchased
+ `price`    | Amount to be paid
+ `currency` | The currency to be paid with as an ISO 4217 code
 
 #### Sample result:
 
