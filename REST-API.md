@@ -526,6 +526,17 @@ Sample result:
 }
 ```
 
+#### Fields for plugs / slots
+
+field            | description
+-----------------|------------
+`snap`           | The snap this plug / slot is part of.
+`plug` or `slot` | The name of this plug / slot.
+`interface`      | The interface this plug / slot uses.
+`attrs`          | Dict containing attributes for the interface in use. Attributes values can be of any type, e.g. boolean, strings etc.
+`label`          | Human readable description of plug / slot.
+`connections`    | List of current slots / plugs that are connected to this. Each connection contains the name of the snap and the connected slot / plug.
+
 ### POST
 
 * Description: Issue an action to the interface system
