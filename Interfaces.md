@@ -377,6 +377,15 @@ Can read system logs and set kernel log rate-limiting.
 
 * Auto-Connect: no
 
+### lxd
+
+Can use the LXD API via the socket provided by the "lxd" snap.
+LXD_DIR must be set to /var/snap/lxd/common/lxd.
+This interface requires manual connection.
+
+* Auto-Connect: no
+* Transitional: no
+
 ### lxd-support
 
 Can access all resources and syscalls on the device for LXD to mediate
