@@ -327,6 +327,16 @@ Can access snaps providing the fwupd interface which gives privileged access to 
 
 * Auto-Connect: no
 
+### gpio
+
+Can access GPIO devices. This is restricted because it provides privileged
+access to GPIO hardware.
+
+* Auto-Connect: no
+* Attributes:
+
+    * number (slot): GPIO pin number to export and expose to consuming snaps
+
 ### hardware-observe
 
 Can query hardware information from the system.
