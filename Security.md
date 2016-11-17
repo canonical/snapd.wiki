@@ -219,8 +219,9 @@ The same process as above holds for seccomp except the seccomp policy is in `/va
 When done, copy any changes you make to `/var/lib/snapd/apparmor/profiles/snap.<name>.<command>` or `/var/lib/snapd/seccomp/profiles/snap.<name>.<command>` to your interface code.
 
 In addition to the above, here are two useful techniques when debugging/developing policy:
-* specify @unrestricted in the seccomp policy and this will allow all syscalls
-* use a combination of bare apparmor rules to focus on only the parts you want. Eg:
+
+ * specify `@unrestricted` in the seccomp policy and this will allow all syscalls
+ * use a combination of bare apparmor rules to focus on only the parts you want. Eg:
 
     file,
     capability,
@@ -235,5 +236,5 @@ In addition to the above, here are two useful techniques when debugging/developi
     unix,
 
 ### References
-* http://wiki.apparmor.net/index.php/Profiling_by_hand (but use the paths listed above and don't use the `aa-genprof` or `aa-logprof` tools because they are not yet snappy-aware)
-* http://manpages.ubuntu.com/manpages/xenial/man5/apparmor.d.5.html
+ * http://wiki.apparmor.net/index.php/Profiling_by_hand (but use the paths listed above and don't use the `aa-genprof` or `aa-logprof` tools because they are not yet snappy-aware)
+ * http://manpages.ubuntu.com/manpages/xenial/man5/apparmor.d.5.html
