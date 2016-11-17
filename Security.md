@@ -221,6 +221,7 @@ When done, copy any changes you make to `/var/lib/snapd/apparmor/profiles/snap.<
 In addition to the above, here are two useful techniques when debugging/developing policy:
 * specify @unrestricted in the seccomp policy and this will allow all syscalls
 * use a combination of bare apparmor rules to focus on only the parts you want. Eg:
+
     file,
     capability,
     network,
