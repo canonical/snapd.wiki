@@ -529,6 +529,6 @@ Can query UPower for power devices, history and statistics.
 
 ### raw-usb
 
-Can directly access connected USB devices via a raw interface _(since 2.18)._
+Can directly access connected USB devices via a raw interface _(snapd 2.18+)._
 
 * Auto-Connect: no
