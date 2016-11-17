@@ -497,6 +497,12 @@ Can manage processes via signals and nice.
 
 * Auto-Connect: no
 
+### raw-usb
+
+Can directly access connected USB devices via a raw interface _(snapd 2.18+)._
+
+* Auto-Connect: no
+
 ### serial-port
 
 Can access serial ports. This is restricted because it provides privileged
@@ -573,9 +579,3 @@ to storage on the device
 Can query UPower for power devices, history and statistics.
 
 * Auto-Connect: yes
-
-### raw-usb
-
-Can directly access connected USB devices via a raw interface _(snapd 2.18+)._
-
-* Auto-Connect: no
