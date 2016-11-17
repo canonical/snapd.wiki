@@ -527,8 +527,8 @@ Can query UPower for power devices, history and statistics.
 
 * Auto-Connect: yes
 
-### usb-raw (since 1.2.3)
+### raw-usb
 
-Can directly send and receive data to connected USB devices.
+Can directly access connected USB devices via a raw interface _(since 2.18)._
 
 * Auto-Connect: no
