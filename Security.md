@@ -222,18 +222,17 @@ In addition to the above, here are two useful techniques when debugging/developi
 
  * specify `@unrestricted` in the seccomp policy and this will allow all syscalls
  * use a combination of bare apparmor rules to focus on only the parts you want. Eg:
-
-      file,
-      capability,
-      network,
-      mount,
-      remount,
-      pivot_root,
-      umount,
-      dbus,
-      signal,
-      ptrace,
-      unix,
+    file,
+    capability,
+    network,
+    mount,
+    remount,
+    pivot_root,
+    umount,
+    dbus,
+    signal,
+    ptrace,
+    unix,
 
 ### References
  * http://wiki.apparmor.net/index.php/Profiling_by_hand (but use the paths listed above and don't use the `aa-genprof` or `aa-logprof` tools because they are not yet snappy-aware)
