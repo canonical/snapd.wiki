@@ -477,6 +477,13 @@ access to system network configuration which can contain network security detail
 
 * Auto-Connect: no
 
+### ofono
+
+Can access snaps providing the ofono interface which gives privileged access to
+configure, observe and use ofono devices.
+
+* Auto-Connect: no
+
 ### ppp
 
 Can access Point-to-Point protocol daemon which gives privileged access to
