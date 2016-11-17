@@ -429,6 +429,12 @@ established with the upstream LXD project.
 * Auto-Connect: yes
 * Transitional: yes
 
+### mir
+
+Can access snaps providing the mir display server interface
+
+* Auto-Connect: yes
+
 ### modem-manager
 
 Can access snaps providing the modem-manager interface which gives privileged
