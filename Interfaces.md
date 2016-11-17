@@ -526,3 +526,9 @@ to storage on the device
 Can query UPower for power devices, history and statistics.
 
 * Auto-Connect: yes
+
+### usb-raw (since 1.2.3)
+
+Can directly send and receive data to connected USB devices.
+
+* Auto-Connect: no
