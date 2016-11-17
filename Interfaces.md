@@ -419,7 +419,6 @@ LXD_DIR must be set to /var/snap/lxd/common/lxd.
 This interface requires manual connection.
 
 * Auto-Connect: no
-* Transitional: no
 
 ### lxd-support
 
