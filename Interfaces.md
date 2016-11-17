@@ -256,7 +256,6 @@ Can access snaps providing the bluez interface which gives privileged access to
 bluetooth.
 
 * Auto-Connect: no
-
 ### content
 
 Can access content from the providing snap from within the consuming snap's
@@ -266,10 +265,15 @@ filesystem area.
 * Attributes:
     * read (slot): read-only paths from providing snap to expose to the consuming snap
     * write (slot): read-write paths from providing snap to expose to the consuming snap
+    * content (slot): reference to plug side of connection. Defaults to local slot name
+    * default-provider (plug): name preferred providing snap
     * target (plug): path in consuming snap to find providing snap's files
+    * content (plug): reference to slot side of connection. Defaults to local plug name
 
-The all of the three attributes can start with either ``$SNAP``, ``$SNAP_DATA``
-or ``$SNAP_COMMON`` to refer to the designated directory.
+Read, write and target can start with either ``$SNAP``, ``$SNAP_DATA`` or
+``$SNAP_COMMON`` to refer to the designated directory. The content attribute
+specified of the consuming snap (plug) must have a content attribute match in
+the providing snap (slot).
 
 ### cups-control
 
