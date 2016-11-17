@@ -182,6 +182,13 @@ Reserved for human-readable content describing the service.
 See also the error kinds `two-factor-required` and
 `two-factor-failed`.
 
+## `/v2/logout`
+### `POST`
+
+* Description: Log user out of the store
+* Access: trusted
+* Operation: sync
+* Return: 200 OK or an error
 
 ## /v2/find
 ### GET
