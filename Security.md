@@ -207,12 +207,12 @@ When developing interfaces you will almost always need to write security policy 
 
 When fine-tuning AppArmor policy, it is often easiest to install the snap then modify the AppArmor policy in place on the target system, then copying it back. Eg, these steps might be:
 
-    1. build your snap
-    2. copy your snap to your target device and install it (or use `snap try`)
-    3. use the snap (perhaps using `snap run --shell <name>.<command>`), monitoring /var/log/syslog for denials
-    4. modifying `/var/lib/snapd/apparmor/profiles/snap.<name>.<command>` as needed and running `sudo apparmor_parser -r /var/lib/snapd/apparmor/profiles/snap.<name>.<command>` to load the policy into the kernel
-    5. use `sudo service snap.<name>.<command> stop/start/etc` as needed for daemons
-    6. repeat until satisfied
+1. build your snap
+2. copy your snap to your target device and install it (or use `snap try`)
+3. use the snap (perhaps using `snap run --shell <name>.<command>`), monitoring /var/log/syslog for denials
+4. modifying `/var/lib/snapd/apparmor/profiles/snap.<name>.<command>` as needed and running `sudo apparmor_parser -r /var/lib/snapd/apparmor/profiles/snap.<name>.<command>` to load the policy into the kernel
+5. use `sudo service snap.<name>.<command> stop/start/etc` as needed for daemons
+6. repeat until satisfied
 
 The same process as above holds for seccomp except the seccomp policy is in `/var/lib/snapd/seccomp/profiles/snap.<name>.<command>` and there is no command to load the policy (you simply have to relaunch the command or `snap run --shell`). The seccomp policy language is considerably simpler and is essentially a list of allowed syscalls.
 
