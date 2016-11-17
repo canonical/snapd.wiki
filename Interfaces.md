@@ -220,6 +220,11 @@ since X does not prevent eavesdropping or apps interfering with one another.
 * Transitional: yes
 
 ## Supported Interfaces - Advanced
+### alsa
+
+Can directly access ALSA devices in /dev/snd.
+
+* Auto-Connect: no
 
 ### browser-support
 
