@@ -206,6 +206,7 @@ When developing interfaces you will almost always need to write security policy 
 ### Tips
 
 When fine-tuning AppArmor policy, it is often easiest to install the snap then modify the AppArmor policy in place on the target system, then copying it back. Eg, these steps might be:
+
     1. build your snap
     2. copy your snap to your target device and install it (or use `snap try`)
     3. use the snap (perhaps using `snap run --shell <name>.<command>`), monitoring /var/log/syslog for denials
