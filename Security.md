@@ -222,6 +222,7 @@ In addition to the above, here are two useful techniques when debugging/developi
 
  * temporarily specify `@unrestricted` in the seccomp policy and this will allow all syscalls
  * temporarily use a combination of bare apparmor rules to focus on only the parts you want. Eg: `file, capability, network, mount, remount, pivot_root, umount, dbus, signal, ptrace, unix,`
+ * look at existing policy in `interfaces/apparmor/template.go`, `interfaces/seccomp/template.go` and `interfaces/builtin/*` for examples of the policy languate
 
 Installing in devmode and developing policy can also be done; you will simply focus on getting rid of logged (but otherwise allowed) policy violations.
 
