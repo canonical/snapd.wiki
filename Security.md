@@ -210,7 +210,7 @@ When fine-tuning AppArmor policy, it is often easiest to install the snap then m
 1. build your snap
 2. copy your snap to your target device and install it (or use `snap try`)
 3. use the snap (perhaps using `snap run --shell <name>.<command>`), monitoring /var/log/syslog for denials
-4. modifying `/var/lib/snapd/apparmor/profiles/snap.<name>.<command>` as needed and running `sudo apparmor_parser -r /var/lib/snapd/apparmor/profiles/snap.<name>.<command>` to load the policy into the kernel
+4. modifying `/var/lib/snapd/apparmor/profiles/snap.<name>.<command>` as needed (eg, adding rules before the final `}`)and running `sudo apparmor_parser -r /var/lib/snapd/apparmor/profiles/snap.<name>.<command>` to load the policy into the kernel
 5. use `sudo service snap.<name>.<command> stop/start/etc` as needed for daemons
 6. repeat until satisfied
 
@@ -221,21 +221,7 @@ When done, copy any changes you make to `/var/lib/snapd/apparmor/profiles/snap.<
 In addition to the above, here are two useful techniques when debugging/developing policy:
 
  * specify `@unrestricted` in the seccomp policy and this will allow all syscalls
- * use a combination of bare apparmor rules to focus on only the parts you want. Eg:
-
-    profile snap.foo.bar ... {
-        file,
-        capability,
-        network,
-        mount,
-        remount,
-        pivot_root,
-        umount,
-        dbus,
-        signal,
-        ptrace,
-        unix,
-    }
+ * use a combination of bare apparmor rules to focus on only the parts you want. Eg: `file, capability, network, mount, remount, pivot_root, umount, dbus, signal, ptrace, unix,`
 
 ### References
  * http://wiki.apparmor.net/index.php/Profiling_by_hand (but use the paths listed above and don't use the `aa-genprof` or `aa-logprof` tools because they are not yet snappy-aware)
