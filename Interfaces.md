@@ -226,6 +226,12 @@ Can directly access ALSA devices in /dev/snd.
 
 * Auto-Connect: no
 
+### avahi-observe
+
+Can browse for mDNS/DNS-SD services on the network via Avahi.
+
+* Auto-Connect: no
+
 ### browser-support
 
 Can access files and IPC needed by modern browsers. This interface is
