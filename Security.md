@@ -191,7 +191,7 @@ This will:
 
  * adjust kernel log rate limiting
  * follow /var/log/syslog looking for policy violations for `foo`
- * resolve syscall names (considering `compat`
+ * resolve syscall names (considering `compat`)
  * make recommendations on how to fix violations
 
 See `snappy-debug.security help` for details.
