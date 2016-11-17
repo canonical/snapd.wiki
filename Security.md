@@ -205,7 +205,7 @@ When developing interfaces you will almost always need to write security policy 
 
 ### Tips
 
-When fine-tuning AppArmor policy, it is often easiest to install the snap then modify the AppArmor policy in place on the target system, then copying it back. Eg, these steps might be:
+When fine-tuning AppArmor policy, it is often easiest to install the snap in strict mode then modify the AppArmor policy in place on the target system, then copying it back. Eg, these steps might be:
 
 1. build your snap
 2. copy your snap to your target device and install it (or use `snap try`)
@@ -220,8 +220,10 @@ When done, copy any changes you make to `/var/lib/snapd/apparmor/profiles/snap.<
 
 In addition to the above, here are two useful techniques when debugging/developing policy:
 
- * specify `@unrestricted` in the seccomp policy and this will allow all syscalls
- * use a combination of bare apparmor rules to focus on only the parts you want. Eg: `file, capability, network, mount, remount, pivot_root, umount, dbus, signal, ptrace, unix,`
+ * temporarily specify `@unrestricted` in the seccomp policy and this will allow all syscalls
+ * temporarily use a combination of bare apparmor rules to focus on only the parts you want. Eg: `file, capability, network, mount, remount, pivot_root, umount, dbus, signal, ptrace, unix,`
+
+Installing in devmode and developing policy can also be done; you will simply focus on getting rid of logged (but otherwise allowed) policy violations.
 
 ### References
  * http://wiki.apparmor.net/index.php/Profiling_by_hand (but use the paths listed above and don't use the `aa-genprof` or `aa-logprof` tools because they are not yet snappy-aware)
