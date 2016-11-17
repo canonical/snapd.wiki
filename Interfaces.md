@@ -362,6 +362,16 @@ access to hardware devices.
     * path (slot): path where a symlink will be created to the device
     e.g. /dev/hidraw-mydevice
 
+### i2c
+
+Can access i2c devices. This is restricted because it provides privileged
+access to hardware devices.
+
+* Auto-Connect: no
+* Attributes:
+
+    * path (slot): path to i2c device node e.g. /dev/i2c-0
+
 ### kernel-module-control
 
 Can insert kernel modules. This interface gives privileged access to the device.
