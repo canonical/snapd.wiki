@@ -174,13 +174,13 @@ A seccomp violation will look something like:
 
     audit: type=1326 audit(1430766107.122:16): auid=1000 uid=1000 gid=1000 ses=15 pid=1491 comm="env" exe="/bin/bash" sig=31 arch=40000028 syscall=983045 compat=0 ip=0xb6fb0bd6 code=0x0
 
-The `syscall=983045` can be resolved by running the `scmp\_sys\_resolver` command
+The `syscall=983045` can be resolved by running the `scmp_sys_resolver` command
 on a system of the same architecture as the one with the seccomp violation:
 
     $ scmp_sys_resolver 983045
     set_tls
 
-If there are no seccomp violations, seccomp isn't blocking the snap.
+If there are no seccomp violations, seccomp isn't blocking the snap. If you notice `compat=1` in the seccomp denial, then specify the correct compatibility architecture to `scmp_sys_resolver` with `-a <arch>`. Eg, if on an amd64 system, use `scmp_sys_resolver -a x86 191` (use `-a arm` on arm64 systems).
 
 The `snappy-debug` snap can be used to help with policy violations. To use it:
 
@@ -196,6 +196,7 @@ This will:
 
 See `snappy-debug.security help` for details.
 
-If you believe there is a bug in the security policy or want to request a new
+If you believe there is a bug in the security policy or want to request and/or contribute a new
 interface, please [file a bug](https://bugs.launchpad.net/snappy/+filebug),
 adding the `snapd-interface` tag.
+
