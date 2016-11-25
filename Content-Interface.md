@@ -4,7 +4,9 @@ The content interface is a way for two or more snaps to share something. Sharing
 
 # Examples
 
-All of the examples below involve two snaps. One snap is offering some content (using a content slot) and the other snap is consuming that content (using a content plug). Let's call those snaps *producer* and *consumer*.
+All of the examples below involve two snaps. One snap is offering some content (using a content slot) and the other snap is consuming that content (using a content plug). Let's call those snaps *producer* and *consumer*. 
+
+In all of the cases we see a small set of attributes defined on the particular interface. The producer declares which path can be read (using the `read` attribute) or written (using `write`). The consumer uses the `target` attribute to define where the content should show up at runtime. Both interfaces use the `content` attribute to describe the content. The `content` attribute must match on both sides for the connection to happen. Lastly you may notice that both `read` and `write` attributes use a list of paths. As of 2.17 only one element may be listed there but this is a place for future expansion.
 
 ### Sharing read-only snap content
 #### Sharing an executable
