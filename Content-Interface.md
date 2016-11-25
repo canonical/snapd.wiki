@@ -2,10 +2,6 @@
 
 The content interface is a way for two or more snaps to share something. Sharing happens at the filesystem level so anything that can be expressed as a file can be shared. This includes executables, libraries, data files but also sockets. Let's look at how this works in a few simple examples. At a very basic level, one directory, file or socket can be made to appear in a place where another snap can access it.
 
-# Technical background
-
-The content interface is implemented with an interplay of two systems: apparmor and bind mounts. The apparmor sandbox by default allows writes to `$SNAP_DATA` and reads from `$SNAP` (TODO: Link to environment overview). We can take advantage of this by putting content from other location and make it appear to show up in $SNAP or `$SNAP_DATA`. We can now take data from one snap's `$SNAP` (e.g. from `/snap/my-snap/1234/content` and bind mount it to an empty directory in `/snap/my-other-snap/4321/incoming-content`). The same can be done for particular files if desired but 
-
 # Examples
 
 All of the examples below involve two snaps. One snap is offering some content (using a content slot) and the other snap is consuming that content (using a content plug). Let's call those snaps *producer* and *consumer*.
@@ -47,3 +43,8 @@ TBD
 #### Sharing UNIX sockets
 
 TBD
+
+
+# Technical background
+
+The content interface is implemented with an interplay of two systems: apparmor and bind mounts. The apparmor sandbox by default allows writes to `$SNAP_DATA` and reads from `$SNAP` (TODO: Link to environment overview). We can take advantage of this by putting content from other location and make it appear to show up in $SNAP or `$SNAP_DATA`. We can now take data from one snap's `$SNAP` (e.g. from `/snap/my-snap/1234/content` and bind mount it to an empty directory in `/snap/my-other-snap/4321/incoming-content`). The same can be done for particular files if desired but 
