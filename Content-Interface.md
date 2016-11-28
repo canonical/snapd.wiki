@@ -20,7 +20,7 @@ slots:
       - $SNAP/bin
 ```
 
-_consumer_/snapcraft.yaml_
+_consumer/snapcraft.yaml_
 ```
 plugs:
   content:
