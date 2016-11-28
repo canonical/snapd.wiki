@@ -28,7 +28,7 @@ plugs:
     target: $SNAP/extra-bin
 ```
 
-When the two interfaces are connected the *consumer* snap can invoke executables from `$SNAP/extra-bin`. The directory can be added to PATH in the wrapper script if desired. The directory can be inspected by any applications that wish to check if the extra executables are available (they can then fail gracefully).
+When the two interfaces are connected the *consumer* snap can invoke executables from `$SNAP/extra-bin`. The directory can be added to `PATH` in the wrapper script if desired. The directory can be inspected by any applications that wish to check if the extra executables are available (they can then fail gracefully).
 
 #### Sharing a C-level library
 
