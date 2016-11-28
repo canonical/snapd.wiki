@@ -46,7 +46,6 @@ TBD
 
 TBD
 
-
 # Technical background
 
-The content interface is implemented with an interplay of two systems: apparmor and bind mounts. The apparmor sandbox by default allows writes to `$SNAP_DATA` and reads from `$SNAP` (TODO: Link to environment overview). We can take advantage of this by putting content from other location and make it appear to show up in $SNAP or `$SNAP_DATA`. We can now take data from one snap's `$SNAP` (e.g. from `/snap/my-snap/1234/content` and bind mount it to an empty directory in `/snap/my-other-snap/4321/incoming-content`). The same can be done for particular files if desired but 
+The content interface is implemented with an interplay of two systems: apparmor and bind mounts. The apparmor sandbox by default allows writes to `$SNAP_DATA` and reads from `$SNAP` (TODO: Link to environment overview). We can take advantage of this by putting content from other location and make it appear to show up in $SNAP or `$SNAP_DATA`. We can now take data from one snap's `$SNAP` (e.g. from `/snap/my-snap/1234/content` and bind mount it to an empty directory in `/snap/my-other-snap/4321/incoming-content`). The same can be done for particular files if desired but it requires a pair of interfaces for each file and is more cumbersome.
