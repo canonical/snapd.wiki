@@ -340,8 +340,8 @@ access to GPIO hardware.
 Snaps that want to consume a gpio device simply `plugs: [ gpio ]` and the gpio
 device to connect is specified during interface connection. Available gpio
 devices for the system can be seen with `snap interfaces`. Once connected,
-the consuming snap can use the device via /sys/class/gpio/gpioN where N is the
-pin number specified by the connected slot.
+the consuming snap can use the device via `/sys/class/gpio/gpioN` where `N` is
+the pin number specified by the connected slot.
 
 ### hardware-observe
 
