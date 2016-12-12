@@ -99,7 +99,7 @@ apps:
 
       # If daemon is set, the command is a daemon to run as specified.
       # See systemd documentation for details on those kinds.
-      daemon: simple | forking | oneshot | dbus
+      daemon: simple | forking | oneshot
 
       # Optional command to use for stopping a daemon.
       stop-command: <command line>
