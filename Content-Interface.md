@@ -82,7 +82,7 @@ plugs:
     target: $SNAP_DATA
 ```
 
-When the two interfaces are connected the *consumer* snap can see the socket in `$SNAP/sockdir`. The directory is specifically present in `$SNAP` where it is easier to guarantee that it exists at the time the connection is established. The snap that wishes to create the socket should create `$SNAP_DATA/sockdir` early (e.g. in the configure hook) so that the connection can succeed in practice.
+When the two interfaces are connected the *consumer* snap can see the socket in `$SNAP_DATA`. In subsequent releases of snapd it may become easier to share a subdirectory that is automatically created but this is not supported yet.
 
 # Technical background
 
