@@ -40,9 +40,15 @@ TBD
 
 #### Sharing writable files
 
+Note that this works as of `snapd 2.19.1`
+
 TBD
 
 #### Sharing UNIX sockets
+
+Note that this works as of `snapd 2.19.1`.
+
+TBD: Links to example snaps using this.
 
 _producer/snapcraft.yaml_
 ```
@@ -50,7 +56,7 @@ slots:
   content:
     content: socket-directory
     read: 
-      - $SNAP_DATA/sockdir
+      - $SNAP_DATA
 ```
 
 _consumer/snapcraft.yaml_
@@ -58,7 +64,7 @@ _consumer/snapcraft.yaml_
 plugs:
   content:
     content: socket-directory
-    target: $SNAP/sockdir
+    target: $SNAP_DATA
 ```
 
 When the two interfaces are connected the *consumer* snap can see the socket in `$SNAP/sockdir`. The directory is specifically present in `$SNAP` where it is easier to guarantee that it exists at the time the connection is established. The snap that wishes to create the socket should create `$SNAP_DATA/sockdir` early (e.g. in the configure hook) so that the connection can succeed in practice.
