@@ -36,17 +36,32 @@ TBD
 
 ### Sharing writable data
 
-
+Sharing writable data can be used to share data files or ... _UNIX sockets_ for a simple form of IPC among a group of snaps.
 
 #### Sharing writable files
 
-Note that this works as of `snapd 2.19.1`
+Note that this only works since _snapd 2.19.1_
 
-TBD
+_producer/snapcraft.yaml_
+```
+slots:
+  content:
+    content: writable-data
+    read: 
+      - $SNAP_DATA
+```
+
+_consumer/snapcraft.yaml_
+```
+plugs:
+  content:
+    content: writable-data
+    target: $SNAP_DATA
+```
 
 #### Sharing UNIX sockets
 
-Note that this works as of `snapd 2.19.1`.
+Note that this only works since _snapd 2.19.1_
 
 TBD: Links to example snaps using this.
 
