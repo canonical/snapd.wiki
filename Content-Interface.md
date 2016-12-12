@@ -36,7 +36,7 @@ TBD
 
 ### Sharing writable data
 
-Sharing writable data can be used to share data files or ... _UNIX sockets_ for a simple form of IPC among a group of snaps.
+Sharing writable data can be used to share data files or ... _UNIX sockets_ for a simple form of IPC among a group of snaps. In subsequent releases of snapd it may become easier to share a subdirectory that is automatically created but this is not supported yet. It is recommended to share all of `$SNAP_DATA` or `$SNAP_COMMON` for now.
 
 #### Sharing writable files
 
@@ -82,7 +82,7 @@ plugs:
     target: $SNAP_DATA
 ```
 
-When the two interfaces are connected the *consumer* snap can see the socket in `$SNAP_DATA`. In subsequent releases of snapd it may become easier to share a subdirectory that is automatically created but this is not supported yet.
+When the two interfaces are connected the *consumer* snap can see the socket in `$SNAP_DATA`.
 
 # Technical background
 
