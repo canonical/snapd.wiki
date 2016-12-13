@@ -502,6 +502,19 @@ configure, observe and use ofono devices.
 
 * Auto-Connect: no
 
+### openvswitch
+
+Can access the openvswitch control socket, which gives privileged access to
+control openvswitch on the host.
+
+* Auto-Connect: no
+
+### openvswitch-support
+
+Enables kernel support for openvswitch.
+
+* Auto-Connect: no
+
 ### ppp
 
 Can access Point-to-Point protocol daemon which gives privileged access to
