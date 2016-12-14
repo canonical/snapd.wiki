@@ -390,6 +390,22 @@ devices for the system can be seen with `snap interfaces`. Once connected,
 the consuming snap can use the device via the path specified by the connected
 slot.
 
+### iio
+
+Can access IIO devices. This is restricted because it provides privileged
+access to IIO hardware.
+
+* Auto-Connect: no
+* Attributes:
+
+    * path (slot): path to IIO device node e.g. /dev/iio:device0
+
+Snaps that want to consume an IIO device simply `plugs: [ iio ]` and the IIO
+device to connect is specified during interface connection. Available IIO
+devices for the system can be seen with `snap interfaces`. Once connected,
+the consuming snap can use the device via the path specified by the connected
+slot.
+
 ### kernel-module-control
 
 Can insert kernel modules. This interface gives privileged access to the device.
