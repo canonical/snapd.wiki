@@ -486,7 +486,8 @@ apps.
 
 ### network-control
 
-Can configure networking which gives wide, privileged access to networking.
+Can configure networking and network namespaces via `ip netns` (_2.20+_) which
+gives wide, privileged access to networking.
 
 * Auto-Connect: no
 
