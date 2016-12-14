@@ -393,7 +393,7 @@ slot.
 ### iio
 
 Can access IIO devices. This is restricted because it provides privileged
-access to IIO hardware.
+access to IIO hardware _(snapd 2.20+)._
 
 * Auto-Connect: no
 * Attributes:
@@ -521,13 +521,13 @@ configure, observe and use ofono devices.
 ### openvswitch
 
 Can access the openvswitch control socket, which gives privileged access to
-control openvswitch on the host.
+control openvswitch on the host _(snapd 2.20+)._
 
 * Auto-Connect: no
 
 ### openvswitch-support
 
-Enables kernel support for openvswitch.
+Enables kernel support for openvswitch _(snapd 2.20+)._
 
 * Auto-Connect: no
 
