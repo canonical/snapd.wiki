@@ -121,6 +121,36 @@ webcams.
 
 * Auto-Connect: no
 
+### dbus
+
+Providing snaps implementing a DBus API may be accessed via their
+well-known DBus connection name _(snapd 2.20+)._
+
+* Auto-Connect: no
+* Attributes:
+    * name (slot): well-known DBus connection name (eg, `org.foo.bar`)
+    * bus (slot): DBus bus to use (ie, `session` or `system`)
+    * name (plug): well-known DBus connection name of providing snap
+    * bus (plug): DBus bus to use for providing snap
+
+Snaps that want to communicate via a well-known DBus connection name
+need to have matching `bus` and `name` attributes and then be connected
+via `snap connect`. Snaps specifying `bus: system` will have a default
+DBus bus policy that allows `root` to own the name and anyone to send
+to a destination that matches the well-known name (eg, `org.foo.bar`).
+Once connected, the consuming snap may communicate with the providing
+snap via:
+
+* the specified well-known DBus connection name (eg, `org.foo.bar`)
+* a unique DBus connection name using a matching DBus interface
+  (eg, `org.foo.bar.baz`) or DBus path (eg, `/org/foo/bar/norf`)
+
+This interface is particularly well-suited for leaf-style applications
+from GNOME, KDE, etc to integrate into the desktop session. Future
+versions of snapd may allow greater flexibility for bus policy, DBus
+interfaces and DBus paths and also support session services and DBus
+activation.
+
 ### gsettings
 
 Can access global gsettings of the user's session which gives privileged access
