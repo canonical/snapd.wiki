@@ -63,3 +63,7 @@ The system-user assertion is a permit by the brand for local system users to be 
 ## validation
 
 The validation assertion defines that a combination of (snap-id, approved-snap-id, approved-revision) has been validated for a given series, meaning refreshing to that revision of approved-snap-id has been approved by the owner of the gating snap with snap-id.
+
+# Examples
+
+WRITE ME
