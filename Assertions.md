@@ -66,4 +66,4 @@ The validation assertion defines that a combination of (snap-id, approved-snap-i
 
 # Examples
 
-WRITE ME
+(WRITE ME)
