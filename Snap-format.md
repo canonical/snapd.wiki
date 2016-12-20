@@ -86,7 +86,8 @@ apps:
       # when this application is run.
       command: <command line>
 
-      # Optional list of aliases that can be used to invoke the command when enabled.
+      # Optional list of aliases that can be used to invoke the command 
+      # when enabled.
       # (snapd 2.20+, snapcraft 2.24+)
       aliases:
           - <alias>
