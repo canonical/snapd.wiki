@@ -83,6 +83,11 @@ apps:
       # when this application is run.
       command: <command line>
 
+      # List aliases that can be used to invoke the command when enabled.
+      # (snapd 2.20+, snapcraft 2.24+)
+      aliases:
+          - <alias>
+
       # List of plug names this application is associated with.
       # When a plug is connected to one of these slots, this application
       # will be granted the permissions specified for that interface.
@@ -177,3 +182,7 @@ Exec=http.get %U
 The `DBusActivatable`, `TryExec` and `Implements` keys are currently
 not supported and will be silently removed from the desktop file on
 install.
+
+# Aliases
+
+(WRITE ME)
