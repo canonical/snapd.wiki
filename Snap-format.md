@@ -5,10 +5,10 @@
 [Introduction](#intro)  
 [Setup files](#files)  
 [snap.yaml](#snap.yaml)  
-[Hooks](#hooks)
-[Interfaces](#interfaces)
-[Desktop Files](#desktop-files)
-[Aliases](#aliases)
+[Hooks](#hooks)  
+[Interfaces](#interfaces)  
+[Desktop Files](#desktop-files)  
+[Aliases](#aliases)  
 
 <a name="intro">
 # Introduction
