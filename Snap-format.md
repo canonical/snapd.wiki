@@ -83,7 +83,7 @@ apps:
       # when this application is run.
       command: <command line>
 
-      # List aliases that can be used to invoke the command when enabled.
+      # Optional list of aliases that can be used to invoke the command when enabled.
       # (snapd 2.20+, snapcraft 2.24+)
       aliases:
           - <alias>
@@ -183,6 +183,7 @@ The `DBusActivatable`, `TryExec` and `Implements` keys are currently
 not supported and will be silently removed from the desktop file on
 install.
 
-# Aliases
+# Aliases 
+(snapd 2.20+)
 
-(WRITE ME)
+Applications can normally be invoked using their name as `<app name/snap name>`, when the <app name> matches the snap name, or `<snap name>.<app name>` if distinct. An application can also list aliases (whose names must follow more relaxed rules than app names, for example `.` and `_` are allowed). These for example can follow the original naming of the commands in the source project of the snap. Aliases cannot be used until they are enabled. Enabling can be done by the user with `snap alias` (disabling is done with `snap unalias` or `snap alias --reset`).
