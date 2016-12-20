@@ -30,7 +30,7 @@ The following assertions are currently supported:
 
 ## account
 
-The account assertion ties a name for an to its identifier and provides the authority's confidence in the name's validity.
+The account assertion ties a name for an account in the snap universe to its identifier and provides the authority's confidence in the name's validity.
 
 ## account-key
 
