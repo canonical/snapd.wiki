@@ -5,7 +5,10 @@
 [Introduction](#intro)  
 [Setup files](#files)  
 [snap.yaml](#snap.yaml)  
-[Hooks](#hooks)  
+[Hooks](#hooks)
+[Interfaces](#interfaces)
+[Desktop Files](#desktop-files)
+[Aliases](#aliases)
 
 <a name="intro">
 # Introduction
@@ -137,14 +140,14 @@ apps:
 
 _(WRITE ME)_
 
-
+<a name="interfaces"/>
 # Interfaces
 
 Interfaces allow snaps to communicate or share resources according to the
 protocol established by the interface and play an important part in security
 policy configuration. See [[Interfaces]] and [[Security]] for details.
 
-
+<a name="desktop-files"/>
 # Desktop files
 
 The `meta/gui/` directory may contain `*.desktop` files for the snap.
@@ -183,6 +186,7 @@ The `DBusActivatable`, `TryExec` and `Implements` keys are currently
 not supported and will be silently removed from the desktop file on
 install.
 
+<a name="aliases"/>
 # Aliases 
 (snapd 2.20+)
 
