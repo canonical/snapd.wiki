@@ -286,10 +286,13 @@ Can access snaps providing the bluez interface which gives privileged access to
 bluetooth.
 
 * Auto-Connect: no
+
 ### content
 
 Can access content from the providing snap from within the consuming snap's
 filesystem area.
+
+Consult [[dedicated page about the content interface|Content-Interface]]
 
 * Auto-Connect: yes for snaps from same publisher, no otherwise
 * Attributes:
