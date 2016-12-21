@@ -1,0 +1,1 @@
+This is the snapd wiki, feel free to edit!
