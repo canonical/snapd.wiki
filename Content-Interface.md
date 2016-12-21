@@ -47,7 +47,7 @@ _producer/snapcraft.yaml_
 slots:
   content:
     content: writable-data
-    read: 
+    write: 
       - $SNAP_DATA
 ```
 
@@ -70,7 +70,7 @@ _producer/snapcraft.yaml_
 slots:
   content:
     content: socket-directory
-    read: 
+    write: 
       - $SNAP_DATA
 ```
 
