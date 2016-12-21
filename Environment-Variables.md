@@ -87,6 +87,10 @@ This environment variable is re-written by snappy so that each snap appears to h
 
 Typical value: `/home/zyga/snap/hello-world/27`
 
+Since `snapd 2.20` the HOME variable is not re-written when snap is under classic confinement.
+
 ### `PATH`
 
 This environment variable is re-written by snappy so that it is consistent with the view of the filesystem presented to snap applications. The value is always: `/usr/sbin:/usr/bin:/sbin:/bin:/usr/games`
+
+Since `snapd 2.20` the PATH variable is not re-written when snap is under classic confinement.
