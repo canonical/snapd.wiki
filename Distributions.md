@@ -1,0 +1,168 @@
+# Distibutions
+
+This page documents status of snapd across various operating systems and distributions.
+
+## Support Matrix
+
+The following matrix shows which version of snapd is available in each of the listed environments.
+Not all environments are listed, see below for details.
+
+| Operating System    | Status      | Version | Notes                   |
+| ------------------- |:-----------:| ------- | ----------------------- |
+| Ubuntu 14.04 LTS    | In progress | TBD     |                         |
+| Ubuntu 16.04 LTS    | Supported   | 2.17    |                         |
+| Debian Jessie       | TBD         | TBD     | _devmode_               |
+| Fedora 25           | In progress | N/A     | _devmode_, _no-classic_ |
+| CentOS 7            | Unsupported | N/A     | N/A                     |
+| RHEL 7.3            | Unsupported | N/A     | N/A                     |
+| Arch                | Outdated    | 2.16    | _devmode_               |
+| Gentoo              | Outdated    | 2.15    | _devmode_               |
+| OpenSUSE Leap 42.2  | Unsupported | TBD     | N/A                     |
+| OpenSUSE Tumbleweed | Unsupported | TBD     | N/A                     |
+
+_devmode_: confinement technology is not fully supported and all snaps are installed in development mode.
+
+_no-classic_: because of distribution policy to remove `/snap` directory, snaps using classic confinement are not supported.
+
+## Linux Distributions (in alphabetical order)
+
+### Arch
+
+TBD
+
+### CentOS
+
+TBD
+
+### Debian
+
+TBD
+
+### Elementary
+
+TBD
+
+### Fedora
+
+TBD
+
+### Gentoo
+
+TBD
+
+### OpenSUSE
+
+TBD
+
+### RHEL
+
+TBD
+
+### Ubuntu
+
+#### Ubuntu 14.04
+
+Snapd is not supported yet but work is under way to enable it.
+
+As of 3rd of January 2017 the `libseccomp` library needs to be updated to unblock the release. This is tracked in bug 
+[LP: #1653487](https://bugs.launchpad.net/ubuntu/+source/snap-confine/+bug/1653487)
+
+Snapd is tested automatically with the autopkgtest system as well as with the spread system.
+
+##### Available version of snapd
+
+There is no released version yet. Users that enable `trusty-proposed` can test `snapd` version `2.20.1~14.04`.
+
+You can also get an up-to-date view and more at https://launchpad.net/ubuntu/trusty/+source/snapd
+
+##### Essential Dependencies
+
+| Component   | Version  |
+| ----------- |:--------:|
+| kernel      | 4.4.0    |
+| systemd     | 204      |
+| libseccomp  | 2.1.0    |
+| libapparmor | 2.8.95   |
+| libselinux  | 2.2.2    |
+| golang      | N/A      |
+| gcc         | 4.8.2    |
+
+The 14.04 build of snapd uses `gccgo` instead of `golang-go`. It shared the same kernel version with Ubuntu 16.04 through the LTS enablement kernel packages.
+
+#### Ubuntu 14.10
+
+This release of Ubuntu has reached End-Of-Life status and will not receive further support.
+
+### Ubuntu 15.04
+
+This release of Ubuntu has reached End-Of-Life status and will not receive further support.
+
+### Ubuntu 15.10
+
+This release of Ubuntu has reached End-Of-Life status and will not receive further support.
+
+### Ubuntu 16.04
+
+Snapd is tested automatically with the autopkgtest system as well as with the spread system.
+
+Packaging is maintained in the main git repository: https://github.com/snapcore/snapd/tree/master/debian
+
+##### Available version of snapd
+
+The released version of `snapd` is `2.17.1ubuntu1`. Users that enable `xenial-proposed` can test `snapd` version `2.20.1`. You can also get an up-to-date view and more at https://launchpad.net/ubuntu/xenial/+source/snapd
+
+##### Essential Dependencies
+
+| Component   | Version  |
+| ----------- |:--------:|
+| kernel      | 4.4.0    |
+| systemd     | 229      |
+| libseccomp  | 2.2.3    |
+| libapparmor | 2.10.95  |
+| libselinux  | 2.4      |
+| golang      | 1.6.2    |
+| gcc         | 5.4.0    |
+
+### Ubuntu 16.10
+
+Snapd is tested automatically with the autopkgtest system as well as with the spread system.
+
+Packaging is maintained in the main git repository: https://github.com/snapcore/snapd/tree/master/debian
+with deviations on particular package uploads (packages are derived from the 16.04 release).
+
+##### Available version of snapd
+
+The released version of `snapd` is `2.17.1ubuntu1`. Users that enable `yakkety-proposed` can test `snapd` version `2.20.1`. You can also get an up-to-date view and more at https://launchpad.net/ubuntu/yakkety/+source/snapd
+
+##### Essential Dependencies
+
+| Component   | Version  |
+| ----------- |:--------:|
+| kernel      | 4.4.0    |
+| systemd     | 229      |
+| libseccomp  | 2.2.3    |
+| libapparmor | 2.10.95  |
+| libselinux  | 2.4      |
+| golang      | 1.6.2    |
+| gcc         | 5.4.0    |
+
+### Ubuntu 17.04
+
+Snapd is tested automatically with the autopkgtest system as well as with the spread system.
+
+Packaging is maintained in the main git repository: https://github.com/snapcore/snapd/tree/master/debian
+with deviations on particular package uploads (packages are derived from the 16.04 release).
+
+##### Available version of snapd
+
+The released version of `snapd` is `2.20.1+17.04ubuntu2`. You can also get an up-to-date view and more at https://launchpad.net/ubuntu/zesty/+source/snapd
+
+## Other Operating Systems
+
+### Windows 10 with Linux subsystem
+
+Snappy is not supported in the Windows 10 Linux subsystem at this time.
+
+### MacOS
+
+Snappy is not supported on any version of MacOS at this time.
