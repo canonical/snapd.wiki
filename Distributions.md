@@ -46,7 +46,7 @@ Upstream development is not actively tested on Arch. This is tracked as https://
 
 Arch doesn't support confinement at this stage. This is caused by non-upstreamed patches to the Linux kernel that expand what apparmor is capable of. Those patches are being continuously merged and it is expected that Arch will be fully confined when the user chooses to enable Apparmor on their system.
 
-### Essential Dependencies
+### Essential Dependencies in Arch
 
 Note that Arch is a rolling release distribution, the following table is only a snapshot.
 
@@ -65,9 +65,9 @@ CentOS is not currently supported. It is likely that once all the issues affecti
 
 ### CentOS 7
 
-### Essential Dependencies
+### Essential Dependencies in CentOS
 
-| Component   | Version  |
+| Component   | CentOS 7 |
 | ----------- |:--------:|
 | kernel      | 3.10.0   |
 | systemd     | 219      |
@@ -80,7 +80,7 @@ CentOS is not currently supported. It is likely that once all the issues affecti
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.20 (unstable) 2.16 (testing)                                   |
+| Version      | 2.16 (testing), 2.20 (unstable)                                  |
 | Confinement  | not available                                                    |
 | Automatic CI | no                                                               |
 | Bug reports  | [snapd](https://bugs.debian.org/snapd)                           |
@@ -96,22 +96,22 @@ Upstream development is not actively tested on Debian. This is tracked as https:
 
 Debian doesn't support confinement at this stage. This is caused by non-upstreamed patches to the Linux kernel that expand what apparmor is capable of. Those patches are being continuously merged and it is expected that Debian will be fully confined when the user chooses to enable Apparmor on their system.
 
-### Essential Dependencies
+### Essential Dependencies in Debian
 
-| Component   | Version (Testing) | Version (Unstable) |
-| ----------- |:-----------------:|:-------------------|
-| kernel      | 3.10.0            | 4.8                |
-| systemd     | 219               | 232                |
-| libseccomp  | 2.3.1             | 3.3.1              |
-| libselinux  | 2.5               | 2.10.95            |
-| golang      | 1.6.3             | 1.7                |
-| gcc         | 4.8.5             | 6.2.1              |
+| Component   | (Testing) | (Unstable) |
+| ----------- |:---------:|:-----------|
+| kernel      | 3.10.0    | 4.8        |
+| systemd     | 219       | 232        |
+| libseccomp  | 2.3.1     | 3.3.1      |
+| libselinux  | 2.5       | 2.10.95    |
+| golang      | 1.6.3     | 1.7        |
+| gcc         | 4.8.5     | 6.2.1      |
 
 ## Elementary
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.17.1                                                           |
+| Version      | 2.17.1 (Loki)                                                    |
 | Confinement  | apparmor                                                         |
 | Automatic CI | indirectly, via ubuntu                                           |
 | Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
@@ -119,17 +119,17 @@ Debian doesn't support confinement at this stage. This is caused by non-upstream
 
 Since Elementary is a derivative of Ubuntu using the same binary packages pretty much everything that applies to Ubuntu is true for Elementary. Since the Loki release of elementary, snapd supports confinement based on apparmor.
 
-##### Essential Dependencies in Elementary 0.4
+##### Essential Dependencies in Elementary
 
-| Component   | Version  |
-| ----------- |:--------:|
-| kernel      | 4.4.0    |
-| systemd     | 229      |
-| libseccomp  | 2.2.3    |
-| libapparmor | 2.10.95  |
-| libselinux  | 2.4      |
-| golang      | 1.6.2    |
-| gcc         | 5.4.0    |
+| Component   | (Loki)  |
+| ----------- |:-------:|
+| kernel      | 4.4.0   |
+| systemd     | 229     |
+| libseccomp  | 2.2.3   |
+| libapparmor | 2.10.95 |
+| libselinux  | 2.4     |
+| golang      | 1.6.2   |
+| gcc         | 5.4.0   |
 
 ## Fedora
 
@@ -149,102 +149,37 @@ TBD
 
 ## Ubuntu
 
-### Ubuntu 14.04
-
-Snapd is not supported yet but work is under way to enable it.
-
-As of 3rd of January 2017 the `libseccomp` library needs to be updated to unblock the release. This is tracked in bug 
-[LP: #1653487](https://bugs.launchpad.net/ubuntu/+source/snap-confine/+bug/1653487)
-
-Snapd is tested automatically with the autopkgtest system as well as with the spread system.
-
-##### Available version of snapd
-
-There is no released version yet. Users that enable `trusty-proposed` can test `snapd` version `2.20.1~14.04`.
-
-You can also get an up-to-date view and more at https://launchpad.net/ubuntu/trusty/+source/snapd
-
-##### Essential Dependencies
-
-| Component   | Version  |
-| ----------- |:--------:|
-| kernel      | 4.4.0    |
-| systemd     | 204      |
-| libseccomp  | 2.1.0    |
-| libapparmor | 2.8.95   |
-| libselinux  | 2.2.2    |
-| golang      | N/A      |
-| gcc         | 4.8.2    |
-
-The 14.04 build of snapd uses `gccgo` instead of `golang-go`. It shared the same kernel version with Ubuntu 16.04 through the LTS enablement kernel packages.
-
-### Ubuntu 14.10
-
-This release of Ubuntu has reached End-Of-Life status and will not receive further support.
-
-### Ubuntu 15.04
-
-This release of Ubuntu has reached End-Of-Life status and will not receive further support.
-
-### Ubuntu 15.10
-
-This release of Ubuntu has reached End-Of-Life status and will not receive further support.
-
-### Ubuntu 16.04
+| Essential    | Data                                                             |
+| -----------: | ---------------------------------------------------------------- |
+| Version      | 2.17.1 (Xenial), 2.16 (Yakkety), 2.20.1 (Zesty)                  |
+| Confinement  | apparmor                                                         |
+| Automatic CI | with autopkgtest and spread                                      |
+| Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
+|              | [snapd-confine](https://bugs.launchpad.net/ubuntu/+source/snapd) |
 
 Snapd is tested automatically with the autopkgtest system as well as with the spread system.
 
-Packaging is maintained in the main git repository: https://github.com/snapcore/snapd/tree/master/debian
+Packaging is maintained in the main git repository: https://github.com/snapcore/snapd/tree/master/debian. From this repository Xenial releases are made. Releases for Yakkety and Zesty are derived from the Xenial release. Ongoing work on Trusty is made with separate packaging.
 
-##### Available version of snapd
+### Snapd on Ubuntu 14.04 (Trusty)
 
-The released version of `snapd` is `2.17.1ubuntu1`. Users that enable `xenial-proposed` can test `snapd` version `2.20.1`. You can also get an up-to-date view and more at https://launchpad.net/ubuntu/xenial/+source/snapd
+As of 3rd of January 2017 the `libseccomp` library needs to be updated to unblock the release. This is tracked in bug  [LP: #1653487](https://bugs.launchpad.net/ubuntu/+source/snap-confine/+bug/1653487)
 
-##### Essential Dependencies
+### Essential Dependencies in Ubuntu
 
-| Component   | Version  |
-| ----------- |:--------:|
-| kernel      | 4.4.0    |
-| systemd     | 229      |
-| libseccomp  | 2.2.3    |
-| libapparmor | 2.10.95  |
-| libselinux  | 2.4      |
-| golang      | 1.6.2    |
-| gcc         | 5.4.0    |
+| Component   | (Trusty) | (Xenial) | (Yakkety) |
+| ----------- |:--------:|:--------:|:---------:|
+| kernel      | 4.4.0    | 4.4.0    | 4.8.0     |
+| systemd     | 204      | 229      | 231       |
+| libseccomp  | 2.1.0    | 2.2.3    | 2.3.1     |
+| libapparmor | 2.8.95   | 2.10.95  | 2.10.95   |
+| golang      | N/A      | 1.6      | 1.6.1     |
+| gcc         | 4.8.2    | 5.3.1    | 6.1.1     |
 
-### Ubuntu 16.10
+Note that Trusty uses the Xenial kernel via the LTS enablement packages.
+Ubuntu 14.10, 15.04 and 15.10 have reached End-Of-Life status and will not receive further support.
 
-Snapd is tested automatically with the autopkgtest system as well as with the spread system.
-
-Packaging is maintained in the main git repository: https://github.com/snapcore/snapd/tree/master/debian
-with deviations on particular package uploads (packages are derived from the 16.04 release).
-
-##### Available version of snapd
-
-The released version of `snapd` is `2.17.1ubuntu1`. Users that enable `yakkety-proposed` can test `snapd` version `2.20.1`. You can also get an up-to-date view and more at https://launchpad.net/ubuntu/yakkety/+source/snapd
-
-##### Essential Dependencies
-
-| Component   | Version  |
-| ----------- |:--------:|
-| kernel      | 4.4.0    |
-| systemd     | 229      |
-| libseccomp  | 2.2.3    |
-| libapparmor | 2.10.95  |
-| libselinux  | 2.4      |
-| golang      | 1.6.2    |
-| gcc         | 5.4.0    |
-
-### Ubuntu 17.04
-
-Snapd is tested automatically with the autopkgtest system as well as with the spread system.
-
-Packaging is maintained in the main git repository: https://github.com/snapcore/snapd/tree/master/debian
-with deviations on particular package uploads (packages are derived from the 16.04 release).
-
-##### Available version of snapd
-
-The released version of `snapd` is `2.20.1+17.04ubuntu2`. You can also get an up-to-date view and more at https://launchpad.net/ubuntu/zesty/+source/snapd
+Note that the 14.04 build of snapd uses `gccgo` instead of `golang-go`.
 
 # Other Operating Systems
 
