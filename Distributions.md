@@ -231,6 +231,10 @@ Ubuntu 14.10, 15.04 and 15.10 have reached End-Of-Life status and will not recei
 
 Note that the 14.04 build of snapd uses `gccgo` instead of `golang-go`.
 
+## OpenWRT
+
+TBD
+
 # Other Operating Systems
 
 ## Windows 10 with Linux subsystem
