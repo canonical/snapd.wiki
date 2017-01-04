@@ -109,7 +109,27 @@ Debian doesn't support confinement at this stage. This is caused by non-upstream
 
 ## Elementary
 
-TBD
+| Essential    | Data                                                             |
+| -----------: | ---------------------------------------------------------------- |
+| Version      | 2.17.1                                                           |
+| Confinement  | apparmor                                                         |
+| Automatic CI | indirectly, via ubuntu                                           |
+| Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
+|              | [snapd-confine](https://bugs.launchpad.net/ubuntu/+source/snapd) |
+
+Since Elementary is a derivative of Ubuntu using the same binary packages pretty much everything that applies to Ubuntu is true for Elementary. Since the Loki release of elementary, snapd supports confinement based on apparmor.
+
+##### Essential Dependencies in Elementary 0.4
+
+| Component   | Version  |
+| ----------- |:--------:|
+| kernel      | 4.4.0    |
+| systemd     | 229      |
+| libseccomp  | 2.2.3    |
+| libapparmor | 2.10.95  |
+| libselinux  | 2.4      |
+| golang      | 1.6.2    |
+| gcc         | 5.4.0    |
 
 ## Fedora
 
