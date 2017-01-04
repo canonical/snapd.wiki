@@ -60,7 +60,20 @@ Note that Arch is a rolling release distribution, the following table is only a 
 
 ## CentOS
 
-TBD
+CentOS is not currently supported. It is likely that once all the issues affecting Fedora are resolved then CentOS can be enabled via the EPL7 repository.
+
+### CentOS 7
+
+### Essential Dependencies
+
+| Component   | Version  |
+| ----------- |:--------:|
+| kernel      | 3.10.0   |
+| systemd     | 219      |
+| libseccomp  | 2.3.1    |
+| libselinux  | 2.5      |
+| golang      | 1.6.3    |
+| gcc         | 4.8.5    |
 
 ## Debian
 
