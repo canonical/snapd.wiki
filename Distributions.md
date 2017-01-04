@@ -28,15 +28,21 @@ _no-classic_: because of distribution policy to remove `/snap` directory, snaps 
 
 ### Arch
 
-Snapd is not tested automatically yet.
+| Essential    | Data                                                             |
+| -----------: | ---------------------------------------------------------------- |
+| snapd        | 2.16                                                             |
+| snap-confine | 1.0.41                                                           |
+| confinement  | not available                                                    |
+| Automatic CI | no                                                               |
+| Bug reports  | [snapd](https://bugs.archlinux.org/?string=snapd)                |
+| ...          | [snapd-confine](https://bugs.archlinux.org/?string=snap-confine) |
+| Arch Wiki    | [Snapd](https://wiki.archlinux.org/index.php/Snapd)              |
+
+Snapd is maintained by the Arch packaging community. The primary contact is Timothy Redaelli.
 
 Snapd is available as two packages: `snapd` and `snap-confine`.
  - https://www.archlinux.org/packages/community/x86_64/snapd/
  - https://www.archlinux.org/packages/community/x86_64/snap-confine/
-
-You can browse outstanding bug reports reported by Arch users:
- - https://bugs.archlinux.org/?string=snapd
- - https://bugs.archlinux.org/?string=snap-confine
 
 ##### Available version of snapd
 
