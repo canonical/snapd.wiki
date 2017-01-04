@@ -184,7 +184,18 @@ TODO file bugs on stuff that blocks suse support.
 
 ## RHEL
 
-TBD
+RHEL is currently not supported. It is possible to build snapd and run it there but that work is going to be, most likely, derived from CentOS packages. A manual experiment was done to build `snapd` natively on RHEL 7 with upstream binary golang compiler.
+
+### Essential Dependencies in RHEL
+
+| Component   | RHEL 7.3  |
+| ----------- |:---------:|
+| kernel      | 3.10.0    |
+| systemd     | 219       |
+| libseccomp  | 2.1.1     |
+| libselinux  | 2.5       |
+| golang      | none      |
+| gcc         | 4.8.5     |
 
 ## Ubuntu
 
