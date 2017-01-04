@@ -63,8 +63,6 @@ Note that Arch is a rolling release distribution, the following table is only a 
 
 CentOS is not currently supported. It is likely that once all the issues affecting Fedora are resolved then CentOS can be enabled via the EPL7 repository.
 
-### CentOS 7
-
 ### Essential Dependencies in CentOS
 
 | Component   | CentOS 7 |
@@ -119,7 +117,7 @@ Debian doesn't support confinement at this stage. This is caused by non-upstream
 
 Since Elementary is a derivative of Ubuntu using the same binary packages pretty much everything that applies to Ubuntu is true for Elementary. Since the Loki release of elementary, snapd supports confinement based on apparmor.
 
-##### Essential Dependencies in Elementary
+### Essential Dependencies in Elementary
 
 | Component   | (Loki)  |
 | ----------- |:-------:|
