@@ -131,7 +131,20 @@ Since Elementary is a derivative of Ubuntu using the same binary packages pretty
 
 ## Fedora
 
-TBD
+Fedora is not currently supported but there's been a great deal of work towards making snapd work correctly there. The two packages `snapd` and `snap-confine` are now accepted into Fedora. There are two issues that block general release into Fedora 24 and 25 (Fedora 23 is affected by another issue but it is not essential as that release is no longer supported).
+
+(TBD, bug reports, URLs to repositories, COPR status)
+
+### Essential Dependencies in Fedora
+
+| Component   | 23       | 24       | 25       |
+| ----------- |:--------:|:--------:|:--------:|
+| kernel      | 4.8.13   | 4.8.15   | 4.8.15   |
+| systemd     | 222      | 229      | 231      |
+| libseccomp  | 2.3.1    | 2.3.1    | 2.3.1    |
+| libselinux  | 2.4      | 2.5      | 2.5      |
+| golang      | 1.5.4    | 1.6.4    | 1.7.4    |
+| gcc         | 5.3.1    | 6.3.1    | 6.3.1    |
 
 ## Gentoo
 
