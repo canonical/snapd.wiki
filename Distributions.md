@@ -28,12 +28,11 @@ _no-classic_: because of distribution policy to remove `/snap` directory, snaps 
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| snapd        | 2.16                                                             |
-| snap-confine | 1.0.41                                                           |
-| confinement  | not available                                                    |
+| Version      | 2.16 (snapd) 1.0.41 (snap-confine)                               |
+| Confinement  | not available                                                    |
 | Automatic CI | no                                                               |
 | Bug reports  | [snapd](https://bugs.archlinux.org/?string=snapd)                |
-| ...          | [snapd-confine](https://bugs.archlinux.org/?string=snap-confine) |
+|              | [snapd-confine](https://bugs.archlinux.org/?string=snap-confine) |
 | Arch Wiki    | [Snapd](https://wiki.archlinux.org/index.php/Snapd)              |
 
 Snapd is maintained by the Arch packaging community. The primary contact is _Timothy Redaelli_. Snapd is available as two packages: `snapd` and `snap-confine`.
@@ -42,7 +41,9 @@ Snapd is maintained by the Arch packaging community. The primary contact is _Tim
 
 The released version of `snapd` is `2.16`, this is coupled with `snap-confine` `1.0.41`. Note that this version number denotes a pre-merged `snap-confine`. It is likely that the next packaging update will bring both versions in sync as it is now done in Ubuntu.
 
-Upstream development is not actively testing Arch. This is tracked as https://github.com/snapcore/snapd/issues/2552
+Upstream development is not actively tested on Arch. This is tracked as https://github.com/snapcore/snapd/issues/2552
+
+Arch doesn't support confinement at this stage. This is caused by non-upstreamed patches to the Linux kernel that expand what apparmor is capable of. Those patches are being continuously merged and it is expected that Arch will be fully confined when the user chooses to enable Apparmor on their system.
 
 ### Essential Dependencies
 
