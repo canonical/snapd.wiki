@@ -15,5 +15,6 @@
 
 **[[Get in touch]]**  
 **[[Development]]**  
+**[[Distributions]]**  
 
 **[snapcraft.io](http://snapcraft.io)**
