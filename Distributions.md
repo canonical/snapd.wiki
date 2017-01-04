@@ -96,6 +96,17 @@ Upstream development is not actively tested on Debian. This is tracked as https:
 
 Debian doesn't support confinement at this stage. This is caused by non-upstreamed patches to the Linux kernel that expand what apparmor is capable of. Those patches are being continuously merged and it is expected that Debian will be fully confined when the user chooses to enable Apparmor on their system.
 
+### Essential Dependencies
+
+| Component   | Version (Testing) | Version (Unstable) |
+| ----------- |:-----------------:|:-------------------|
+| kernel      | 3.10.0            | 4.8                |
+| systemd     | 219               | 232                |
+| libseccomp  | 2.3.1             | 3.3.1              |
+| libselinux  | 2.5               | 2.10.95            |
+| golang      | 1.6.3             | 1.7                |
+| gcc         | 4.8.5             | 6.2.1              |
+
 ## Elementary
 
 TBD
