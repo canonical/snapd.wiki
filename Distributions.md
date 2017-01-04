@@ -1,8 +1,6 @@
-# Distibutions
-
 This page documents status of snapd across various operating systems and distributions.
 
-## Support Matrix
+# Support Matrix
 
 The following matrix shows which version of snapd is available in each of the listed environments.
 Not all environments are listed, see below for details.
@@ -24,9 +22,9 @@ _devmode_: confinement technology is not fully supported and all snaps are insta
 
 _no-classic_: because of distribution policy to remove `/snap` directory, snaps using classic confinement are not supported.
 
-## Linux Distributions (in alphabetical order)
+# Linux Distributions (in alphabetical order)
 
-### Arch
+## Arch
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
@@ -44,11 +42,11 @@ Snapd is available as two packages: `snapd` and `snap-confine`.
  - https://www.archlinux.org/packages/community/x86_64/snapd/
  - https://www.archlinux.org/packages/community/x86_64/snap-confine/
 
-##### Available version of snapd
+### Available version of snapd
 
 The released version of `snapd` is `2.16`, this is coupled with `snap-confine` `1.0.41`. Note that this version number denotes a pre-merged `snap-confine`. It is likely that the next packaging update will bring both versions in sync as it is now done in Ubuntu.
 
-##### Essential Dependencies
+### Essential Dependencies
 
 Note that Arch is a rolling release distribution, the following table is only a snapshot.
 
@@ -61,37 +59,37 @@ Note that Arch is a rolling release distribution, the following table is only a 
 | golang      | 1.7.4    |
 | gcc         | 6.2.1    |
 
-### CentOS
+## CentOS
 
 TBD
 
-### Debian
+## Debian
 
 TBD
 
-### Elementary
+## Elementary
 
 TBD
 
-### Fedora
+## Fedora
 
 TBD
 
-### Gentoo
+## Gentoo
 
 TBD
 
-### OpenSUSE
+## OpenSUSE
 
 TBD
 
-### RHEL
+## RHEL
 
 TBD
 
-### Ubuntu
+## Ubuntu
 
-#### Ubuntu 14.04
+### Ubuntu 14.04
 
 Snapd is not supported yet but work is under way to enable it.
 
@@ -120,7 +118,7 @@ You can also get an up-to-date view and more at https://launchpad.net/ubuntu/tru
 
 The 14.04 build of snapd uses `gccgo` instead of `golang-go`. It shared the same kernel version with Ubuntu 16.04 through the LTS enablement kernel packages.
 
-#### Ubuntu 14.10
+### Ubuntu 14.10
 
 This release of Ubuntu has reached End-Of-Life status and will not receive further support.
 
@@ -188,12 +186,12 @@ with deviations on particular package uploads (packages are derived from the 16.
 
 The released version of `snapd` is `2.20.1+17.04ubuntu2`. You can also get an up-to-date view and more at https://launchpad.net/ubuntu/zesty/+source/snapd
 
-## Other Operating Systems
+# Other Operating Systems
 
-### Windows 10 with Linux subsystem
+## Windows 10 with Linux subsystem
 
 Snappy is not supported in the Windows 10 Linux subsystem at this time.
 
-### MacOS
+## MacOS
 
 Snappy is not supported on any version of MacOS at this time.
