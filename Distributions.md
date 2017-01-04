@@ -28,7 +28,32 @@ _no-classic_: because of distribution policy to remove `/snap` directory, snaps 
 
 ### Arch
 
-TBD
+Snapd is not tested automatically yet.
+
+Snapd is available as two packages: `snapd` and `snap-confine`.
+ - https://www.archlinux.org/packages/community/x86_64/snapd/
+ - https://www.archlinux.org/packages/community/x86_64/snap-confine/
+
+You can browse outstanding bug reports reported by Arch users:
+ - https://bugs.archlinux.org/?string=snapd
+ - https://bugs.archlinux.org/?string=snap-confine
+
+##### Available version of snapd
+
+The released version of `snapd` is `2.16`, this is coupled with `snap-confine` `1.0.41`. Note that this version number denotes a pre-merged `snap-confine`. It is likely that the next packaging update will bring both versions in sync as it is now done in Ubuntu.
+
+##### Essential Dependencies
+
+Note that Arch is a rolling release distribution, the following table is only a snapshot.
+
+| Component   | Version  |
+| ----------- |:--------:|
+| kernel      | 4.8.13   |
+| systemd     | 232      |
+| libseccomp  | 2.3.1    |
+| libapparmor | 2.10     |
+| golang      | 1.7.4    |
+| gcc         | 6.2.1    |
 
 ### CentOS
 
