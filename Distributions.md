@@ -192,7 +192,7 @@ RHEL is currently not supported. It is possible to build snapd and run it there 
 | ----------- |:---------:|
 | kernel      | 3.10.0    |
 | systemd     | 219       |
-| libseccomp  | 2.1.1     |
+| libseccomp  | 2.3.1     |
 | libselinux  | 2.5       |
 | golang      | none      |
 | gcc         | 4.8.5     |
