@@ -148,7 +148,18 @@ Fedora is not currently supported but there's been a great deal of work towards 
 
 ## Gentoo
 
-TBD
+| Essential    | Data                                                      |
+| -----------: | --------------------------------------------------------- |
+| Version      | 2.15.2                                                    |
+| Confinement  | none                                                      |
+| Automatic CI | none                                                      |
+| Bug reports  | [On GitHub](https://github.com/zyga/gentoo-snappy/issues) |
+
+Gentoo is currently supported with an outdated portage overlay.
+
+https://github.com/zyga/gentoo-snappy
+
+Contributions to update to the latest releases are welcome. If you'd like to maintain this overlay or merge it into the official portage tree then please open an issue or get back to us in any way.
 
 ## OpenSUSE
 
