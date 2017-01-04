@@ -163,7 +163,24 @@ Contributions to update to the latest releases are welcome. If you'd like to mai
 
 ## OpenSUSE
 
-TBD
+OpenSUSE support is not finished. While it is possible to run snapd on OpenSUSE Leap 42.1, significant packaging work remains to get to a point where it works. Packaging is maintained in the Open Build Service at
+
+https://build.opensuse.org/project/show/system:snappy
+
+Contributions to update to the latest releases are welcome. If you'd like to maintain this repository or merge it into the official repository then please open an issue or get back to us in any way.
+
+TODO file bugs on stuff that blocks suse support.
+
+### Essential Dependencies in OpenSUSE
+
+| Component   | Leap 42.1 | Leap 42.2 | Tumbleweed |
+| ----------- |:---------:|:---------:|:----------:|
+| kernel      | 4.1.36    |           |            |
+| systemd     | 210       |           |            |
+| libseccomp  | 2.1.1     |           |            |
+| libapparmor | 2.10.1    |           |            |
+| golang      | 1.5.4     |           |            |
+| gcc         | 4.8       |           |            |
 
 ## RHEL
 
