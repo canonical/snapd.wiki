@@ -9,7 +9,8 @@ Not all environments are listed, see below for details.
 | ------------------- |:-----------:| ------- | ----------------------- |
 | Ubuntu 14.04 LTS    | In progress | TBD     |                         |
 | Ubuntu 16.04 LTS    | Supported   | 2.17    |                         |
-| Debian Jessie       | TBD         | TBD     | _devmode_               |
+| Debian (testing)    | Outdated    | 2.16    | _devmode_               |
+| Debian (unstable)   | Outdated    | 2.20    | _devmode_               |
 | Fedora 25           | In progress | N/A     | _devmode_, _no-classic_ |
 | CentOS 7            | Unsupported | N/A     | N/A                     |
 | RHEL 7.3            | Unsupported | N/A     | N/A                     |
@@ -77,7 +78,23 @@ CentOS is not currently supported. It is likely that once all the issues affecti
 
 ## Debian
 
-TBD
+| Essential    | Data                                                             |
+| -----------: | ---------------------------------------------------------------- |
+| Version      | 2.20 (unstable) 2.16 (testing)                                   |
+| Confinement  | not available                                                    |
+| Automatic CI | no                                                               |
+| Bug reports  | [snapd](https://bugs.debian.org/snapd)                           |
+|              | [snapd-confine](https://bugs.debian.org/snap-confine)            |
+
+Snapd is maintained by the Debian packaging community. The primary contact is _Steve Langasek_. Snapd is available as two packages: `snapd` and `snap-confine`.
+ - https://packages.debian.org/sid/snapd
+ - https://packages.debian.org/sid/snap-confine
+
+The released version of `snapd` is `2.16` in the testing distribution and `2.20` in the unstable distribution. This is coupled with `snap-confine` `1.0.41` in the testing distribution and again `2.20` in the unstable distribution. Note that the `1.0.41` version number denotes a pre-merged `snap-confine`. The version available in the unstable distribution is already using the synchronised versions.
+
+Upstream development is not actively tested on Debian. This is tracked as https://github.com/snapcore/snapd/issues/2553
+
+Debian doesn't support confinement at this stage. This is caused by non-upstreamed patches to the Linux kernel that expand what apparmor is capable of. Those patches are being continuously merged and it is expected that Debian will be fully confined when the user chooses to enable Apparmor on their system.
 
 ## Elementary
 
