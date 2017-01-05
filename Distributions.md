@@ -202,7 +202,7 @@ RHEL is currently not supported. It is possible to build snapd and run it there 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
 | Version      | 2.17.1 (Xenial), 2.16 (Yakkety), 2.20.1 (Zesty)                  |
-| Confinement  | apparmor                                                         |
+| Confinement  | apparmor, seccomp                                                         |
 | Automatic CI | with autopkgtest and spread                                      |
 | Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
 |              | [snapd-confine](https://bugs.launchpad.net/ubuntu/+source/snapd) |
