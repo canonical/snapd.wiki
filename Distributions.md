@@ -229,7 +229,7 @@ As of 3rd of January 2017 the `libseccomp` library needs to be updated to unbloc
 Note that Trusty uses the Xenial kernel via the LTS enablement packages.
 Ubuntu 14.10, 15.04 and 15.10 have reached End-Of-Life status and will not receive further support.
 
-Note that the 14.04 build of snapd uses `gccgo` instead of `golang-go`.
+Note that the 14.04 build of snapd uses `golang-1.6`.
 
 ## OpenWRT
 
