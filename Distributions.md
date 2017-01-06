@@ -79,7 +79,7 @@ CentOS is not currently supported. It is likely that once all the issues affecti
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
 | Version      | 2.16 (testing), 2.20 (unstable)                                  |
-| Confinement  | not available                                                    |
+| Confinement  | none                                                             |
 | Automatic CI | no                                                               |
 | Bug reports  | [snapd](https://bugs.debian.org/snapd)                           |
 |              | [snapd-confine](https://bugs.debian.org/snap-confine)            |
@@ -110,7 +110,7 @@ Debian doesn't support confinement at this stage. This is caused by non-upstream
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
 | Version      | 2.20.1 (Loki)                                                    |
-| Confinement  | apparmor                                                         |
+| Confinement  | apparmor, seccomp                                                |
 | Automatic CI | indirectly, via ubuntu                                           |
 | Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
 |              | [snapd-confine](https://bugs.launchpad.net/ubuntu/+source/snapd) |
