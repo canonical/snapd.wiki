@@ -8,7 +8,7 @@ Not all environments are listed, see below for details.
 | Operating System    | Status      | Version | Notes                   |
 | ------------------- |:-----------:| ------- | ----------------------- |
 | Ubuntu 14.04 LTS    | In progress | TBD     |                         |
-| Ubuntu 16.04 LTS    | Supported   | 2.17    |                         |
+| Ubuntu 16.04 LTS    | Supported   | 2.20.1  |                         |
 | Debian (testing)    | Outdated    | 2.16    | _devmode_               |
 | Debian (unstable)   | Outdated    | 2.20    | _devmode_               |
 | Fedora 25           | In progress | N/A     | _devmode_, _no-classic_ |
@@ -109,7 +109,7 @@ Debian doesn't support confinement at this stage. This is caused by non-upstream
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.17.1 (Loki)                                                    |
+| Version      | 2.20.1 (Loki)                                                    |
 | Confinement  | apparmor                                                         |
 | Automatic CI | indirectly, via ubuntu                                           |
 | Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
@@ -201,8 +201,8 @@ RHEL is currently not supported. It is possible to build snapd and run it there 
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.17.1 (Xenial), 2.16 (Yakkety), 2.20.1 (Zesty)                  |
-| Confinement  | apparmor, seccomp                                                         |
+| Version      | 2.20.1 (Xenial), 2.20.1 (Yakkety), 2.20.1 (Zesty)                |
+| Confinement  | apparmor, seccomp                                                |
 | Automatic CI | with autopkgtest and spread                                      |
 | Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
 |              | [snapd-confine](https://bugs.launchpad.net/ubuntu/+source/snapd) |
