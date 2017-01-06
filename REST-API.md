@@ -59,7 +59,7 @@ The HTTP code will be 200 (`OK`), or 201 (`Created`, in which case the
 
 When a request results in a background operation, the HTTP code is set
 to 202 (`Accepted`) and the `Location` HTTP header is set to the
-operation's URL.
+operation's URL, which is `/v2/changes/{change-id}`.
 
 The body is a JSON object with the following structure:
 
@@ -76,7 +76,8 @@ The body is a JSON object with the following structure:
 ```
 
 Information about the background operation progress can be retrieved
-from the referenced change.
+by making a GET request to the URL returned in the `Location` header, 
+which includes a reference to the same change returned in the JSON reply.
 
 ### Error
 
