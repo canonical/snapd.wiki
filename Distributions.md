@@ -131,7 +131,11 @@ Since Elementary is a derivative of Ubuntu using the same binary packages pretty
 
 Fedora is not currently supported but there's been a great deal of work towards making snapd work correctly there. The two packages `snapd` and `snap-confine` are now accepted into Fedora. There are two issues that block general release into Fedora 24 and 25 (Fedora 23 is affected by another issue but it is not essential as that release is no longer supported).
 
-(TBD, bug reports, URLs to repositories, COPR status)
+Bugs blocking Fedora release:
+ - https://github.com/snapcore/snapd/issues/2568
+ - https://github.com/snapcore/snapd/issues/2569
+
+In the past Fedora work was progressing in a COPR repository but since it was approved into the distribution the work has moved entirely into the official git repositories instead. Snapd and snap-confine can be built and managed with `fedpkg`, just like any package in Fedora.
 
 ### Essential Dependencies in Fedora
 
