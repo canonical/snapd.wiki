@@ -137,6 +137,10 @@ Bugs blocking Fedora release:
 
 In the past Fedora work was progressing in a COPR repository but since it was approved into the distribution the work has moved entirely into the official git repositories instead. Snapd and snap-confine can be built and managed with `fedpkg`, just like any package in Fedora.
 
+Packages are maintained in the Fedora git repository. The primary contact is _Zygmunt Krynicki_.
+ - https://admin.fedoraproject.org/pkgdb/package/rpms/snapd/
+ - https://admin.fedoraproject.org/pkgdb/package/rpms/snap-confine/
+
 ### Essential Dependencies in Fedora
 
 | Component   | 23       | 24       | 25       |
