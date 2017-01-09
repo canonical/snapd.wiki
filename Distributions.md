@@ -271,17 +271,13 @@ Xenial release. Ongoing work on Trusty is made with separate packaging.
 
 ### Snapd on Ubuntu 14.04 (Trusty)
 
-As of 3rd of January 2017 the `libseccomp` library needs to be updated to
-unblock the release. This is tracked in bug  [LP:#1653487](
-https://bugs.launchpad.net/ubuntu/+source/snap-confine/+bug/1653487)
-
 ### Essential Dependencies in Ubuntu
 
 | Component   | (Trusty) | (Xenial) | (Yakkety) |
 | ----------- |:--------:|:--------:|:---------:|
 | kernel      | 4.4.0    | 4.4.0    | 4.8.0     |
 | systemd     | 204      | 229      | 231       |
-| libseccomp  | 2.1.0    | 2.2.3    | 2.3.1     |
+| libseccomp  | 2.1.1    | 2.2.3    | 2.3.1     |
 | libapparmor | 2.8.95   | 2.10.95  | 2.10.95   |
 | golang      | N/A      | 1.6      | 1.6.1     |
 | gcc         | 4.8.2    | 5.3.1    | 6.1.1     |
