@@ -1,6 +1,6 @@
-# Live Modification of Mount Namespaces
-
 NOTE: **this page contains a draft specification for an upcoming feature**
+
+# Mount namespaces and profiles
 
 Snapd puts each application process belonging to a given snap to a namespace
 associated with that snap. For snaps that are using _strict_ or _devmode_
@@ -18,7 +18,7 @@ Once the namespace is created it is kept until the snap is removed or until the
 machine is rebooted. This specifically means that the namespace outlives the
 process that created it.
 
-## Interface changes effect on mount profiles
+## Effect of interface connections/disconnections
 
 When an interface is connected or disconnected the effective mount profile,
 understood as a list of mount operations that should have been performed in a
@@ -69,3 +69,8 @@ this stage.
 
 Once all mount operations are performed the _desired_ mount profile is copied
 to the _current_ mount profile.
+
+# `snap-discard-ns`
+
+The discard tool will now unlink the _current_ profile after successfully unmounting
+the preserved namespace.
