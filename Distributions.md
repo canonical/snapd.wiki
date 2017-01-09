@@ -272,8 +272,8 @@ Xenial release. Ongoing work on Trusty is made with separate packaging.
 ### Snapd on Ubuntu 14.04 (Trusty)
 
 As of 3rd of January 2017 the `libseccomp` library needs to be updated to
-unblock the release. This is tracked in bug  [LP:
-#1653487](https://bugs.launchpad.net/ubuntu/+source/snap-confine/+bug/1653487)
+unblock the release. This is tracked in bug  [LP:#1653487](
+https://bugs.launchpad.net/ubuntu/+source/snap-confine/+bug/1653487)
 
 ### Essential Dependencies in Ubuntu
 
