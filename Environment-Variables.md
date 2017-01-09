@@ -69,7 +69,7 @@ Typical value `/var/snap/hello-world/27`
 
 Directory for system data that is common across revisions of a snap.
 
-This directory is owned and writable by `root` and is meant to be used by background applications (daemons, services). Unlike `SNAP_DATA` this directory does is not backed up and restored across snap refresh and revert operations.
+This directory is owned and writable by `root` and is meant to be used by background applications (daemons, services). Unlike `SNAP_DATA` this directory is not backed up and restored across snap refresh and revert operations.
 
 Typical value: `/var/snap/hello-world/common`
 
