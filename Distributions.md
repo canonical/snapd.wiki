@@ -175,7 +175,10 @@ https://build.opensuse.org/project/show/system:snappy
 
 Contributions to update to the latest releases are welcome. If you'd like to maintain this repository or merge it into the official repository then please open an issue or get back to us in any way.
 
-TODO file bugs on stuff that blocks suse support.
+Bugs blocking Fedora release:
+ - https://github.com/snapcore/snapd/issues/2576
+
+In addition, we need to investigate the rules with regards to bundling dependencies in golang projects. If allowed then snapd can build as-is. If not allowed the snapd must be de-vendorized and all the relevant libraries need to be maintained.
 
 ### Essential Dependencies in OpenSUSE
 
