@@ -75,7 +75,7 @@ snapshot.
 ## CentOS
 
 CentOS is not currently supported. It is likely that once all the issues
-affecting Fedora are resolved then CentOS can be enabled via the EPL7
+affecting Fedora are resolved then CentOS can be enabled via the EPEL7
 repository.
 
 ### Essential Dependencies in CentOS
