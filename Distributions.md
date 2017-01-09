@@ -296,6 +296,10 @@ Note that the 14.04 build of snapd uses `golang-1.6`.
 
 TBD
 
+## Android
+
+TBD
+
 # Other Operating Systems
 
 ## Windows 10 with Linux subsystem
