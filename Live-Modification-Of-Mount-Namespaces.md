@@ -1,4 +1,4 @@
-NOTE: **this page contains a draft specification for an upcoming feature**
+**This page contains a draft specification for an upcoming feature**
 
 # Mount namespaces and profiles
 
