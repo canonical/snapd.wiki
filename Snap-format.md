@@ -138,8 +138,8 @@ apps:
 
 <a name="hooks"/>
 # Hooks
-
-_(WRITE ME)_
+Hooks provide a mechanism for snapd to alert snaps that something has
+happened. See [[hooks]] for details.
 
 <a name="interfaces"/>
 # Interfaces
