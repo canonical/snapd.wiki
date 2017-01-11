@@ -33,6 +33,7 @@ using classic confinement are not supported.
 | -----------: | ---------------------------------------------------------------- |
 | Version      | 2.16 (snapd) 1.0.41 (snap-confine)                               |
 | Confinement  | not available                                                    |
+| Vendorized   | no                                                               |
 | Automatic CI | no                                                               |
 | Bug reports  | [snapd](https://bugs.archlinux.org/?string=snapd)                |
 |              | [snapd-confine](https://bugs.archlinux.org/?string=snap-confine) |
@@ -95,6 +96,7 @@ repository.
 | -----------: | ---------------------------------------------------------------- |
 | Version      | 2.20 (testing), 2.20 (unstable)                                  |
 | Confinement  | none                                                             |
+| Vendorized   | no                                                               |
 | Automatic CI | no                                                               |
 | Bug reports  | [snapd](https://bugs.debian.org/snapd)                           |
 |              | [snapd-confine](https://bugs.debian.org/snap-confine)            |
@@ -131,6 +133,7 @@ system.
 | -----------: | ---------------------------------------------------------------- |
 | Version      | 2.20.1 (Loki)                                                    |
 | Confinement  | apparmor, seccomp                                                |
+| Vendorized   | yes                                                              |
 | Automatic CI | indirectly, via ubuntu                                           |
 | Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
 |              | [snapd-confine](https://bugs.launchpad.net/ubuntu/+source/snapd) |
@@ -189,6 +192,7 @@ Packages are maintained in the Fedora git repository. The primary contact is _Zy
 | -----------: | --------------------------------------------------------- |
 | Version      | 2.15.2                                                    |
 | Confinement  | none                                                      |
+| Vendorized   | yes                                                       |
 | Automatic CI | none                                                      |
 | Bug reports  | [On GitHub](https://github.com/zyga/gentoo-snappy/issues) |
 
@@ -257,6 +261,7 @@ binary golang compiler.
 | -----------: | ---------------------------------------------------------------- |
 | Version      | 2.20.1 (Xenial), 2.20.1 (Yakkety), 2.20.1 (Zesty)                |
 | Confinement  | apparmor, seccomp                                                |
+| Vendorized   | yes                                                              |
 | Automatic CI | with autopkgtest and spread                                      |
 | Bug reports  | [snapd](https://bugs.launchpad.net/ubuntu/+source/snapd)         |
 |              | [snapd-confine](https://bugs.launchpad.net/ubuntu/+source/snapd) |
