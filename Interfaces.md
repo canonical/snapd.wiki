@@ -439,6 +439,12 @@ devices for the system can be seen with `snap interfaces`. Once connected,
 the consuming snap can use the device via the path specified by the connected
 slot.
 
+### io-ports-control
+Can make write to /dev/ports to change the I/O port permissions and privilege
+level of the calling process and disable interrupts.
+
+* Auto-Connect: no
+
 ### kernel-module-control
 
 Can insert kernel modules. This interface gives privileged access to the device.
@@ -562,6 +568,22 @@ control openvswitch on the host _(snapd 2.20+)._
 ### openvswitch-support
 
 Enables kernel support for openvswitch _(snapd 2.20+)._
+
+* Auto-Connect: no
+
+### physical-memory-control
+Can write to /dev/mem to access architecture-specific subset of the physical
+address space for common use cases (eg, X without KMS, dosbox, etc) when
+kernels are compiled with STRICT_DEVMEM=y (required for certified kernels).
+With STRICT_DEVMEM=n, can write to all physical memory.
+
+* Auto-Connect: no
+
+### physical-memory-observe
+Can read from /dev/mem to access architecture-specific subset of the physical
+address space for common use cases (eg, X without KMS, dosbox, etc) when
+kernels are compiled with STRICT_DEVMEM=y (required for certified kernels).
+With STRICT_DEVMEM=n, can read from all physical memory.
 
 * Auto-Connect: no
 
