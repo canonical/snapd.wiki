@@ -686,6 +686,7 @@ to storage on the device
 
 ### upower-observe
 
-Can query UPower for power devices, history and statistics.
+Can access snaps providing the UPower interface for power devices, history and
+statistics.
 
 * Auto-Connect: yes
