@@ -356,7 +356,8 @@ Can mount fuse filesystems (as root only).
 
 ### fwupd
 
-Can access snaps providing the fwupd interface which gives privileged access to update UEFI capsule format firmware.
+Can access snaps providing the fwupd interface which gives privileged access
+to update UEFI capsule format firmware.
 
 * Auto-Connect: no
 
@@ -441,7 +442,7 @@ slot.
 
 ### io-ports-control
 Can make write to /dev/ports to change the I/O port permissions and privilege
-level of the calling process and disable interrupts.
+level of the calling process and disable interrupts (_2.21+_).
 
 * Auto-Connect: no
 
@@ -575,7 +576,7 @@ Enables kernel support for openvswitch _(snapd 2.20+)._
 Can write to /dev/mem to access architecture-specific subset of the physical
 address space for common use cases (eg, X without KMS, dosbox, etc) when
 kernels are compiled with STRICT_DEVMEM=y (required for certified kernels).
-With STRICT_DEVMEM=n, can write to all physical memory.
+With STRICT_DEVMEM=n, can write to all physical memory (_2.21+_).
 
 * Auto-Connect: no
 
@@ -583,7 +584,7 @@ With STRICT_DEVMEM=n, can write to all physical memory.
 Can read from /dev/mem to access architecture-specific subset of the physical
 address space for common use cases (eg, X without KMS, dosbox, etc) when
 kernels are compiled with STRICT_DEVMEM=y (required for certified kernels).
-With STRICT_DEVMEM=n, can read from all physical memory.
+With STRICT_DEVMEM=n, can read from all physical memory (_2.21+_).
 
 * Auto-Connect: no
 
