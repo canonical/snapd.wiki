@@ -684,6 +684,20 @@ to storage on the device
 
 * Auto-Connect: no
 
+### unity8-calendar
+
+Can access snaps providing the Unity8 calendar interface which gives access to
+the Unity8 global calendar.
+
+* Auto-Connect: no
+
+### unity8-contacts
+
+Can access snaps providing the Unity8 contacts interface which gives access to
+the Unity8 global contacts list.
+
+* Auto-Connect: no
+
 ### upower-observe
 
 Can access snaps providing the UPower interface for power devices, history and
