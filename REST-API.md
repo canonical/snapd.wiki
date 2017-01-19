@@ -112,7 +112,6 @@ by client implementations.
 
 kind               | value description
 -------------------|--------------------
-`license-required` | see "A note on licenses", below
 `two-factor-required` | the client needs to retry the `login` command including an OTP
 `two-factor-failed` | the OTP provided wasn't recognised
 `login-required` | the requested operation cannot be performed without an authenticated user. This is the kind of any other 401 Unauthorized response.
