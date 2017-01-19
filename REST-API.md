@@ -120,6 +120,9 @@ kind               | value description
 `terms-not-accepted` | the user has not accepted the store's terms of service.
 `no-payment-methods` | the user does not have a payment method registered to complete a purchase.
 `payment-declined` | the user's payment method was declined by the payment provider.
+`snap-already-installed` | the requested snap is already installed.
+`snap-not-installed` | the requested snap is not installed.
+`snap-no-update-available` | the requested snap does not have an update available.
 
 ### Timestamps
 
