@@ -684,6 +684,13 @@ to storage on the device
 
 * Auto-Connect: no
 
+### uhid
+
+Can access /dev/uhid to create kernel hid devices from user-space which gives
+privileged access to HID transport drivers.
+
+* Auto-Connect: no
+
 ### unity8-calendar
 
 Can access snaps providing the Unity8 calendar interface which gives access to
