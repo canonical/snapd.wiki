@@ -87,9 +87,9 @@ wrong, in those cases, the following return value is used:
 ```javascript
 {
     "result": {
-         "message": "human-friendly description of the cause of the error",
-         "kind": "store-error",  // one of a list of kinds (TBD), only present iff "value" is present
-         "value": {"...": "..."} // kind-specific object, as required
+        "message": "human-friendly description of the cause of the error",
+        "kind": "store-error",  // one of a list of kinds (TBD), only present iff "value" is present
+        "value": {"...": "..."} // kind-specific object, as required
     },
     "status": "Bad Request", // text description of status-code
     "status-code": 400,      // or 401, etc. (same as HTTP code)
