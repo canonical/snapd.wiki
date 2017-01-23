@@ -10,7 +10,7 @@ listed environments.  Not all environments are listed, see below for details.
 | Ubuntu 14.04 LTS    | In progress | TBD     |                         |
 | Ubuntu 16.04 LTS    | Supported   | 2.20.1  |                         |
 | Debian (testing)    | Outdated    | 2.20    | _devmode_               |
-| Debian (unstable)   | Outdated    | 2.20    | _devmode_               |
+| Debian (unstable)   | Supported   | 2.21    | _devmode_               |
 | Fedora 25           | In progress | N/A     | _devmode_, _no-classic_ |
 | CentOS 7            | Unsupported | N/A     | N/A                     |
 | RHEL 7.3            | Unsupported | N/A     | N/A                     |
