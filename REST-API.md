@@ -45,10 +45,10 @@ returned:
 
 ```javascript
 {
- "result": {},               // Extra resource/action specific data
- "status": "OK",
- "status-code": 200,
- "type": "sync"
+    "result": {},               // Extra resource/action specific data
+    "status": "OK",
+    "status-code": 200,
+    "type": "sync"
 }
 ```
 
@@ -65,13 +65,13 @@ The body is a JSON object with the following structure:
 
 ```javascript
 {
- "result": {
-     ...
- },
- "status": "Accepted",
- "status-code": 202,
- "type": "async"
- "change": "adWf",
+    "result": {
+        ...
+    },
+    "status": "Accepted",
+    "status-code": 202,
+    "type": "async"
+    "change": "adWf",
 }
 ```
 
@@ -86,14 +86,14 @@ wrong, in those cases, the following return value is used:
 
 ```javascript
 {
- "result": {
-   "message": "human-friendly description of the cause of the error",
-   "kind": "store-error",  // one of a list of kinds (TBD), only present iff "value" is present
-   "value": {"...": "..."} // kind-specific object, as required
- },
- "status": "Bad Request", // text description of status-code
- "status-code": 400,      // or 401, etc. (same as HTTP code)
- "type": "error"
+    "result": {
+         "message": "human-friendly description of the cause of the error",
+         "kind": "store-error",  // one of a list of kinds (TBD), only present iff "value" is present
+         "value": {"...": "..."} // kind-specific object, as required
+    },
+    "status": "Bad Request", // text description of status-code
+    "status-code": 400,      // or 401, etc. (same as HTTP code)
+    "type": "error"
 }
 ```
 
@@ -144,14 +144,14 @@ Reserved for human-readable content describing the service.
 
 ```javascript
 {
- "series": "16",
- "version": "2.0.17",
- "os-release": {
-   "id": "ubuntu",
-   "version-id": "17.04",
- },
- "on-classic": true,
- "store": "store-id"          // only if not default
+    "series": "16",
+    "version": "2.0.17",
+    "os-release": {
+        "id": "ubuntu",
+        "version-id": "17.04",
+    },
+    "on-classic": true,
+    "store": "store-id"          // only if not default
 }
 ```
 
@@ -167,9 +167,9 @@ Reserved for human-readable content describing the service.
 
 ```javascript
 {
-  "username": "foo@bar.com", // username is an email
-  "password": "swordfish",   // the password (!)
-  "otp": "123456"            // OTP, if the account needs it
+     "username": "foo@bar.com", // username is an email
+     "password": "swordfish",   // the password (!)
+     "otp": "123456"            // OTP, if the account needs it
 }
 ```
 
@@ -177,8 +177,8 @@ Reserved for human-readable content describing the service.
 
 ```javascript
 {
- "macaroon": "serialized-store-macaroon",
- "discharges": ["discharge-for-macaroon-authentication"]
+    "macaroon": "serialized-store-macaroon",
+    "discharges": ["discharge-for-macaroon-authentication"]
 }
 ```
 
@@ -291,7 +291,7 @@ Alter the collection searched:
 
 ```javascript
 {
- "suggested-currency": "GBP"
+    "suggested-currency": "GBP"
 }
 ```
 
@@ -384,8 +384,8 @@ kind of operation, optional flags and a list of snaps, or a
 
 ```javascript
 {
-  "action": "refresh",
-  "snaps": [...] // for refresh an empty or absent snaps field means "refresh all"
+    "action": "refresh",
+    "snaps": [...] // for refresh an empty or absent snaps field means "refresh all"
 }
 ```
 
@@ -408,7 +408,7 @@ kind of operation, optional flags and a list of snaps, or a
 
 ```javascript
 {
- "action": "install"
+    "action": "install"
 }
 ```
 
@@ -600,7 +600,7 @@ Sample input:
 
 ```javascript
 {
- "state": "Complete",
+    "state": "Complete",
 }
 ```
 
@@ -649,17 +649,17 @@ Sample input:
 
 ```javascript
 {
-  "email":"michael@example.com",
-  "sudoer": false
+    "email": "michael@example.com",
+    "sudoer": false
 }
 ```
 
 Sample return:
 ```javascript
 {
-  "username":"mvo",
-  "ssh-keys": ["key1","key2"]
-  "ssk-key-count": 2,
+    "username": "mvo",
+    "ssh-keys": ["key1","key2"]
+    "ssk-key-count": 2,
 }
 ```
 
