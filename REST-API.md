@@ -687,3 +687,100 @@ Sample input:
     "aliases": ["alias1", "alias2"]
 }
 ```
+
+## /v2/changes/[id]
+
+### GET
+
+* Description: Get the current status of a change
+* Access: authenticated
+* Operation: sync
+* Return: current status of change or standard error
+
+### Sample result:
+
+```javascript
+{
+    "id": "123",
+    "kind": "make-lamington",
+    "summary": "Make a tasty Lamington",
+    "status": "Done",
+    "tasks": [
+        {
+            "id": "1353",
+            "kind": "cut-cake",
+            "summary": "Cut cake into pieces",
+            "status": "Done",
+            "progress":
+            {
+                "label": "Cutting piece",
+                "done": 16,
+                "total": 16
+            },
+            "spawn-time": "2017-01-23T12:00:44.806931498+13:00",
+            "ready-time": "2017-01-23T12:00:45.001581654+13:00"
+        },
+        {
+            "id": "1354",
+            "kind": "dip-in-chocolate",
+            "summary": "Dip cake into chocolate",
+            "status": "Done",
+            "progress":
+            {
+                "label": "Dipping piece",
+                "done": 16,
+                "total": 16
+            },
+            "spawn-time": "2017-01-23T12:00:44.806945878+13:00",
+            "ready-time": "2017-01-23T12:00:45.125187175+13:00"
+        },
+        {
+            "id": "1355",
+            "kind": "coat",
+            "summary": "Coating cake in desiccated coconut",
+            "status": "Done",
+            "progress":
+            {
+                 "label": "Coating piece",
+                 "done": 16,
+                 "total": 16
+            },
+            "spawn-time": "2017-01-23T12:00:44.806951938+13:00",
+            "ready-time": "2017-01-23T12:00:45.448964018+13:00"
+        },
+    ],
+    "ready": true,
+    "spawn-time": "2017-01-23T12:00:44.806971766+13:00",
+    "ready-time": "2017-01-23T12:00:45.693234787+13:00"
+}
+```
+
+### POST
+
+* Description: Abort a change in progress
+* Access: authenticated
+* Operation: sync
+* Return: current status of change or standard error
+
+### Sample input:
+
+```javascript
+{
+    "action": "abort"
+}
+```
+
+### Sample output:
+
+See return from GET.
+
+## /v2/changes
+
+### GET
+
+* Description: Get all the changes in progress
+* Access: authenticated
+* Operation: sync
+* Return: current changes or standard error
+
+Returns an array containing all the changes as that would have been returned from /v2/changes/[id]
