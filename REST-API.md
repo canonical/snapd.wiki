@@ -722,7 +722,7 @@ Sample input:
         },
         {
             "id": "1354",
-            "kind": "dip-in-chocolate",
+            "kind": "dip",
             "summary": "Dip cake into chocolate",
             "status": "Done",
             "progress":
