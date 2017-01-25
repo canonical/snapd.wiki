@@ -755,6 +755,28 @@ Sample input:
 }
 ```
 
+##### Fields
+
+* `id`: A unique ID for this change.
+* `kind`: A code describing what type of change this is.
+* `summary`: Human readable description of the change.
+* `status`: Human readable description of the change status.
+* `tasks`: array of objects describing tasks in this change (see below).
+* `ready`: true if this change has completed.
+* `spawn-time`: the time this change started.
+* `ready-time`: the time this change completed (omitted if not completed).
+* `data`: result of the change (optional, omitted until completed).
+
+##### Task Fields
+
+* `id`: A unique ID for this task.
+* `kind`: A code describing what type of task this is.
+* `summary`: Human readable description of the task.
+* `status`: Human readable description of the task status.
+* `progress`: object containing the current progress of this task. `label` is a human readable description of the progress, `done` and `total` are numbers showing the progress of this task.
+* `spawn-time`: the time this task started.
+* `ready-time`: the time this task completed (omitted if not completed).
+
 ### POST
 
 * Description: Abort a change in progress
