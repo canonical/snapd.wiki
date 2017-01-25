@@ -761,7 +761,7 @@ Sample input:
 * `kind`: A code describing what type of change this is.
 * `summary`: Human readable description of the change.
 * `status`: Human readable description of the change status.
-* `tasks`: array of objects describing tasks in this change (see below).
+* `tasks`: array of objects describing tasks in this change (optional, see below).
 * `ready`: true if this change has completed.
 * `spawn-time`: the time this change started.
 * `ready-time`: the time this change completed (omitted if not completed).
