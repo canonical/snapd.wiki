@@ -1,5 +1,3 @@
-# Getting involved
-
 If you are interested in contributing to the snapd project you can work in any the following tasks, just put your name in the Asignee column and drop us a line using any of the methods described in [[Get in touch]]. You'll also want to take a look at the [contributing doc](https://github.com/snapcore/snapd/blob/master/CONTRIBUTING.md).
 
 Task  | Difficulty | Asignee
