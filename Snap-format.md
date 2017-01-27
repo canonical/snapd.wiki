@@ -124,12 +124,6 @@ apps:
       restart-condition: \
           on-failure | on-success | on-abnormal | on-abort | always | never
 
-      # Optional stream abstract socket name or socket path.
-      # When defined as a path, it should normally be in one of the snap
-      # writable directories. For an abstract socket it must start with
-      # @<snap name> or @<snap name>_.
-      listen-stream: <path> | @<snap name> | @<snap name>_<suffix>
-
       # Whether the daemon is socket activated. Defaults to false, and
       # must be defined together with listen-stream if true.
       socket: true | false
