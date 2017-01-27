@@ -53,12 +53,15 @@ An example of what it might contain is:
 ```bash
 #!/bin/sh
 
-if ! username=$(snapctl get username); then
+username=$(snapctl get username)
+password=$(snapctl get password)
+
+if [ -z "$username" ]; then
     echo "Username is required"
     exit 1
 fi
 
-if ! password=$(snapctl get password); then
+if [ -z "$password" ]; then
     echo "Password is required"
     exit 1
 fi
