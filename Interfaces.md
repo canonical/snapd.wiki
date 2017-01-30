@@ -250,6 +250,13 @@ since X does not prevent eavesdropping or apps interfering with one another.
 * Transitional: yes
 
 ## Supported Interfaces - Advanced
+### account-control
+
+Can create and delete non-system extra users and change the password for
+non-system extra users _(snapd 2.22+)._
+
+* Auto-Connect: no
+
 ### alsa
 
 Can directly access ALSA devices in /dev/snd.
