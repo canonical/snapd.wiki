@@ -114,6 +114,10 @@ Now install and connect works like before (eg, ``baz`` uses
 
 ## Supported Interfaces - Basic
 
+### account-control
+
+Can add users and change password. Suitable for administration tools.
+
 ### camera
 
 Can access the first video camera. Suitable for programs wanting to use
