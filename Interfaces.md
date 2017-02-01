@@ -118,6 +118,8 @@ Now install and connect works like before (eg, ``baz`` uses
 
 Can add users and change password. Suitable for administration tools.
 
+* Auto-Connect: no
+
 ### camera
 
 Can access the first video camera. Suitable for programs wanting to use
