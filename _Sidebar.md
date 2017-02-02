@@ -4,7 +4,7 @@
 
 **[[Basics]]**  
 **[[Configuration]]**  
-**[[Interfaces]]**  
+**[[Interfaces]]**
 **[[Aliases]]**
 **[[Security]]**  
 **[[Assertions]]**  
