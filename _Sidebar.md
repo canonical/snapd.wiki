@@ -5,7 +5,6 @@
 **[[Basics]]**  
 **[[Configuration]]**  
 **[[Interfaces]]**  
-**[[Aliases]]**  
 **[[Security]]**  
 **[[Assertions]]**  
 **[[Snap format]]**  
