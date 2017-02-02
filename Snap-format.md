@@ -201,4 +201,7 @@ Aliases cannot be used until they are enabled. Enabling can be done by the user 
 ```
 snap alias my-db db_dump2.0
 ```
+
+This command enables invoking `my-db.db-dump` just with `db_dump2.0` for example, simply `db_dump` would stay disabled.
+
 See also: https://insights.ubuntu.com/2017/01/28/ubuntu-core-how-to-enable-aliases-for-your-snaps-commands/
