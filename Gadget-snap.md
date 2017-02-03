@@ -107,7 +107,7 @@ volumes:
         # type, a GPT partition type GUID, or both on hybrid schemas.  The
         # special value `bare` says to not create a disk partition for this
         # structure. (required)
-        type: <mbr type> | <gpt guid> | <mbr type>,<gpt guide> | bare
+        type: <mbr type> | <gpt guid> | <mbr type>,<gpt guid> | bare
 
         # Size for structure item. Maximum of 446 for the mbr role. (required)
         size: <bytes> | <bytes/2^20>M | <bytes/2^30>G
