@@ -28,7 +28,7 @@ Write spread test for the hidraw interface | |
 Write spread test for the i2c interface | | 
 Write spread test for the io-ports interface | | 
 Write spread test for the kernel-module interface | | 
-Write spread test for the libvirt interface | | 
+Write spread test for the libvirt interface | | fgimenez
 Write spread test for the location-control interface | | 
 Write spread test for the lxd interface | | 
 Write spread test for the lxd-support interface | | 
