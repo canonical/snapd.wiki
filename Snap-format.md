@@ -180,28 +180,3 @@ Exec=http.get %U
 The `DBusActivatable`, `TryExec` and `Implements` keys are currently
 not supported and will be silently removed from the desktop file on
 install.
-
-<a name="aliases"/>
-# Aliases 
-(snapd 2.20+)
-
-Applications can normally be invoked using their name as just `<app name==snap name>`, when the app name matches the snap name, or `<snap name>.<app name>` if distinct. An application can also list aliases (whose names must follow more relaxed rules than app names, for example `.` and `_` are allowed). These for example can follow the original naming of the commands in the source project of the snap. The listing happens through the `aliases` field in the application stanza:
-
-```
-name: my-db
-version: 2.0
-...
-apps:
-  db-dump:
-    command: ...
-    aliases: [db_dump, db_dump2.0]
-```
-Aliases cannot be used until they are enabled. Enabling can be done by the user with `snap alias` (disabling is done with `snap unalias` or `snap alias --reset`):
-
-```
-snap alias my-db db_dump2.0
-```
-
-This command enables invoking `my-db.db-dump` just with `db_dump2.0` for example, simply `db_dump` would stay disabled.
-
-See also: https://insights.ubuntu.com/2017/01/28/ubuntu-core-how-to-enable-aliases-for-your-snaps-commands/
