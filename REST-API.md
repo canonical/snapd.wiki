@@ -663,31 +663,6 @@ Sample return:
 }
 ```
 
-## /v2/aliases
-
-### POST
-
-* Description: Issue an action on aliases
-* Access: authenticated
-* Operation: async
-* Return: background operation or standard error
-
-Available actions are:
-
-- alias: enable the provided aliases for the snap.
-- unalias: disable explicitly the provided aliases for the snap.
-- reset: reset the provided aliases for the snap to their default state, enabled for auto-aliases, disabled   otherwise.
-
-Sample input:
-
-```javascript
-{
-    "action": "alias",
-    "snap": "alias-snap",
-    "aliases": ["alias1", "alias2"]
-}
-```
-
 ## /v2/changes/[id]
 
 ### GET
