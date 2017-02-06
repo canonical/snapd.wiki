@@ -358,7 +358,7 @@ In addition to the fields described in `/v2/find`:
 
 [//]: # (keep the fields sorted!)
 
-* `apps`: JSON array of apps the snap provides. Each app has a `name` field to name a binary this app provides.
+* `apps`: JSON array of apps the snap provides. See below for fields.
 * `devmode`: true if the snap is currently installed in development mode.
 * `installed-size`: how much space the snap itself (not its data) uses.
 * `install-date`: the date and time when the snap was installed.
@@ -366,6 +366,12 @@ In addition to the fields described in `/v2/find`:
 * `trymode`: true if the app was installed in try mode.
 
 furthermore, `download-size`, `screenshots` and `prices` cannot occur in the output of `/v2/snaps`.
+
+#### App Fields
+
+* `name`: Name of the app, i.e. the name of the executable.
+* `aliases`: A list of alias names for this app (optional).
+* `daemon`: The type of daemon this app is. One of "simple", "forking", "oneshot", "dbus" or "notify" (optional, only applicable for daemons)
 
 ### POST
 
