@@ -124,10 +124,6 @@ apps:
       restart-condition: \
           on-failure | on-success | on-abnormal | on-abort | always | never
 
-      # Whether the daemon is socket activated. Defaults to false, and
-      # must be defined together with listen-stream if true.
-      socket: true | false
-
 ```
 
 <a name="hooks"/>
