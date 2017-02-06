@@ -159,18 +159,24 @@ Reserved for human-readable content describing the service.
 * Description: Log user in the store
 * Access: trusted
 * Operation: sync
-* Return: Dict with the authenticated user information.
+* Return: Dict with the authenticated user information or error.
 
 ### Request
 
 Example:
 ```javascript
 {
-     "username": "foo@bar.com", // username is an email
-     "password": "swordfish",   // the password (!)
-     "otp": "123456"            // OTP, if the account needs it
+     "username": "foo@bar.com",
+     "password": "swordfish",
+     "otp": "123456"
 }
 ```
+
+#### Fields
+
+* `username`: The username being logged in with. This must be a valid email address.
+* `password`: Password for this account.
+* `otp`: One time password for this account (optional). This field being wrong will generate the `two-factor-required` or `two-factor-failed` errors.
 
 ### Response
 
@@ -182,8 +188,10 @@ Example:
 }
 ```
 
-See also the error kinds `two-factor-required` and
-`two-factor-failed`.
+#### Fields
+
+* `macaroon`: Serialized macaroon to be passed back in the HTTP `Authorization` header.
+* `discharges`: Array of serialized discharges to be passed back in the HTTP `Authorization` header.
 
 ## `POST /v2/logout`
 
