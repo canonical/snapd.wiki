@@ -418,12 +418,10 @@ kind of operation, optional flags and a list of snaps, or a
 }
 ```
 
-#### Fields in the input object
+#### Fields
 
-field      | ignored except in action | description
------------|-------------------|------------
-`action`   |                   | Required; a string, one of `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
-`channel`  | `install` `refresh` | From which channel to pull the new package (and track henceforth). Channels are a means to discern the maturity of a package or the software it contains, although the exact meaning is left to the application developer. One of `edge`, `beta`, `candidate`, and `stable` which is the default.
+* `action`: A string, one of `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
+* `channel`: From which channel to pull the new package (and track henceforth). Channels are a means to discern the maturity of a package or the software it contains, although the exact meaning is left to the application developer. One of `edge`, `beta`, `candidate`, and `stable` which is the default. (optional, only applicable when `action` is `install` or `refresh`).
 
 ## /v2/snaps/[name]/conf
 ### GET
@@ -544,14 +542,12 @@ Sample result:
 
 #### Fields for plugs / slots
 
-field            | description
------------------|------------
-`snap`           | The snap this plug / slot is part of.
-`plug` or `slot` | The name of this plug / slot.
-`interface`      | The interface this plug / slot uses.
-`attrs`          | Dict containing attributes for the interface in use. Attributes values can be of any type, e.g. boolean, strings etc.
-`label`          | Human readable description of plug / slot.
-`connections`    | List of current slots / plugs that are connected to this. Each connection contains the name of the snap and the connected slot / plug.
+* `snap`: The snap this plug / slot is part of.
+* `plug` or `slot`: The name of this plug / slot.
+* `interface`: The interface this plug / slot uses.
+* `attrs`: Dict containing attributes for the interface in use. Attributes values can be of any type, e.g. boolean, strings etc.
+* `label`: Human readable description of plug / slot.
+* `connections`: List of current slots / plugs that are connected to this. Each connection contains the name of the snap and the connected slot / plug.
 
 ### POST
 
@@ -594,13 +590,11 @@ Sample input:
 }
 ```
 
-#### Fields in input object
+#### Fields
 
- field      | Description
-------------|------------
- `snap-id`  | id of the snap being purchased
- `price`    | Amount to be paid
- `currency` | The currency to be paid with as an ISO 4217 code
+* `snap-id`: id of the snap being purchased
+* `price`: Amount to be paid
+* `currency`: The currency to be paid with as an ISO 4217 code
 
 #### Sample result:
 
