@@ -1,6 +1,5 @@
 ## Versioning
-
-As the API evolves, some changes are deemed backwards-compatible (such
+ the API evolves, some changes are deemed backwards-compatible (such
 as adding methods or verbs, or adding members to the returned JSON
 objects) and don't warrant an endpoint change; some changes won't be
 backwards compatible, and will be exposed under a new endpoint.
@@ -128,20 +127,20 @@ kind               | value description
 Timestamps are presented in RFC3339 format, with µs precision, and in
 UTC. For example, `2009-02-13T23:31:31.234567Z`.
 
-## `/`
+## `GET /`
 
 Reserved for human-readable content describing the service.
 
-## `/v2/system-info`
-### `GET`
+## `GET /v2/system-info`
 
 * Description: Server configuration and environment information
 * Access: guest
 * Operation: sync
 * Return: Dict with the operating system's key values.
 
-#### Sample result:
+### Result:
 
+#### Example:
 ```javascript
 {
     "series": "16",
@@ -155,16 +154,16 @@ Reserved for human-readable content describing the service.
 }
 ```
 
-## `/v2/login`
-### `POST`
+## `POST /v2/login`
 
 * Description: Log user in the store
 * Access: trusted
 * Operation: sync
 * Return: Dict with the authenticated user information.
 
-#### Sample input
+### Request
 
+Example:
 ```javascript
 {
      "username": "foo@bar.com", // username is an email
@@ -173,8 +172,9 @@ Reserved for human-readable content describing the service.
 }
 ```
 
-#### Sample result:
+### Response
 
+Example:
 ```javascript
 {
     "macaroon": "serialized-store-macaroon",
@@ -185,16 +185,14 @@ Reserved for human-readable content describing the service.
 See also the error kinds `two-factor-required` and
 `two-factor-failed`.
 
-## `/v2/logout`
-### `POST`
+## `POST /v2/logout`
 
 * Description: Log user out of the store
 * Access: trusted
 * Operation: sync
 * Return: 200 OK or an error
 
-## /v2/find
-### GET
+## `GET /v2/find`
 
 * Description: Find snaps in the store
 * Access: authenticated
@@ -225,10 +223,9 @@ Alter the collection searched:
   public snaps). Can't be used with `name`, only `q` (for now at
   least).
 
-#### Sample result:
+### Response
 
-[//]: # (keep the fields sorted, both in the sample and its description below. Makes scanning easier)
-
+Example:
 ```javascript
 [{
       "channel": "stable",
@@ -263,9 +260,7 @@ Alter the collection searched:
 }]
 ```
 
-##### Fields
-
-[//]: # (keep the fields sorted, both in the description and the sample above. Makes scanning easier)
+#### Fields
 
 * `channel`: which channel the snap is currently tracking.
 * `confinement`: the confinement requested by the snap itself; one of `strict` or `devmode`.
@@ -285,10 +280,9 @@ Alter the collection searched:
 * `type`: the type of snap; one of `app`, `kernel`, `gadget`, or `os`.
 * `version`: a string representing the version.
 
-[//]: # (seriously, keep the fields sorted!)
-
 #### Result meta data:
 
+Example:
 ```javascript
 {
     "suggested-currency": "GBP"
@@ -300,19 +294,16 @@ Alter the collection searched:
 * `suggested-currency`: the suggested currency to use for presentation,
    derived by Geo IP lookup.
 
-## /v2/snaps
-
-### GET
+## `GET /v2/snaps`
 
 * Description: List of snaps
 * Access: authenticated
 * Operation: sync
 * Return: list of snaps installed in this Ubuntu Core system, as for `/v2/find`
 
-Sample result:
+### Response
 
-[//]: # (keep the fields sorted, both in the description and the sample above. Makes scanning easier)
-
+Example:
 ```javascript
 [{
       "apps": [{"name": "moon-buggy"}]
@@ -356,8 +347,6 @@ Sample result:
 
 In addition to the fields described in `/v2/find`:
 
-[//]: # (keep the fields sorted!)
-
 * `apps`: JSON array of apps the snap provides. See below for fields.
 * `devmode`: true if the snap is currently installed in development mode.
 * `installed-size`: how much space the snap itself (not its data) uses.
@@ -373,45 +362,46 @@ furthermore, `download-size`, `screenshots` and `prices` cannot occur in the out
 * `aliases`: A list of alias names for this app (optional).
 * `daemon`: The type of daemon this app is. One of "simple", "forking", "oneshot", "dbus" or "notify" (optional, only applicable for daemons)
 
-### POST
+## `POST /v2/snaps`
 
 * Description: Install, refresh, revert, remove snaps
 * Access: trusted
 * Operation: async
 * Return: background operation or standard error
 
-#### Input
+### Request
 
-This endpoint accepts an `application/json` request specifying the
-kind of operation, optional flags and a list of snaps, or a
-`multipart/form-data` request with one file named "snap".
-
-#### Sample JSON input
-
+Example:
 ```javascript
 {
     "action": "refresh",
-    "snaps": [...] // for refresh an empty or absent snaps field means "refresh all"
+    "snaps": ["moon-buggy"]
 }
 ```
 
-## /v2/snaps/[name]
-### GET
+Fields:
+* `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
+* `snaps`: Array of snap names to perform action on (optional, interpreted as all snaps if not present for a refresh).
+
+This endpoint also a `multipart/form-data` request with one file named "snap".
+
+## `GET /v2/snaps/[name]`
 
 * Description: Details for an installed snap
 * Access: authenticated
 * Operation: sync
 * Return: snap details (as in `/v2/snaps`)
 
-### POST
+## `POST /v2/snaps/[name]`
 
 * Description: Install, refresh, remove, revert, enable or disable
 * Access: trusted
 * Operation: async
 * Return: background operation or standard error
 
-#### Sample input
+### Request
 
+Example:
 ```javascript
 {
     "action": "install"
@@ -420,33 +410,33 @@ kind of operation, optional flags and a list of snaps, or a
 
 #### Fields
 
-* `action`: A string, one of `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
+* `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
 * `channel`: From which channel to pull the new package (and track henceforth). Channels are a means to discern the maturity of a package or the software it contains, although the exact meaning is left to the application developer. One of `edge`, `beta`, `candidate`, and `stable` which is the default. (optional, only applicable when `action` is `install` or `refresh`).
 
-## /v2/snaps/[name]/conf
-### GET
+## `GET /v2/snaps/[name]/conf`
 
 * Description: Configuration details for an installed snap
 * Access: superuser only
 * Operation: sync
 * Return: JSON map of configuration keys and values
 
-#### Parameters
+### Parameters
 
-##### `keys`
+#### `keys`
 
 Request the configuration values corresponding to the specific keys
 (comma-separated).
 
-### PUT
+## `PUT /v2/snaps/[name]/conf`
 
 * Description: Set the configuration details for an installed snap
 * Access: superuser only
 * Operation: async
 * Return: background operation or standard error
 
-#### Sample input
+### Request
 
+Example:
 ```javascript
 {
     "conf-key1": "conf-value1",
@@ -454,9 +444,7 @@ Request the configuration values corresponding to the specific keys
 }
 ```
 
-## /v2/icons/[name]/icon
-
-### GET
+## `GET /v2/icons/[name]/icon`
 
 * Description: Get an icon from a snap installed on the system. The
   response will be the raw contents of the icon file; the content-type
@@ -468,23 +456,20 @@ Request the configuration values corresponding to the specific keys
 
 This is *not* a standard return type.
 
-## /v2/assertions
-
-### POST
+## `POST /v2/assertions`
 
 * Description: Tries to add an assertion to the system assertion database.
 * Authorization: trusted
 * Operation: sync
 
 The body of the request provides the assertion to add. The assertion
-may also be a newer revision of a preexisting assertion that it will replace.
+may also be a newer revision of a pre-existing assertion that it will replace.
 
 To succeed the assertion must be valid, its signature verified with a
 known public key and the assertion consistent with and its
 prerequisite in the database.
 
-## /v2/assertions/[assertionType]
-### GET
+## `GET /v2/assertions/[assertionType]`
 
 * Description: Get all the assertions in the system assertion database of the given type matching the header filters passed as query parameters
 * Access: authenticated
@@ -495,17 +480,16 @@ The response is a stream of assertions separated by double newlines.
 The X-Ubuntu-Assertions-Count header is set to the number of
 returned assertions, 0 or more.
 
-## /v2/interfaces
-
-### GET
+## `GET /v2/interfaces`
 
 * Description: Get all the plugs, slots and their connections.
 * Access: authenticated
 * Operation: sync
 * Return: an object with two arrays of plugs, slots and their connections.
 
-Sample result:
+### Response
 
+Example:
 ```javascript
 {
     "slots": [
@@ -549,20 +533,14 @@ Sample result:
 * `label`: Human readable description of plug / slot.
 * `connections`: List of current slots / plugs that are connected to this. Each connection contains the name of the snap and the connected slot / plug.
 
-### POST
+## `POST /v2/interfaces`
 
 * Description: Issue an action to the interface system
 * Access: authenticated
 * Operation: async
 * Return: background operation or standard error
 
-Available actions are:
-
-- connect: connect the plug to the given slot.
-- disconnect: disconnect the given plug from the given slot.
-
-Sample input:
-
+Example:
 ```javascript
 {
     "action": "connect",
@@ -571,17 +549,22 @@ Sample input:
 }
 ```
 
-## /v2/buy
+#### Fields
 
-### POST
+* `action`: Action to perform, either `"connect"` or `"disconnect"`
+* `plugs`: Array of plugs to connect. Each plug is referred to by the `snap` it is part of and the name of the `plug`.
+* `slots`: Array of slots to connect to. Each slot is referred to by the `snap` it is part of and the name of the `slot`.
+
+## `POST /v2/buy`
 
 * Description: Buy the specified snap
 * Access: authenticated
 * Operation: sync
 * Return: Dict with buy state.
 
-#### Sample input using default payment method:
+### Request
 
+Example:
 ```javascript
 {
     "snap-id": "2kkitQurgOkL3foImG4wDwn9CIANuHlt",
@@ -596,35 +579,41 @@ Sample input:
 * `price`: Amount to be paid
 * `currency`: The currency to be paid with as an ISO 4217 code
 
-#### Sample result:
+### Response
 
+Example:
 ```javascript
 {
     "state": "Complete",
 }
 ```
 
-## /v2/buy/ready
-
-### GET
+## `GET /v2/buy/ready`
 
 * Description: Determine if the user's account ready to make purchases.
 * Access: authenticated
 * Operation: sync
 * Return: true, or error.
 
-## /v2/create-user
-
-### POST
+## `POST /v2/create-user`
 
 * Description: Create a local user
 * Access: trusted
 * Operation: sync
 * Return: an object with the created username and the ssh keys imported.
 
-#### Input
+### Request
 
-A JSON object with the following keys:
+Example:
+```javascript
+{
+    "email": "michael@example.com",
+    "sudoer": false
+}
+```
+
+#### Fields
+
 * email: the email of the user to create
 * sudoers: if true adds "sudo" access to the created user
 * known: use the local system-user assertions to create the user
@@ -634,27 +623,9 @@ As a special case: if email is empty and known is set to true, the
 command will create users for all system-user assertions that are
 valid for this device.
 
-#### Output
+### Response
 
-A JSON object with the following keys:
-* username: the username of the created user
-* ssh-keys: a list of strings with the ssh keys that got added
-* ssh-key-count: (deprecated) the number of ssh keys that got added
-
-As a special case: if the input email was empty and known set to true,
-multiple users can be created, so the return type is a list of the above
-objects.
-
-Sample input:
-
-```javascript
-{
-    "email": "michael@example.com",
-    "sudoer": false
-}
-```
-
-Sample return:
+Example:
 ```javascript
 {
     "username": "mvo",
@@ -663,17 +634,26 @@ Sample return:
 }
 ```
 
-## /v2/changes/[id]
+#### Fields
 
-### GET
+* username: the username of the created user
+* ssh-keys: a list of strings with the ssh keys that got added
+* ssh-key-count: (deprecated) the number of ssh keys that got added
+
+As a special case: if the input email was empty and known set to true,
+multiple users can be created, so the return type is a list of the above
+objects.
+
+## `GET /v2/changes/[id]`
 
 * Description: Get the current status of a change
 * Access: authenticated
 * Operation: sync
 * Return: current status of change or standard error
 
-### Sample result:
+### Response
 
+Example:
 ```javascript
 {
     "id": "123",
@@ -730,7 +710,7 @@ Sample return:
 }
 ```
 
-##### Fields
+#### Fields
 
 * `id`: A unique ID for this change.
 * `kind`: A code describing what type of change this is.
@@ -742,7 +722,7 @@ Sample return:
 * `ready-time`: the time this change completed (omitted if not completed).
 * `data`: result of the change (optional, omitted until completed).
 
-##### Task Fields
+#### Task Fields
 
 * `id`: A unique ID for this task.
 * `kind`: A code describing what type of task this is.
@@ -752,32 +732,31 @@ Sample return:
 * `spawn-time`: the time this task started.
 * `ready-time`: the time this task completed (omitted if not completed).
 
-### POST
+## `POST /v2/changes/[id]`
 
 * Description: Abort a change in progress
 * Access: authenticated
 * Operation: sync
 * Return: current status of change or standard error
 
-### Sample input:
+### Request
 
+Example:
 ```javascript
 {
     "action": "abort"
 }
 ```
 
-### Sample output:
+### Result
 
 See return from GET.
 
-## /v2/changes
-
-### GET
+## `GET /v2/changes`
 
 * Description: Get all the changes in progress
 * Access: authenticated
 * Operation: sync
 * Return: current changes or standard error
 
-Returns an array containing all the changes as that would have been returned from /v2/changes/[id]
+Returns an array containing all the changes as that would have been returned from `/v2/changes/[id]`.
