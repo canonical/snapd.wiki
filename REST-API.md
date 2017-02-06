@@ -404,7 +404,8 @@ This endpoint also a `multipart/form-data` request with one file named "snap".
 Example:
 ```javascript
 {
-    "action": "install"
+    "action": "install",
+    "channel": "beta"
 }
 ```
 
