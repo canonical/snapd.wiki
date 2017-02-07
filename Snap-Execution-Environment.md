@@ -14,7 +14,19 @@ Applications built with snapcraft usually have one more step. The actual command
 
 ## In depth: applying confinement
 
-TBD
+There are two main parts of the confinement that are applied to each process: _apparmor_ and _seccomp_.
+
+`snap-confine` ensures that upon exec an apparmor label is associated with the process. The label is always derived from the snap and application name (snapd code often refers to this as the _security tag_). A program like `hello-world` has the apparmor label of `snap.hello-world.hello-world` (the snap name and application name are always separate in the security tag).
+
+The apparmor profile is stored directly in the kernel memory. The profiles as they exist on disk can be found in `/var/lib/snapd/apparmor/profiles`. They are loaded by snapd when they are generated or are loaded on boot by one of the apparmor systemd units (TBD: clarify which).
+
+The apparmor profile defines most of the policy. It specifies which files can be read, which can be written, it specifies details of what is allowed by various IPCs (including DBus) and more. Typically when something is not allowed by the policy, apparmor returns a permission denied error (`EACCES`) at the lowest level of the system.
+
+Apparmor profiles use a standardised syntax that is documented extensively by the apparmor project. If you want to learn more about that please visit http://apparmor.net/
+
+The seccomp profile is stored on disk and is loaded and parsed each time. The profiles are in `/var/lib/snapd/seccomp/profiles` and are named the same way as their apparmor brethren. Seccomp profiles mainly define which system calls are allowed. In some cases system calls are also filtered by the particular arguments.
+
+The syntax for expressing seccomp profiles is unique to snapd. You can find more about this in the snapd source code.
 
 ## In depth: setting up the mount namespace
 
