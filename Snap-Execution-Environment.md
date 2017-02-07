@@ -30,7 +30,36 @@ The syntax for expressing seccomp profiles is unique to snapd. You can find more
 
 ## In depth: setting up the mount namespace
 
-TBD
+The mount namespace defines what a process "sees" in the file system. Two process running on the same kernel can see different root file system and set of mount points thanks to this feature. Snappy uses this feature extensively to construct a consistent look of the file system that is not strongly affected by how the host distribution arranges the file system.
+
+The details are somewhat complicated but the result is that:
+
+ - The application sees the core snap as the root of the file system. You can think of this as a chroot of sort.
+ - Certain directories from the host file system are mapped (bind-mounted) to the mount namespace (see below).
+ - The mount event propagation is restricted so that anything that is mounted in the mount namespace is only visible there
+  - As an exception the `/media` directory shares mount events (e.g. udisks2 snap can mount globally visible things there)
+  - so does `/run/netns`, it is a location used by the `ip` tool to manage network namespaces.
+ - The mount profile of the snap is applied (e.g. content sharing uses this)
+
+- `/dev`
+- `/etc`
+- `/home`
+- `/root`
+- `/proc`
+- `/sys`
+- `/tmp`
+- `/var/snap`
+- `/var/lib/snapd`
+- `/var/tmp`
+- `/run`
+- `/lib/modules`
+- `/usr/src`
+- `/var/log`
+- `/run/media` or `/media` (depending on the distribution)
+- `/run/netns`
+
+
+Keep in mind that the core snap which now acts as the root file system is read only. This is not a limitation of the security sandbox but an inherent property of the squashfs file system that snaps rely on.
 
 ## In depth: preserving the mount namespace
 
