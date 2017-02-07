@@ -270,7 +270,7 @@ Example:
 
 #### Fields
 
-* `channel`: which channel the snap is currently tracking.
+* `channel`: the channel this snap is from.
 * `confinement`: the confinement requested by the snap itself; one of `strict` or `devmode`.
 * `description`: snap description.
 * `developer`: developer who created the snap.
@@ -360,6 +360,7 @@ In addition to the fields described in `/v2/find`:
 * `installed-size`: how much space the snap itself (not its data) uses.
 * `install-date`: the date and time when the snap was installed.
 * `status`: can be either `installed` or `active` (i.e. is current).
+* `tracking-channel`: the channel updates will be installed from.
 * `trymode`: true if the app was installed in try mode.
 
 furthermore, `download-size`, `screenshots` and `prices` cannot occur in the output of `/v2/snaps`.
