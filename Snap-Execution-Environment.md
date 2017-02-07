@@ -61,6 +61,6 @@ The details are somewhat complicated but the result is that:
 
 Keep in mind that the core snap which now acts as the root file system is read only. This is not a limitation of the security sandbox but an inherent property of the squashfs file system that snaps rely on.
 
-## In depth: preserving the mount namespace
+## Tech detail: preserving the mount namespace
 
-TBD
+`snap-confine` prepares the mount namespace and then preserves it for subsequent runs of applications in the same snap. The prepared namespace is saved as a bind mounted `nsfs` (namespace file system) file in `/run/ns/snapd/$SNAP_NAME.mnt`. As with all files in `/run` the mount namespace is not preserved across system reboots.
