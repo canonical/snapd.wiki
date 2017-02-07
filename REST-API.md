@@ -140,7 +140,7 @@ Reserved for human-readable content describing the service.
 
 ### Result:
 
-#### Example:
+Example:
 ```javascript
 {
     "series": "16",
@@ -150,9 +150,18 @@ Reserved for human-readable content describing the service.
         "version-id": "17.04",
     },
     "on-classic": true,
-    "store": "store-id"          // only if not default
+    "managed": false
 }
 ```
+
+#### Fields
+
+* `series`: The core series in use.
+* `version`: The version of snapd.
+* `os-release`: Object containing release information as sourced from `/etc/os-release`. Contains `id` which is a unique ID for each OS and `version-id` which is a string describing the version of this OS.
+* `on-classic`: true if not running on fully snap managed system.
+* `managed`: true if able to manage user accounts (?).
+* `store`: the name of the store being used (optional, omitted if using the standard store).
 
 ## `POST /v2/login`
 
