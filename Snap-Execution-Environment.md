@@ -12,7 +12,7 @@ All of the transitions here, from the `/snap/bin/foo -> /usr/bin/snap`, to `snap
 
 Applications built with snapcraft usually have one more step. The actual command that was spelled out in the `snapcraft.yaml` file is moved to a shell wrapper script `command-SNAP-APP-wrapper`. The wrapper sets `PATH`, `LD_LIBRARY_PATH` and executes the real command.
 
-## In depth: applying confinement
+## Applying confinement
 
 There are two main parts of the confinement that are applied to each process: _apparmor_ and _seccomp_.
 
@@ -28,7 +28,7 @@ The seccomp profile is stored on disk and is loaded and parsed each time. The pr
 
 The syntax for expressing seccomp profiles is unique to snapd. You can find more about this in the snapd source code.
 
-## In depth: setting up the mount namespace
+## Setting up the mount namespace
 
 The mount namespace defines what a process "sees" in the file system. Two process running on the same kernel can see different root file system and set of mount points thanks to this feature. Snappy uses this feature extensively to construct a consistent look of the file system that is not strongly affected by how the host distribution arranges the file system.
 
@@ -61,6 +61,6 @@ The details are somewhat complicated but the result is that:
 
 Keep in mind that the core snap which now acts as the root file system is read only. This is not a limitation of the security sandbox but an inherent property of the squashfs file system that snaps rely on.
 
-## Tech detail: preserving the mount namespace
+## Preserving the mount namespace
 
 `snap-confine` prepares the mount namespace and then preserves it for subsequent runs of applications in the same snap. The prepared namespace is saved as a bind mounted `nsfs` (namespace file system) file in `/run/ns/snapd/$SNAP_NAME.mnt`. As with all files in `/run` the mount namespace is not preserved across system reboots.
