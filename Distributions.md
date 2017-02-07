@@ -7,9 +7,9 @@ listed environments.  Not all environments are listed, see below for details.
 
 | Operating System    | Status      | Version | Notes                   |
 | ------------------- |:-----------:| ------- | ----------------------- |
-| Ubuntu 14.04 LTS    | In progress | TBD     |                         |
-| Ubuntu 16.04 LTS    | Supported   | 2.20.1  |                         |
-| Debian (testing)    | Outdated    | 2.20    | _devmode_               |
+| Ubuntu 14.04 LTS    | Supported   | 2.21    |                         |
+| Ubuntu 16.04 LTS    | Supported   | 2.21    |                         |
+| Debian (testing)    | Supported   | 2.21    | _devmode_               |
 | Debian (unstable)   | Supported   | 2.21    | _devmode_               |
 | Fedora 25           | In progress | N/A     | _devmode_, _no-classic_ |
 | CentOS 7            | Unsupported | N/A     | N/A                     |
@@ -94,7 +94,7 @@ repository.
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.20 (testing), 2.21 (unstable)                                  |
+| Version      | 2.21 (testing), 2.21 (unstable)                                  |
 | Confinement  | none                                                             |
 | Vendorized   | no                                                               |
 | Automatic CI | no                                                               |
@@ -128,7 +128,7 @@ system, but this will not be ready for Stretch.
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.20.1 (Loki)                                                    |
+| Version      | 2.21 (Loki)                                                      |
 | Confinement  | apparmor, seccomp                                                |
 | Vendorized   | yes                                                              |
 | Automatic CI | indirectly, via ubuntu                                           |
@@ -256,7 +256,7 @@ binary golang compiler.
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.20.1 (Xenial), 2.20.1 (Yakkety), 2.20.1 (Zesty)                |
+| Version      | 2.21 (Trusty), 2.21 (Xenial), 2.21 (Yakkety), 2.22 (Zesty)       |
 | Confinement  | apparmor, seccomp                                                |
 | Vendorized   | yes                                                              |
 | Automatic CI | with autopkgtest and spread                                      |
@@ -272,6 +272,8 @@ Xenial releases are made. Releases for Yakkety and Zesty are derived from the
 Xenial release. Ongoing work on Trusty is made with separate packaging.
 
 ### Snapd on Ubuntu 14.04 (Trusty)
+
+Snapd was released into 14.04 as an add-on package (it is not installed by default).
 
 ### Essential Dependencies in Ubuntu
 
