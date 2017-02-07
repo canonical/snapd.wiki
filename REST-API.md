@@ -222,6 +222,10 @@ together with `q`. This is meant for things like autocompletion. The
 match is exact (i.e. find would return 0 or 1 results) unless the
 string ends in `*`.
 
+#### `section`
+
+Section in the store to search. Use `GET /v2/sections` to get the names of the sections.
+
 #### `select`
 
 Alter the collection searched:
