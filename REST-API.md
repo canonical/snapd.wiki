@@ -770,3 +770,17 @@ See return from GET.
 * Return: current changes or standard error
 
 Returns an array containing all the changes as that would have been returned from `/v2/changes/[id]`.
+
+## `GET /v2/sections`
+
+* Description: Get the store sections
+* Access: guest
+* Operation: sync
+* Return: an array containing the store section names
+
+### Result
+
+Example:
+```javascript
+["featured","database","ops","messaging","media","internet-of-things"]
+```
