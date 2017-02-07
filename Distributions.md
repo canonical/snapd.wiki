@@ -105,7 +105,7 @@ _Steve Langasek_ and _Michael Hudson-Doyle_. Snapd is available as the [`snapd`]
 that the user is not expected to explicitly install).
 
 Upstream development is not actively tested on Debian. This is tracked as
-https://github.com/snapcore/snapd/issues/2553
+https://bugs.launchpad.net/snapd/+bug/1657101
 
 Debian doesn't support confinement at this stage. This is caused by
 non-upstreamed patches to the Linux kernel that expand what apparmor is capable
@@ -160,8 +160,8 @@ into Fedora 24 and 25 (Fedora 23 is affected by another issue but it is not
 essential as that release is no longer supported).
 
 Bugs blocking Fedora release:
- - https://github.com/snapcore/snapd/issues/2568
- - https://github.com/snapcore/snapd/issues/2569
+ - https://bugs.launchpad.net/snapd/+bug/1657099
+ - https://bugs.launchpad.net/snapd/+bug/1657100
 
 In the past Fedora work was progressing in a COPR repository but since it was
 approved into the distribution the work has moved entirely into the official
@@ -216,7 +216,7 @@ maintain this repository or merge it into the official repository then please
 open an issue or get back to us in any way.
 
 Bugs blocking OpenSUSE release:
- - https://github.com/snapcore/snapd/issues/2576
+ - hhttps://bugs.launchpad.net/snapd/+bug/1657098
 
 In addition, we need to investigate the rules with regards to bundling
 dependencies in golang projects. If allowed then snapd can build as-is. If not
