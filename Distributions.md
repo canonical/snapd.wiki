@@ -18,6 +18,7 @@ listed environments.  Not all environments are listed, see below for details.
 | Gentoo              | Outdated    | 2.15    | _devmode_               |
 | OpenSUSE Leap 42.2  | Unsupported | TBD     | N/A                     |
 | OpenSUSE Tumbleweed | Unsupported | TBD     | N/A                     |
+| Yocto | Unsupported | TBD     | N/A                     |
 
 _devmode_: confinement technology is not fully supported and all snaps are
 installed in development mode.
@@ -293,6 +294,10 @@ receive further support.
 Note that the 14.04 build of snapd uses `golang-1.6`.
 
 ## OpenWRT
+
+TBD
+
+## Yocto
 
 TBD
 
