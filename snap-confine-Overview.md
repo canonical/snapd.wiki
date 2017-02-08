@@ -113,7 +113,8 @@ Examples:
         setegid <=1
 
         # Allow mknod for regular files
-￼        mknod - |S_IFREG -
+        mknod - |S_IFREG
+
 
 Limitations
  * seccomp argument filtering currently only allows specifying positive integers as
