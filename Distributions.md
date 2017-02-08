@@ -52,7 +52,7 @@ is likely that the next packaging update will bring both versions in sync as it
 is now done in Ubuntu.
 
 Upstream development is not actively tested on Arch. This is tracked as
-https://github.com/snapcore/snapd/issues/2552
+https://bugs.launchpad.net/snapd/+bug/1657102
 
 Arch doesn't support confinement at this stage. This is caused by
 non-upstreamed patches to the Linux kernel that expand what apparmor is capable
