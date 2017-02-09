@@ -134,9 +134,9 @@ well-known DBus connection name _(snapd 2.20+)._
 
 * Auto-Connect: no
 * Attributes:
-    * name (slot): well-known DBus connection name (eg, `org.foo.bar`)
+    * name (slot): well-known DBus connection name for the service (eg, `org.foo.bar`)
     * bus (slot): DBus bus to use (ie, `session` or `system`)
-    * name (plug): well-known DBus connection name of providing snap
+    * name (plug): well-known DBus connection name of the service from the providing snap
     * bus (plug): DBus bus to use for providing snap
 
 Snaps that want to communicate via a well-known DBus connection name
@@ -156,6 +156,10 @@ from GNOME, KDE, etc to integrate into the desktop session. Future
 versions of snapd may allow greater flexibility for bus policy, DBus
 interfaces and DBus paths and also support session services and DBus
 activation.
+
+Note: when developing snaps using devmode for DBus system services, the slot
+implementation must use this interface so that snapd may adjust the DBus bus
+policy so the snap may use the system bus.
 
 ### gsettings
 
