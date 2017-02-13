@@ -4,7 +4,6 @@ Task  | Difficulty | Asignee
 ---- | ---------- | -------
 Extend tests/main/searching to find things in any channel | Low hanging fruit |
 Extend tests/main/snap-info with "apps" | Low hanging fruit |
-Extend tests/main/snap-info with "contact" (PR #2570) | Low hanging fruit |
 Extend tests/main/snap-info with "size" | Low hanging fruit |
 Write spread test for the gpio interface | Low hanging fruit | 
 Extend network-control interface test to check network namespaces | Medium |
