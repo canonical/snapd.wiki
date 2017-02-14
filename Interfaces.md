@@ -562,6 +562,13 @@ networking information.
 
 * Auto-Connect: no
 
+### network-setup-control
+
+Can read/write network setup configuration files. This is restricted because it gives
+access to system network configuration which can container network security details.
+
+ * Auto-Connect: no
+
 ### network-setup-observe
 
 Can read network setup configuration files. This is restricted because it gives
