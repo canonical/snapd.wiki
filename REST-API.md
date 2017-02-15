@@ -826,7 +826,17 @@ Example:
 * Description: TBD
 * Access: trusted
 * Operation: sync
-* Return: TBD
+* Return: array of users
+
+### Response
+
+Example:
+```javascript
+[
+    { "id": 1, "username": "user1@example.com" },
+    { "id": 2, "username": "user2@example.com" }
+]
+```
 
 ## `GET /v2/sections`
 
