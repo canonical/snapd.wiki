@@ -784,6 +784,20 @@ See return from GET.
 
 Returns an array containing all the changes as that would have been returned from `/v2/changes/[id]`.
 
+## `POST /v2/snapctl`
+
+* Description: TBD
+* Access: TBD
+* Operation: sync
+* Return: TBD
+
+## `GET /v2/users`
+
+* Description: TBD
+* Access: trusted
+* Operation: sync
+* Return: TBD
+
 ## `GET /v2/sections`
 
 * Description: Get the store sections
@@ -797,3 +811,17 @@ Example:
 ```javascript
 ["featured","database","ops","messaging","media","internet-of-things"]
 ```
+
+## `GET /v2/aliases`
+
+* Description: Get the configured aliases
+* Access: guest
+* Operation: sync
+* Return: TBD
+
+## `POST /v2/aliases`
+
+* Description: TBD
+* Access: guest
+* Operation: sync
+* Return: TBD
