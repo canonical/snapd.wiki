@@ -837,7 +837,7 @@ Example:
 #### Alias Fields
 
 * `app`: The name of the app being aliased.
-* `status`: The status of the alias (either `enabled, `disabled`, `auto` or unset).
+* `status`: The status of the alias (either `enabled`, `disabled`, `auto` or unset).
 
 ## `POST /v2/aliases`
 
