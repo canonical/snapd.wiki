@@ -843,7 +843,7 @@ Example:
 
 * Description: Change state of aliases
 * Access: guest
-* Operation: sync
+* Operation: async
 * Return: 200 OK or an error
 
 ### Request
