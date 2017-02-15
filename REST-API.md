@@ -791,6 +791,36 @@ Returns an array containing all the changes as that would have been returned fro
 * Operation: sync
 * Return: TBD
 
+### Request
+
+Example:
+```javascript
+{
+    "context-id": "ABCDEF",
+    "args": [ "get", "username" ]
+}
+```
+
+#### Fields
+
+* `context-id`: Context for this call.
+* `args`: Arguments to snapctl.
+
+### Response
+
+Example:
+```javascript
+{
+    "stdout": "",
+    "stderr": ""
+}
+```
+
+#### Fields
+
+* `stdout`: Data written to stdout from snapctl command.
+* `stderr`: Data written to stderr from snapctl command.
+
 ## `GET /v2/users`
 
 * Description: TBD
