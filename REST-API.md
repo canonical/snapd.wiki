@@ -25,106 +25,91 @@ Authorization: Macaroon root="serialized-store-macaroon",discharge="discharge-fo
 
 ## Responses
 
-All responses are `application/json` unless noted otherwise. There are
-three standard return types:
-
-* Standard return value
-* Background operation
-* Error
-
-Status codes follow that of HTTP. Standard and background operation responses
-are capable of returning additional meta data key/values as part of the returned
-JSON object.
-
-### Standard return value
+### Synchronous Response
 
 For a standard synchronous operation, the following JSON object is
 returned:
 
+Example:
 ```javascript
 {
-    "result": {},               // Extra resource/action specific data
-    "status": "OK",
-    "status-code": 200,
     "type": "sync"
+    "status-code": 200,
+    "status": "OK",
+    "result": { "name": "value" }
 }
 ```
 
-The HTTP code will be 200 (`OK`), or 201 (`Created`, in which case the
-`Location` HTTP header will be set), as appropriate.
+#### Fields
 
-### Background operation
+* `type`: Always `sync`.
+* `status-code`: HTTP status code matching the HTTP status line.
+* `status`: HTTP reason phrase matching the HTTP status line.
+* `result`: Result from the request. This can be any JSON structure and is commonly either an object or an array.
 
-When a request results in a background operation, the HTTP code is set
-to 202 (`Accepted`) and the `Location` HTTP header is set to the
-operation's URL, which is `/v2/changes/{change-id}`.
+### Asynchronous Response
 
-The body is a JSON object with the following structure:
+When a request takes time to complete an asynchronous response is returned.
+The request is assigned a change id, which can be checked by requesting `GET /v2/changes/[id]`.
 
+Example:
 ```javascript
 {
-    "result": {
-        ...
-    },
-    "status": "Accepted",
-    "status-code": 202,
     "type": "async"
-    "change": "adWf",
+    "status-code": 202,
+    "status": "Accepted",
+    "change": "401"
 }
 ```
 
-Information about the background operation progress can be retrieved
-by making a GET request to the URL returned in the `Location` header, 
-which includes a reference to the same change returned in the JSON reply.
+#### Fields
 
-### Error
+* `type`: Always `async`.
+* `status-code`: HTTP status code matching the HTTP status line (always 202).
+* `status`: HTTP reason phrase matching the HTTP status line (always `Accepted`).
+* `change`: Id of the change in progress.
 
-There are various situations in which something may immediately go
-wrong, in those cases, the following return value is used:
+### Error Response
 
+If a request cannot be completed, an error response is returned.
+
+Example:
 ```javascript
 {
-    "result": {
-        "message": "human-friendly description of the cause of the error",
-        "kind": "store-error",  // one of a list of kinds (TBD), only present iff "value" is present
-        "value": {"...": "..."} // kind-specific object, as required
-    },
-    "status": "Bad Request", // text description of status-code
-    "status-code": 400,      // or 401, etc. (same as HTTP code)
     "type": "error"
+    "status-code": 401,
+    "status": "Unauthorized",
+    "result": {
+        "message": "access denied",
+        "kind": "login-required",
+    }
 }
 ```
 
-HTTP code must be one of of 400, 401, 403, 404, 405, 409, 412 or 500.
+#### Fields
 
-Error *results* will also be used in the output of `async` responses.
+* `type`: Always `error`.
+* `status-code`: HTTP status code matching the HTTP status line.
+* `status`: HTTP reason phrase matching the HTTP status line.
+* `result`: Error information.
 
-If, in implementing a client, you find yourself keying off of
-`message` to alter the behaviour of your client to e.g. better inform
-the user of the error or otherwise adapt to the error condition,
-**STOP** and *talk to us*; this is where `kind` comes in. New entries
-for `kind` (and associated `value` metadata) will be added as needed
-by client implementations.
+#### Result Fields
+
+* `message`: Description of the error, suitable for displaying to a user.
+* `kind`: Unique code for the error, to enable a snapd client to display appropriate behaviour (optional).
 
 #### Error kinds
 
-kind               | value description
--------------------|--------------------
-`two-factor-required` | the client needs to retry the `login` command including an OTP
-`two-factor-failed` | the OTP provided wasn't recognised
-`login-required` | the requested operation cannot be performed without an authenticated user. This is the kind of any other 401 Unauthorized response.
-`invalid-auth-data` | the authentication data provided failed to validate (e.g. a malformed email address). The `value` of the error is an object with a key per failed field and a list of the failures on each field.
-`terms-not-accepted` | the user has not accepted the store's terms of service.
-`no-payment-methods` | the user does not have a payment method registered to complete a purchase.
-`payment-declined` | the user's payment method was declined by the payment provider.
-`snap-already-installed` | the requested snap is already installed.
-`snap-not-installed` | the requested snap is not installed.
-`snap-no-update-available` | the requested snap does not have an update available.
-
-### Timestamps
-
-Timestamps are presented in RFC3339 format, with µs precision, and in
-UTC. For example, `2009-02-13T23:31:31.234567Z`.
+* `two-factor-required`: the client needs to retry the `login` command including an OTP
+* `two-factor-failed`: the OTP provided wasn't recognised
+* `login-required`: the requested operation cannot be performed without an authenticated user. This is the kind of any other 401 Unauthorized response.
+* `invalid-auth-data`: the authentication data provided failed to validate (e.g. a malformed email address). The `value` of the error is an object with a key per failed field and a list of the failures on each field.
+* `terms-not-accepted`: the user has not accepted the store's terms of service.
+* `no-payment-methods`: the user does not have a payment method registered to complete a purchase.
+* `payment-declined`: the user's payment method was declined by the payment provider.
+* `snap-already-installed`: the requested snap is already installed.
+* `snap-not-installed`: the requested snap is not installed.
+* `snap-no-update-available`: the requested snap does not have an update available.
 
 ## `GET /`
 
@@ -370,7 +355,7 @@ In addition to the fields described in `/v2/find`:
 * `apps`: JSON array of apps the snap provides. See below for fields.
 * `devmode`: true if the snap is currently installed in development mode.
 * `installed-size`: how much space the snap itself (not its data) uses.
-* `install-date`: the date and time when the snap was installed.
+* `install-date`: the date and time when the snap was installed in RFC3339 UTC format.
 * `status`: can be either `installed` or `active` (i.e. is current).
 * `tracking-channel`: the channel updates will be installed from.
 * `trymode`: true if the app was installed in try mode.
@@ -740,8 +725,8 @@ Example:
 * `status`: Human readable description of the change status.
 * `tasks`: array of objects describing tasks in this change (optional, see below).
 * `ready`: true if this change has completed.
-* `spawn-time`: the time this change started.
-* `ready-time`: the time this change completed (omitted if not completed).
+* `spawn-time`: the time this change started in in RFC3339 UTC format with µs precision.
+* `ready-time`: the time this change completed in RFC3339 UTC format with µs precision. (omitted if not completed).
 * `data`: result of the change (optional, omitted until completed).
 
 #### Task Fields
@@ -751,8 +736,8 @@ Example:
 * `summary`: Human readable description of the task.
 * `status`: Human readable description of the task status.
 * `progress`: object containing the current progress of this task. `label` is a human readable description of the progress, `done` and `total` are numbers showing the progress of this task.
-* `spawn-time`: the time this task started.
-* `ready-time`: the time this task completed (omitted if not completed).
+* `spawn-time`: the time this task started in RFC3339 UTC format with µs precision.
+* `ready-time`: the time this task completed in RFC3339 UTC format with µs precision (omitted if not completed).
 
 ## `POST /v2/changes/[id]`
 
