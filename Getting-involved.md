@@ -3,8 +3,8 @@ If you are interested in contributing to the snapd project you can work in any t
 Task  | Difficulty | Assignee
 ---- | ---------- | -------
 Extend tests/main/searching to find things in any channel | Low hanging fruit |
-Extend tests/main/snap-info with "apps" | Low hanging fruit |
-Extend tests/main/snap-info with "size" | Low hanging fruit |
+Extend tests/main/snap-info with "apps" | Low hanging fruit | sparkin |
+Extend tests/main/snap-info with "size" | Low hanging fruit | sparkin |
 Write spread test for the gpio interface | Low hanging fruit | 
 Extend network-control interface test to check network namespaces | Medium |
 Extend system-observe interface test to work with ps-mem | Medium |
