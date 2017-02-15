@@ -12,17 +12,16 @@ is `/run/snapd.socket`.
 
 ## Authentication
 
-The API documents three levels of access: *guest*, *authenticated* and
-*trusted*. The trusted level is allowed to modify all aspects of the
-system, the authenticated level can query most but not all aspects,
-and the guest level can only query static system-level information.
+The API documents three levels of access: *open*, *authenticated* and
+*root*. Guest access is allowed to anyone who can connect to the snapd
+socket. Authenticated access requires suitable authorization to be provided with
+a request. Root requires the requester to be the root user. The root user also
+gains authenticated access without having to send authorization.
 
-Authentication over the unix socket is delegated to UNIX ACLs, and
-uses `SO_PEERCRED` to determine privilege levels. In essence this
-means that a user will be either *authenticated* or *trusted*, with
-the latter restricted to the superuser.
-
-[//]: # (QUESTION: map system user nobody to guest?)
+Authorization is provided by sending a Macaroon with the HTTP Authorization header. For example:
+```
+Authorization: Macaroon root="serialized-store-macaroon",discharge="discharge-for-macaroon-authentication"
+```
 
 ## Responses
 
@@ -134,7 +133,7 @@ Reserved for human-readable content describing the service.
 ## `GET /v2/system-info`
 
 * Description: Server configuration and environment information
-* Access: guest
+* Access: open
 * Operation: sync
 * Return: Dict with the operating system's key values.
 
@@ -166,7 +165,7 @@ Example:
 ## `POST /v2/login`
 
 * Description: Log user in the store
-* Access: trusted
+* Access: root
 * Operation: sync
 * Return: Dict with the authenticated user information or error.
 
@@ -205,7 +204,7 @@ Example:
 ## `POST /v2/logout`
 
 * Description: Log user out of the store
-* Access: trusted
+* Access: root
 * Operation: sync
 * Return: 200 OK or an error
 
@@ -317,8 +316,8 @@ Example:
 
 ## `GET /v2/snaps`
 
-* Description: List of snaps
-* Access: authenticated
+* Description: List installed snaps
+* Access: open
 * Operation: sync
 * Return: list of snaps installed in this Ubuntu Core system, as for `/v2/find`
 
@@ -387,7 +386,7 @@ furthermore, `download-size`, `screenshots` and `prices` cannot occur in the out
 ## `POST /v2/snaps`
 
 * Description: Install, refresh, revert, remove snaps
-* Access: trusted
+* Access: authenticated
 * Operation: async
 * Return: background operation or standard error
 
@@ -410,14 +409,14 @@ This endpoint also a `multipart/form-data` request with one file named "snap".
 ## `GET /v2/snaps/[name]`
 
 * Description: Details for an installed snap
-* Access: authenticated
+* Access: open
 * Operation: sync
 * Return: snap details (as in `/v2/snaps`)
 
 ## `POST /v2/snaps/[name]`
 
 * Description: Install, refresh, remove, revert, enable or disable
-* Access: trusted
+* Access: authenticated
 * Operation: async
 * Return: background operation or standard error
 
@@ -439,7 +438,7 @@ Example:
 ## `GET /v2/snaps/[name]/conf`
 
 * Description: Configuration details for an installed snap
-* Access: superuser only
+* Access: root
 * Operation: sync
 * Return: JSON map of configuration keys and values
 
@@ -453,7 +452,7 @@ Request the configuration values corresponding to the specific keys
 ## `PUT /v2/snaps/[name]/conf`
 
 * Description: Set the configuration details for an installed snap
-* Access: superuser only
+* Access: root
 * Operation: async
 * Return: background operation or standard error
 
@@ -475,14 +474,14 @@ Example:
   the filename.
 
   This fetches the icon from the snap itself.
-* Access: guest
+* Access: open
 
 This is *not* a standard return type.
 
 ## `POST /v2/assertions`
 
 * Description: Tries to add an assertion to the system assertion database.
-* Authorization: trusted
+* Authorization: root
 * Operation: sync
 
 The body of the request provides the assertion to add. The assertion
@@ -621,7 +620,7 @@ Example:
 ## `POST /v2/create-user`
 
 * Description: Create a local user
-* Access: trusted
+* Access: root
 * Operation: sync
 * Return: an object with the created username and the ssh keys imported.
 
@@ -824,7 +823,7 @@ Example:
 ## `GET /v2/users`
 
 * Description: TBD
-* Access: trusted
+* Access: root
 * Operation: sync
 * Return: array of users
 
@@ -841,7 +840,7 @@ Example:
 ## `GET /v2/sections`
 
 * Description: Get the store sections
-* Access: guest
+* Access: open
 * Operation: sync
 * Return: an array containing the store section names
 
@@ -855,7 +854,7 @@ Example:
 ## `GET /v2/aliases`
 
 * Description: Lists aliases in the system
-* Access: guest
+* Access: open
 * Operation: sync
 * Return: JSON map of aliases aliases for each snap
 
