@@ -138,7 +138,7 @@ Reserved for human-readable content describing the service.
 * Operation: sync
 * Return: Dict with the operating system's key values.
 
-### Result:
+### Response
 
 Example:
 ```javascript
@@ -301,7 +301,7 @@ Example:
 * `type`: the type of snap; one of `app`, `kernel`, `gadget`, or `os`.
 * `version`: a string representing the version.
 
-#### Result meta data:
+#### Response meta data:
 
 Example:
 ```javascript
@@ -771,7 +771,7 @@ Example:
 }
 ```
 
-### Result
+### Response
 
 See return from GET.
 
@@ -835,7 +835,7 @@ Example:
 * Operation: sync
 * Return: an array containing the store section names
 
-### Result
+### Response
 
 Example:
 ```javascript
