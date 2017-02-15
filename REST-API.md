@@ -809,19 +809,56 @@ Returns an array containing all the changes as that would have been returned fro
 
 Example:
 ```javascript
-["featured","database","ops","messaging","media","internet-of-things"]
+[ "featured", "database", "ops", "messaging", "media", "internet-of-things" ]
 ```
 
 ## `GET /v2/aliases`
 
-* Description: Get the configured aliases
+* Description: Lists aliases in the system
 * Access: guest
 * Operation: sync
-* Return: TBD
+* Return: JSON map of aliases aliases for each snap
+
+### Response
+
+Example:
+```javascript
+{
+    "snap1": {
+        "alias1": { "app": "app1", "status": "enabled" }, 
+        "alias2": { "app": "app1" }
+    },
+    "snap2": {
+        "alias3": { "app": "app2"}
+    }
+}
+```
+
+#### Alias Fields
+
+* `app`: The name of the app being aliased.
+* `status`: The status of the alias (either `enabled or `disabled` or unset).
 
 ## `POST /v2/aliases`
 
-* Description: TBD
+* Description: Change state of aliases
 * Access: guest
 * Operation: sync
-* Return: TBD
+* Return: 200 OK or an error
+
+### Request
+
+Example:
+```javascript
+{
+    "action": "enable",
+    "snap": "snap1",
+    "aliases": ["alias1", "alias2"]
+}
+```
+
+#### Fields
+
+* `action`: Either `alias` (enable), `unalias` (disable) or `reset` (return to default state).
+* `snap`: The name of the snap to modify.
+* `aliases`: The name of the aliases to modify.
