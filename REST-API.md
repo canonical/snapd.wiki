@@ -786,10 +786,10 @@ Returns an array containing all the changes as that would have been returned fro
 
 ## `POST /v2/snapctl`
 
-* Description: TBD
-* Access: TBD
+* Description: Run snapctl command
+* Access: authenticated
 * Operation: sync
-* Return: TBD
+* Return: command output or standard error
 
 ### Request
 
