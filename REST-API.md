@@ -842,9 +842,9 @@ Example:
 ## `POST /v2/aliases`
 
 * Description: Change state of aliases
-* Access: guest
+* Access: authenticated
 * Operation: async
-* Return: 200 OK or an error
+* Return:  background operation or standard error
 
 ### Request
 
