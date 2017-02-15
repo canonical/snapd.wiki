@@ -211,7 +211,7 @@ Example:
 ## `GET /v2/find`
 
 * Description: Find snaps in the store
-* Access: authenticated
+* Access: open or authenticated
 * Operation: sync
 * Return: list of snaps in the store that match the search term and
   that this system can handle.
