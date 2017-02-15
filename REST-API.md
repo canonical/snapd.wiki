@@ -13,10 +13,10 @@ is `/run/snapd.socket`.
 ## Authentication
 
 The API documents three levels of access: *open*, *authenticated* and
-*root*. Guest access is allowed to anyone who can connect to the snapd
-socket. Authenticated access requires suitable authorization to be provided with
-a request. Root requires the requester to be the root user. The root user also
-gains authenticated access without having to send authorization.
+*root*.
+APIs with open access will succeed without authorization. Authenticated access requires suitable authorization to be provided with each request.
+Root requires the requester to be the root user.
+The root user also gains authenticated access without having to send authorization.
 
 Authorization is provided by sending a Macaroon with the HTTP Authorization header. For example:
 ```
