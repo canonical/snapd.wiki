@@ -811,7 +811,7 @@ Example:
 Example:
 ```javascript
 {
-    "stdout": "",
+    "stdout": "username",
     "stderr": ""
 }
 ```
