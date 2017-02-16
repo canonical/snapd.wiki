@@ -479,7 +479,7 @@ prerequisite in the database.
 ## `GET /v2/assertions/[assertionType]`
 
 * Description: Get all the assertions in the system assertion database of the given type matching the header filters passed as query parameters
-* Access: authenticated
+* Access: open
 * Operation: sync
 * Return: stream of assertions
 
