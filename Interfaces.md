@@ -263,7 +263,7 @@ since X does not prevent eavesdropping or apps interfering with one another.
 ### account-control
 
 Can create and delete non-system extra users and change the password for
-non-system extra users _(snapd 2.22+)._
+non-system extra users _(snapd 2.22+)_.
 
 * Auto-Connect: no
 
@@ -324,6 +324,15 @@ Read, write and target can start with either ``$SNAP``, ``$SNAP_DATA`` or
 ``$SNAP_COMMON`` to refer to the designated directory. The content attribute
 specified of the consuming snap (plug) must have a content attribute match in
 the providing snap (slot).
+
+### core-support ###
+
+Can control all aspects of systemd via the systemctl command, update rsyslog
+configuration, update systemd-timesyncd configuration and update/apply
+sysctl configuration which gives privileged access to the system
+_(snapd 2.22+)_. Reserved for `core` snaps (`type: os`). 
+
+* Auto-Connect: no
 
 ### cups-control
 
