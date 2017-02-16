@@ -504,6 +504,7 @@ Note, to determine the boundary between assertions the headers need to be decode
 * Description: Tries to add an assertion to the system assertion database.
 * Authorization: root
 * Operation: sync
+* Return: 200 OK or an error
 
 The body of the request provides the assertion to add. The assertion
 may also be a newer revision of a pre-existing assertion that it will replace.
