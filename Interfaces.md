@@ -467,7 +467,7 @@ the consuming snap can use the device via the path specified by the connected
 slot.
 
 ### io-ports-control
-Can make write to /dev/ports to change the I/O port permissions and privilege
+Can make write to /dev/port to change the I/O port permissions and privilege
 level of the calling process and disable interrupts (_2.21+_).
 
 * Auto-Connect: no
@@ -531,7 +531,7 @@ established with the upstream LXD project.
 
 ### mir
 
-Can access snaps providing the mir display server interface
+Can access snaps providing the mir display server interface.
 
 * Auto-Connect: yes
 
@@ -574,7 +574,8 @@ networking information.
 ### network-setup-control
 
 Can read/write network setup configuration files. This is restricted because it gives
-access to system network configuration which can container network security details.
+access to system network configuration which can container network security details
+_(snapd 2.23+)_.
 
  * Auto-Connect: no
 
@@ -709,6 +710,12 @@ Can manage timezone via systemd-timedated and directly separate from ``config co
 Can access the tpm device /dev/tpm0.
 
 * Auto-Connect: no
+
+### ubuntu-download-manager ###
+
+Can access snaps providing the ubuntu-download-manager interface.
+
+* Auto-Connect: yes
 
 ### udisks2
 
