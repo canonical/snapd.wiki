@@ -463,6 +463,42 @@ Example:
 
 This is *not* a standard return type.
 
+## `GET /v2/assertions/[assertionType]`
+
+* Description: Get all the assertions in the system assertion database of the given type
+* Access: open
+* Operation: sync
+* Return: stream of assertions
+
+The response is a stream of assertions separated by double newlines.
+The X-Ubuntu-Assertions-Count header is set to the number of
+returned assertions, 0 or more.
+
+Example:
+```
+HTTP/1.1 200 OK
+Content-Type: application/x.ubuntu.assertion; bundle=y
+X-Ubuntu-Assertions-Count: 2
+<http-headers>
+
+type: <type>
+<assertion-headers>
+body-length: <length>
+sign-key-sha3-384: <key>
+
+<body>
+
+<signature>
+
+type: <type>
+<assertion-headers>
+sign-key-sha3-384: <key>
+
+<signature>
+```
+
+Note, to determine the boundary between assertions the headers need to be decoded to check if each assertion contains a body.
+
 ## `POST /v2/assertions`
 
 * Description: Tries to add an assertion to the system assertion database.
@@ -476,16 +512,18 @@ To succeed the assertion must be valid, its signature verified with a
 known public key and the assertion consistent with and its
 prerequisite in the database.
 
-## `GET /v2/assertions/[assertionType]`
+Example:
+```
+POST /v2/assertions HTTP/1.1
+Content-Type: application/x.ubuntu.assertion
+<http-headers>
 
-* Description: Get all the assertions in the system assertion database of the given type matching the header filters passed as query parameters
-* Access: open
-* Operation: sync
-* Return: stream of assertions
+type: <type>
+<assertion-headers>
+sign-key-sha3-384: <key>
 
-The response is a stream of assertions separated by double newlines.
-The X-Ubuntu-Assertions-Count header is set to the number of
-returned assertions, 0 or more.
+<signature>
+```
 
 ## `GET /v2/interfaces`
 
