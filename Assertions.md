@@ -15,9 +15,10 @@ authority-id:  <account id> # On whose authority this assertion is made
 <other field>: <value>
 ...
 revision: <int>             # Assertions can be updated with a higher revision
+body-length: <int>          # Present if a body is provided with this assertion
 sign-key-sha3-384: <key id> # Encoded key id of signing key
 
-<body>                      # Optional type-dependent body
+<body>                      # Optional type-dependent body of length `body-length` bytes
 
 <signature>                 # Encoded signature
 ```
