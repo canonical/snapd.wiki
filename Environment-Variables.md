@@ -91,6 +91,6 @@ Since `snapd 2.20` the HOME variable is not re-written when snap is under classi
 
 ### `PATH`
 
-This environment variable is re-written by snappy so that it is consistent with the view of the filesystem presented to snap applications. The value is always: `/usr/sbin:/usr/bin:/sbin:/bin:/usr/games`
+This environment variable is re-written by snappy so that it is consistent with the view of the filesystem presented to snap applications. The value is always: `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games`
 
 Since `snapd 2.20` the PATH variable is not re-written when snap is under classic confinement.
