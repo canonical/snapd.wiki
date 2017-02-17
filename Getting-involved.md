@@ -11,7 +11,7 @@ Extend system-observe interface test to work with ps-mem | Medium |
 Extend upower-observe interface test to check for snaps providing a slot | Medium |
 Write spread test for core failover: rc.local crash scenario (PR #2870) | Medium | fgimenez
 Write spread test for core failover: systemd cyclic dependency scenario | Medium | 
-Write spread test for core failover: zero size systemd binary scenario | Medium | 
+Write spread test for core failover: zero size systemd binary scenario | Medium | fgimenez
 Write spread test for core failover: zero size kernel scenario | Medium | 
 Write spread test for core failover: zero size initrd scenario | Medium | 
 Write spread test for the alsa interface | Medium | 
