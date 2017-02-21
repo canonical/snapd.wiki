@@ -231,3 +231,4 @@ Installing in devmode and developing policy can also be done; you will simply fo
  * http://manpages.ubuntu.com/manpages/xenial/man5/apparmor.d.5.html
  * http://wiki.apparmor.net/index.php/Profiling_by_hand (but use the paths listed above and don't use the `aa-genprof` or `aa-logprof` tools because they are not yet snappy-aware)
  * https://github.com/snapcore/snapd/wiki/snap-confine-Overview
+ * https://developer.ubuntu.com/en/snappy/guides/security-whitepaper/
