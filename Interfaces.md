@@ -374,6 +374,12 @@ Can configure network firewalling giving privileged access to networking.
 
 * Auto-Connect: no
 
+### framebuffer
+
+Can use the universal framebuffer (/dev/fb[0-9]*, _(snapd 2.18+)_).
+
+* Auto-Connect: no
+
 ### fuse-support
 
 Can mount fuse filesystems (as root only).
