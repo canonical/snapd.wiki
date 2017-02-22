@@ -268,7 +268,7 @@ Example:
 #### Fields
 
 * `channel`: the channel this snap is from.
-* `confinement`: the confinement requested by the snap itself; one of `strict` or `devmode`.
+* `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
 * `description`: snap description.
 * `developer`: developer who created the snap.
 * `download-size`: how big the download will be.
