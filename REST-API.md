@@ -353,12 +353,13 @@ Example:
 In addition to the fields described in `/v2/find`:
 
 * `apps`: JSON array of apps the snap provides. See below for fields.
-* `devmode`: true if the snap is currently installed in development mode.
+* `devmode`: `true` if the snap is currently installed in development mode.
 * `installed-size`: how much space the snap itself (not its data) uses.
 * `install-date`: the date and time when the snap was installed in RFC3339 UTC format.
+* `jailmode`: `true` if the app is currently installed in jail mode.
 * `status`: can be either `installed` or `active` (i.e. is current).
 * `tracking-channel`: the channel updates will be installed from.
-* `trymode`: true if the app was installed in try mode.
+* `trymode`: `true` if the app was installed in try mode.
 
 furthermore, `download-size`, `screenshots` and `prices` cannot occur in the output of `/v2/snaps`.
 
@@ -391,7 +392,7 @@ Fields:
 * `classic` Put snap in classic mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`).
 * `devmode` Put snap in development mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
 * `ignore-validation`: Ignore validation by other snaps blocking the refresh if `true` (optional, only applicable with `action` set to `refresh`).
-* `jailmode` Put snap in enforced confinement mode if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
+* `jailmode`: Put snap in enforced confinement mode if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
 * `revision`: Revision to install (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
 * `snaps`: Array of snap names to perform action on (optional, interpreted as all snaps if not present for a refresh).
 
