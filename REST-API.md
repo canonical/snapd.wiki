@@ -420,7 +420,7 @@ Content-Disposition: form-data; name="snap"; filename="hello-world_27.snap"
 The following fields are supported:
 * `action`: The action to perform, either `install` or `try` (optional, defaults to `install`).
 * `classic`: Put snap in classic mode and disable security confinement if `true` (optional).
-* `dangerous`: Put snap into development mode and disable security confinement if `true` (optional).
+* `dangerous`: Install the given snap file even if there are no pre-acknowledged signatures for it, meaning it was not verified and could be dangerous if `true` (optional, implied by `devmode`).
 * `devmode`: Put snap in development mode and disable security confinement if `true` (optional).
 * `jailmode`: Put snap in enforced confinement mode if `true` (optional).
 * `snap`: The contents of the snap file. Note that `filename` is required to be set but the value is not used. `Content-Type` is not required, but recommended.  (optional, required if `action` is `install`)
