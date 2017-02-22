@@ -1,5 +1,5 @@
 ## Versioning
- the API evolves, some changes are deemed backwards-compatible (such
+ The API evolves, some changes are deemed backwards-compatible (such
 as adding methods or verbs, or adding members to the returned JSON
 objects) and don't warrant an endpoint change; some changes won't be
 backwards compatible, and will be exposed under a new endpoint.
