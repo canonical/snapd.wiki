@@ -325,7 +325,7 @@ Read, write and target can start with either ``$SNAP``, ``$SNAP_DATA`` or
 specified of the consuming snap (plug) must have a content attribute match in
 the providing snap (slot).
 
-### core-support ###
+### core-support
 
 Can control all aspects of systemd via the systemctl command, update rsyslog
 configuration, update systemd-timesyncd configuration and update/apply
@@ -473,6 +473,7 @@ the consuming snap can use the device via the path specified by the connected
 slot.
 
 ### io-ports-control
+
 Can make write to /dev/port to change the I/O port permissions and privilege
 level of the calling process and disable interrupts (_2.21+_).
 
@@ -613,6 +614,7 @@ Enables kernel support for openvswitch _(snapd 2.20+)._
 * Auto-Connect: no
 
 ### physical-memory-control
+
 Can write to /dev/mem to access architecture-specific subset of the physical
 address space for common use cases (eg, X without KMS, dosbox, etc) when
 kernels are compiled with STRICT_DEVMEM=y (required for certified kernels).
@@ -621,6 +623,7 @@ With STRICT_DEVMEM=n, can write to all physical memory (_2.21+_).
 * Auto-Connect: no
 
 ### physical-memory-observe
+
 Can read from /dev/mem to access architecture-specific subset of the physical
 address space for common use cases (eg, X without KMS, dosbox, etc) when
 kernels are compiled with STRICT_DEVMEM=y (required for certified kernels).
@@ -717,7 +720,7 @@ Can access the tpm device /dev/tpm0.
 
 * Auto-Connect: no
 
-### ubuntu-download-manager ###
+### ubuntu-download-manager
 
 Can access snaps providing the ubuntu-download-manager interface.
 
