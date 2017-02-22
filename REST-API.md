@@ -375,7 +375,7 @@ furthermore, `download-size`, `screenshots` and `prices` cannot occur in the out
 * Operation: async
 * Return: background operation or standard error
 
-### Request
+### Store Request
 
 Example:
 ```javascript
@@ -389,7 +389,36 @@ Fields:
 * `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
 * `snaps`: Array of snap names to perform action on (optional, interpreted as all snaps if not present for a refresh).
 
-This endpoint also a `multipart/form-data` request with one file named "snap".
+### Sideload Request
+
+Snaps can be sideloaded by passing the snap content in a `multipart/form-data` request with one file named "snap".
+
+Example:
+```
+POST /v2/snaps HTTP/1.1
+Host:
+Content-Type: multipart/form-data; boundary=foo
+Content-Length: 20638
+
+--foo
+Content-Disposition: form-data; name="devmode"
+
+true
+--foo
+Content-Disposition: form-data; name="snap"; filename="hello-world_27.snap"
+
+<20480 bytes of snap file data>
+--foo
+```
+
+The following fields are supported:
+* `action`: The action to perform, either `install` or `try` (optional, defaults to `install`).
+* `classic`: Put snap in classic mode and disable security confinement if `true` (optional).
+* `dangerous`: Put snap into development mode and disable security confinement if `true` (optional).
+* `devmode`: Put snap in development mode and disable security confinement if `true` (optional).
+* `jailmode`: Put snap in enforced confinement mode if `true` (optional).
+* `snap`: The contents of the snap file. Note that `filename` is required to be set but the value is not used. `Content-Type` is not required, but recommended.  (optional, required if `action` is `install`)
+* `snap-path`: Directory to install in try mode (optional, required if `action` is `try`).
 
 ## `GET /v2/snaps/[name]`
 
