@@ -9,10 +9,7 @@ Write spread test for the gpio interface | Low hanging fruit |
 Extend network-control interface test to check network namespaces | Medium |
 Extend system-observe interface test to work with ps-mem | Medium |
 Extend upower-observe interface test to check for snaps providing a slot | Medium |
-Write spread test for core failover: rc.local crash scenario (PR #2870) | Medium | fgimenez
-Write spread test for core failover: systemd cyclic dependency scenario | Medium | fgimenez
-Write spread test for core failover: zero size systemd binary scenario (PR #2880) | Medium | fgimenez
-Write spread test for core failover: zero size kernel scenario | Medium | fgimenez
+Write spread test for core failover: systemd cyclic dependency scenario (PR #2930) | Medium | fgimenez
 Write spread test for core failover: zero size initrd scenario | Medium | fgimenez
 Write spread test for the alsa interface | Medium | 
 Write spread test for the autopilot interface (PR #2678) | Medium |  
