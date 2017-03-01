@@ -189,7 +189,7 @@ The `snappy-debug` snap can be used to help with policy violations. To use it:
 
 This will:
 
- * adjust kernel log rate limiting
+ * disable kernel log rate limiting (important to not miss policy denials. Can disable manually with `sudo sysctl -w kernel.printk_ratelimit=0`)
  * follow /var/log/syslog looking for policy violations for `foo`
  * resolve syscall names (considering `compat`)
  * make recommendations on how to fix violations
