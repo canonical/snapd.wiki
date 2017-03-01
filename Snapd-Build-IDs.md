@@ -2,7 +2,7 @@ This page contains the GNU build identifiers of particular versions of snapd.
 
 A GNU Build ID is a checksum of the essential parts of the executable that is embedded in a special section of an ELF executable. Build IDs can be used to identify the particular version of snapd. Snapd is aware of its own build identifier since the `2.22.6` release.
 
-| BuildID | Git Tag | Architecture | Meta |
+| BuildID | Version| Architecture | Meta |
 | ------- | ------- | ------------ | ---- |
 | 340f06c9df777d499c923b7b2a7bb29e836e13de | 2.22.3 (ppa)  | amd64 |... |
 | 457e180c6ac64be2d16a0733b043e7a7de213021 | 2.22.6 (ppa) | amd64 | ... |
