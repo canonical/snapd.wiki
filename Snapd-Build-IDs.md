@@ -4,4 +4,6 @@ A GNU Build ID is a checksum of the essential parts of the executable that is em
 
 | BuildID | Git Tag | Architecture | Meta |
 | ------- | ------- | ------------ | ---- |
-| ...     | ...     | ...          | ...  |
+| 340f06c9df777d499c923b7b2a7bb29e836e13de | 2.22.3 (ppa)  | amd64 |... |
+| 457e180c6ac64be2d16a0733b043e7a7de213021 | 2.22.6 (ppa) | amd64 | ... |
+| 078aec362470be65125e9558a6e0df292568fcf7 | 2.22.7 (ppa) | amd64 | ... |
