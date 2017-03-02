@@ -20,7 +20,7 @@ Write spread test for the browser-support interface | Medium |
 Write spread test for the camera interface | Medium | 
 Write spread test for the classic-support interface (PR #2604) | Medium | 
 Write spread test for the core-support interface | Medium | 
-Write spread test for the dbus interface | Medium | 
+Write spread test for the dbus interface | Medium | fgimenez
 Write spread test for the dcdbas interface | Medium | 
 Write spread test for the docker interface | Medium | 
 Write spread test for the fwupd interface | Medium | 
