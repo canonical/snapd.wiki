@@ -273,6 +273,12 @@ Can directly access ALSA devices in /dev/snd.
 
 * Auto-Connect: no
 
+### autopilot-introspection
+
+Can be introspected by autopilot
+
+* Auto-Connect: no
+
 ### avahi-observe
 
 Can browse for mDNS/DNS-SD services on the network via Avahi.
