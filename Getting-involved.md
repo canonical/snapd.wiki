@@ -28,7 +28,7 @@ Write spread test for the gsettings interface | Medium |
 Write spread test for the hidraw interface | Medium | 
 Write spread test for the i2c interface | Medium | 
 Write spread test for the io-ports interface | Medium | 
-Write spread test for the kernel-module interface | Medium | fgimenez
+Write spread test for the kernel-module interface (PR #2981) | Medium | fgimenez
 Write spread test for the location-control interface | Medium | 
 Write spread test for the lxd interface | Medium | 
 Write spread test for the lxd-support interface | Medium | 
