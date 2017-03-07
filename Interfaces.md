@@ -659,7 +659,8 @@ Can directly access connected USB devices via a raw interface _(snapd 2.18+)._
 ### serial-port
 
 Can access serial ports. This is restricted because it provides privileged
-access to configure serial port hardware.
+access to configure serial port hardware. Note that the slot is meant to be
+implemented by a gadget snap (this is not provided by the core snap).
 
 * Auto-Connect: no
 * Attributes:
