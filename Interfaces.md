@@ -180,7 +180,7 @@ owned by the user to read/write/lock.
 
 ### mpris
 
-Providing snaps implementing the Media Player Remove Interfacing Specification
+Providing snaps implementing the Media Player Remote Interfacing Specification
 (mpris) may be accessed via their well-known DBus name.
 
 Consuming snaps can access media players implementing mpris via the providing
