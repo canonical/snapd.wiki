@@ -15,7 +15,6 @@ Write spread test for the alsa interface | Medium |
 Write spread test for the autopilot interface (PR #2678) | Medium |  
 Write spread test for the avahi interface | Medium | 
 Write spread test for the bluetooth-control interface | Medium |
-Write spread test for the boot-config interface (PR #2488) | Medium |  
 Write spread test for the browser-support interface | Medium | 
 Write spread test for the camera interface | Medium | 
 Write spread test for the classic-support interface (PR #2604) | Medium | 
