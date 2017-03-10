@@ -39,7 +39,7 @@ Write spread test for the network-manager interface | Medium |
 Write spread test for the network-setup-observe interface | Medium | 
 Write spread test for the ofono interface | Medium | 
 Write spread test for the opengl interface | Medium | 
-Write spread test for the openvswitch interface | Medium | 
+Write spread test for the openvswitch interface | Medium | fgimenez
 Write spread test for the optical-drive interface | Medium | 
 Write spread test for the overmount interface (PR #2524) | Medium | 
 Write spread test for the physical-memory-control interface | Medium | 
