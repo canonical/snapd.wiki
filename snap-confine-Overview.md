@@ -129,7 +129,7 @@ It works like this:
 - when an interface is connected that uses the UDev backend: yaml udev rules are
   generated that add tags to matching hardware. These assign rules are added to
   udev via `/etc/udev/rules.d/70-snap....` for each snap. The tags are of the form
-  'snap_<snap name>_<app>'.
+  `snap_<snap name>_<app>'`.
 - when an application is launched, the launcher queries udev to detect if any
   devices are tagged for this application. If no devices are tagged for this
   application, a device cgroup is not setup
