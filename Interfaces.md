@@ -130,7 +130,7 @@ webcams.
 ### dbus
 
 Providing snaps implementing a DBus API may be accessed via their
-well-known DBus connection name _(snapd 2.20+)._
+well-known DBus connection name _(snapd 2.20+)_.
 
 * Auto-Connect: no
 * Attributes:
@@ -275,7 +275,7 @@ Can directly access ALSA devices in /dev/snd.
 
 ### autopilot-introspection
 
-Can be introspected by autopilot
+Can be introspected by autopilot _(snapd 2.24+)_.
 
 * Auto-Connect: no
 
@@ -382,7 +382,7 @@ Can configure network firewalling giving privileged access to networking.
 
 ### framebuffer
 
-Can use the universal framebuffer (/dev/fb[0-9]*, _(snapd 2.18+)_).
+Can use the universal framebuffer (/dev/fb[0-9]*, _(snapd 2.22+)_).
 
 * Auto-Connect: no
 
@@ -465,7 +465,7 @@ slot.
 ### iio
 
 Can access IIO devices. This is restricted because it provides privileged
-access to IIO hardware _(snapd 2.20+)._
+access to IIO hardware _(snapd 2.20+)_.
 
 * Auto-Connect: no
 * Attributes:
@@ -542,6 +542,12 @@ established with the upstream LXD project.
 * Auto-Connect: yes
 * Transitional: yes
 
+### maliit
+
+Can access snaps providing the maliit input interface (snapd _2.24+_).
+
+* Auto-Connect: no
+
 ### mir
 
 Can access snaps providing the mir display server interface.
@@ -588,7 +594,7 @@ networking information.
 
 Can read/write network setup configuration files. This is restricted because it gives
 access to system network configuration which can container network security details
-_(snapd 2.23+)_.
+_(snapd 2.22+)_.
 
  * Auto-Connect: no
 
@@ -609,13 +615,13 @@ configure, observe and use ofono devices.
 ### openvswitch
 
 Can access the openvswitch control socket, which gives privileged access to
-control openvswitch on the host _(snapd 2.20+)._
+control openvswitch on the host _(snapd 2.20+)_.
 
 * Auto-Connect: no
 
 ### openvswitch-support
 
-Enables kernel support for openvswitch _(snapd 2.20+)._
+Enables kernel support for openvswitch _(snapd 2.20+)_.
 
 * Auto-Connect: no
 
@@ -652,7 +658,7 @@ Can manage processes via signals and nice.
 
 ### raw-usb
 
-Can directly access connected USB devices via a raw interface _(snapd 2.18+)._
+Can directly access connected USB devices via a raw interface _(snapd 2.18+)_.
 
 * Auto-Connect: no
 
@@ -703,6 +709,12 @@ trusted apps.
 
 * Auto-Connect: no
 
+### thumbnailer-service
+
+Can access snaps providing the thumbnailer service interface (snapd _2.22+_).
+
+* Auto-Connect: no
+
 ### time-control
 
 Can set system time and date and query systemd-timedated for time information.
@@ -746,6 +758,13 @@ Can access /dev/uhid to create kernel hid devices from user-space which gives
 privileged access to HID transport drivers.
 
 * Auto-Connect: no
+
+### unity8
+
+Can access Unity8 (snapd _2.22+_). This interface is in active development and
+should not yet be used in production and its use is therefore restricted.
+
+* Auto-Connect: yes
 
 ### unity8-calendar
 
