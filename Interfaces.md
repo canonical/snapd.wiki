@@ -544,7 +544,7 @@ established with the upstream LXD project.
 
 ### maliit
 
-Can access snaps providing the maliit input interface (snapd _2.24+_).
+Can access snaps providing the maliit input interface (_snapd 2.24+_).
 
 * Auto-Connect: no
 
@@ -711,7 +711,7 @@ trusted apps.
 
 ### thumbnailer-service
 
-Can access snaps providing the thumbnailer service interface (snapd _2.22+_).
+Can access snaps providing the thumbnailer service interface (_snapd 2.22+_).
 
 * Auto-Connect: no
 
@@ -761,7 +761,7 @@ privileged access to HID transport drivers.
 
 ### unity8
 
-Can access Unity8 (snapd _2.22+_). This interface is in active development and
+Can access Unity8 (_snapd 2.22+_). This interface is in active development and
 should not yet be used in production and its use is therefore restricted.
 
 * Auto-Connect: yes
