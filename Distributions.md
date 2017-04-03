@@ -35,7 +35,7 @@ using classic confinement are not supported.
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.16 (snapd) 1.0.41 (snap-confine)                               |
+| Version      | 2.21 (snapd, snap-confine)                                       |
 | Confinement  | not available                                                    |
 | Vendorized   | no                                                               |
 | Automatic CI | no                                                               |
@@ -157,15 +157,9 @@ Loki release of elementary, snapd supports confinement based on apparmor.
 
 ## Fedora
 
-Fedora is not currently supported but there's been a great deal of work towards
-making snapd work correctly there. The two packages `snapd` and `snap-confine`
-are now accepted into Fedora. There are two issues that block general release
-into Fedora 24 and 25 (Fedora 23 is affected by another issue but it is not
-essential as that release is no longer supported).
-
-Bugs blocking Fedora release:
- - https://bugs.launchpad.net/snapd/+bug/1657099
- - https://bugs.launchpad.net/snapd/+bug/1657100
+Fedora is currently only supported on Rawhide but there's been a great deal of
+work towards making snapd work correctly there and on available stable releases
+too. The two packages `snapd` and `snap-confine` are now accepted into Fedora.
 
 In the past Fedora work was progressing in a COPR repository but since it was
 approved into the distribution the work has moved entirely into the official
@@ -173,8 +167,8 @@ git repositories instead. Snapd and snap-confine can be built and managed with
 `fedpkg`, just like any package in Fedora.
 
 Packages are maintained in the Fedora git repository. The primary contact is _Zygmunt Krynicki_.
+
  - https://admin.fedoraproject.org/pkgdb/package/rpms/snapd/
- - https://admin.fedoraproject.org/pkgdb/package/rpms/snap-confine/
 
 ### Essential Dependencies in Fedora
 
@@ -220,7 +214,7 @@ maintain this repository or merge it into the official repository then please
 open an issue or get back to us in any way.
 
 Bugs blocking OpenSUSE release:
- - hhttps://bugs.launchpad.net/snapd/+bug/1657098
+ - https://bugs.launchpad.net/snapd/+bug/1657098
 
 In addition, we need to investigate the rules with regards to bundling
 dependencies in golang projects. If allowed then snapd can build as-is. If not
