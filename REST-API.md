@@ -134,7 +134,8 @@ Example:
         "version-id": "17.04",
     },
     "on-classic": true,
-    "managed": false
+    "managed": false,
+    "kernel-version": "4.10.0-15-generic"
 }
 ```
 
@@ -145,6 +146,7 @@ Example:
 * `os-release`: Object containing release information as sourced from `/etc/os-release`. Contains `id` which is a unique ID for each OS and `version-id` which is a string describing the version of this OS.
 * `on-classic`: true if not running on fully snap managed system.
 * `managed`: true if able to manage user accounts (?).
+* `kernel-version`: version of the kernel on this system.
 * `store`: the name of the store being used (optional, omitted if using the standard store).
 
 ## `POST /v2/login`
