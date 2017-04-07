@@ -10,7 +10,7 @@ Extend network-control interface test to check network namespaces | Medium |
 Extend system-observe interface test to work with ps-mem | Medium |
 Extend upower-observe interface test to check for snaps providing a slot | Medium |
 Write spread test for core failover: systemd cyclic dependency scenario (PR #2930) | Medium | fgimenez
-Write spread test for core failover: zero size initrd scenario | Medium | fgimenez
+Write spread test for core failover: zero size initrd scenario (PR #3018) | Medium | fgimenez
 Write spread test for the alsa interface | Medium | 
 Write spread test for the autopilot interface (PR #2678) | Medium |  
 Write spread test for the avahi interface | Medium | 
@@ -19,7 +19,7 @@ Write spread test for the browser-support interface | Medium |
 Write spread test for the camera interface | Medium | 
 Write spread test for the classic-support interface (PR #2604) | Medium | 
 Write spread test for the core-support interface | Medium | 
-Write spread test for the dbus interface | Medium | fgimenez
+Write spread test for the dbus interface (PR #3014) | Medium | fgimenez
 Write spread test for the dcdbas interface | Medium | 
 Write spread test for the docker interface | Medium | 
 Write spread test for the fwupd interface | Medium | 
