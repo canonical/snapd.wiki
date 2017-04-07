@@ -131,11 +131,15 @@ Example:
     "version": "2.0.17",
     "os-release": {
         "id": "ubuntu",
-        "version-id": "17.04",
+        "version-id": "17.04"
     },
     "on-classic": true,
     "managed": false,
     "kernel-version": "4.10.0-15-generic"
+    "locations": {
+        "snap-mount-dir": "/snap",
+        "snap-bin-dir": "/snap/bin"
+    }
 }
 ```
 
@@ -148,6 +152,12 @@ Example:
 * `managed`: true if able to manage user accounts (?).
 * `kernel-version`: version of the kernel on this system.
 * `store`: the name of the store being used (optional, omitted if using the standard store).
+* `locations`: dict containing directory locations used by snapd (see below).
+
+#### Location fields
+
+* `snap-mount-dir`: directory where snaps are mounted in.
+* `snap-bin-dir`: directory where snap apps are run from.
 
 ## `POST /v2/login`
 
