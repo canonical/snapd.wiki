@@ -157,14 +157,22 @@ Loki release of elementary, snapd supports confinement based on apparmor.
 
 ## Fedora
 
-Fedora is currently only supported on Rawhide but there's been a great deal of
+| Essential    | Data                                                             |
+| -----------: | ---------------------------------------------------------------- |
+| Version      | 2.23.6 (snapd, snap-confine)                                     |
+| Confinement  | not available                                                    |
+| Vendorized   | no                                                               |
+| Automatic CI | no                                                               |
+| Bug reports  | [snapd](https://apps.fedoraproject.org/packages/snapd/bugs)      |
+
+Fedora is supported on Fedora 24 and newer but there's been a great deal of
 work towards making snapd work correctly there and on available stable releases
-too. The two packages `snapd` and `snap-confine` are now accepted into Fedora.
+too. The two packages `snapd` and `snap-confine` are in Fedora.
 
 In the past Fedora work was progressing in a COPR repository but since it was
-approved into the distribution the work has moved entirely into the official
-git repositories instead. Snapd and snap-confine can be built and managed with
-`fedpkg`, just like any package in Fedora.
+approved into the distribution, the work has moved entirely into the official
+Git repositories. Snapd can be built and managed with `fedpkg`, just like any
+package in Fedora.
 
 Packages are maintained in the Fedora git repository. The primary contact is _Zygmunt Krynicki_.
 
@@ -172,14 +180,14 @@ Packages are maintained in the Fedora git repository. The primary contact is _Zy
 
 ### Essential Dependencies in Fedora
 
-| Component   | 23       | 24       | 25       |
+| Component   | 24       | 25       | 26       |
 | ----------- |:--------:|:--------:|:--------:|
-| kernel      | 4.8.13   | 4.8.15   | 4.8.15   |
-| systemd     | 222      | 229      | 231      |
-| libseccomp  | 2.3.1    | 2.3.1    | 2.3.1    |
-| libselinux  | 2.4      | 2.5      | 2.5      |
-| golang      | 1.5.4    | 1.6.4    | 1.7.4    |
-| gcc         | 5.3.1    | 6.3.1    | 6.3.1    |
+| kernel      | 4.10.8   | 4.10.8   | 4.11.x   |
+| systemd     | 229      | 231      | 233      |
+| libseccomp  | 2.3.2    | 2.3.2    | 2.3.2    |
+| libselinux  | 2.5      | 2.5      | 2.6      |
+| golang      | 1.6.4    | 1.7.5    | 1.8.0    |
+| gcc         | 6.3.1    | 6.3.1    | 7.x.x    |
 
 ## Gentoo
 
