@@ -165,11 +165,11 @@ Loki release of elementary, snapd supports confinement based on apparmor.
 | Automatic CI | no                                                               |
 | Bug reports  | [snapd](https://apps.fedoraproject.org/packages/snapd/bugs)      |
 
-Fedora is supported on Fedora 24 and newer but there's been a great deal of
-work towards making snapd work correctly there and on available stable releases
-too. The two packages `snapd` and `snap-confine` are in Fedora.
+Fedora is supported on Fedora 24 and newer. Work is ongoing to enable support
+for full confinement of snaps using SELinux and supporting "classic confinement"
+snaps regardless of the location of the snap mount point.
 
-In the past Fedora work was progressing in a COPR repository but since it was
+In the past, Fedora work was progressing in a COPR repository. However, since it was
 approved into the distribution, the work has moved entirely into the official
 Git repositories. Snapd can be built and managed with `fedpkg`, just like any
 package in Fedora.
