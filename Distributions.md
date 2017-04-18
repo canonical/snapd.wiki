@@ -17,7 +17,7 @@ listed environments.  Not all environments are listed, see below for details.
 | Fedora Rawhide      | Supported   | 2.23.6  | _devmode_, _no-classic_ |
 | CentOS 7            | In progress | N/A     | _devmode_, _no-classic_ |
 | RHEL 7.3            | Unsupported | N/A     | N/A                     |
-| Arch                | Outdated    | 2.21    | _devmode_               |
+| Arch                | Outdated    | 2.21    | _devmode_, _no-classic_ |
 | Gentoo              | Outdated    | 2.15    | _devmode_               |
 | OpenSUSE Leap 42.2  | In progress | 2.23.6  | _devmode_               |
 | OpenSUSE Tumbleweed | In progress | 2.23.6  | _devmode_               |
@@ -49,19 +49,19 @@ _Timothy Redaelli_. Snapd is available as two packages: `snapd` and
  - https://www.archlinux.org/packages/community/x86_64/snapd/
  - https://www.archlinux.org/packages/community/x86_64/snap-confine/
 
-The released version of `snapd` is `2.16`, this is coupled with `snap-confine`
-`1.0.41`. Note that this version number denotes a pre-merged `snap-confine`. It
-is likely that the next packaging update will bring both versions in sync as it
-is now done in Ubuntu.
+The released version of `snapd` and `snap-confine` is `2.21`.
 
 Upstream development is not actively tested on Arch. This is tracked as
 https://bugs.launchpad.net/snapd/+bug/1657102
 
 Arch doesn't support confinement at this stage. This is caused by
-non-upstreamed patches to the Linux kernel that expand what apparmor is capable
+non-upstreamed patches to the Linux kernel that expand what AppArmor is capable
 of. Those patches are being continuously merged and it is expected that Arch
-will be fully confined when the user chooses to enable Apparmor on their
+will be fully confined when the user chooses to enable AppArmor on their
 system.
+
+Arch doesn't support "classic confinement" at this stage. Work is ongoing to support
+"classic confinement" snaps regardless of the location of the snap mount point.
 
 ### Essential Dependencies in Arch
 
