@@ -57,4 +57,3 @@ Write spread test for the tpm interface | Medium |
 Write spread test for the ubuntu-download-manager interface | Medium | 
 Write spread test for the udisks2 interface | Medium | 
 Write spread test for the uhid interface | Medium | 
-Write spread test for the x11 interface | Expert | 
