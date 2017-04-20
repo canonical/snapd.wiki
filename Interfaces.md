@@ -297,6 +297,13 @@ the browser's sandbox functionality.
 * Attributes:
     * allow-sandbox: true|false (defaults to ``false``)
 
+Note: for webapps that use electron or Oxide, it is often useful to disable the
+internal sandbox so that the snap uses ``allow-sandbox: false`` and rely on
+strict confinement. To do this:
+
+* for electron, use ``--no-sandbox`` on the command line for your app
+* for Oxide webviews, export ``OXIDE_NO_SANDBOX=1``
+
 ### bluetooth-control
 
 Allow to manage the kernel side Bluetooth stack.
