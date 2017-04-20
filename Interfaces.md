@@ -298,10 +298,10 @@ the browser's sandbox functionality.
     * allow-sandbox: true|false (defaults to ``false``)
 
 Note: for webapps that use electron or Oxide, it is often useful to disable the
-internal sandbox so that the snap uses ``allow-sandbox: false`` and rely on
-strict confinement. To do this:
+internal sandbox and rely on strict confinement so that the snap uses
+``allow-sandbox: false``. To do this:
 
-* for electron, use ``--no-sandbox`` on the command line for your app
+* for electron, specify ``--no-sandbox`` on the command line for your app
 * for Oxide webviews, export ``OXIDE_NO_SANDBOX=1``
 
 ### bluetooth-control
