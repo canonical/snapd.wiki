@@ -11,10 +11,10 @@ listed environments.  Not all environments are listed, see below for details.
 | Ubuntu 16.04 LTS    | Supported   | 2.21    |                         |
 | Debian (testing)    | Supported   | 2.21    | _devmode_               |
 | Debian (unstable)   | Supported   | 2.21    | _devmode_               |
-| Fedora 24           | Supported   | 2.23.6  | _devmode_, _no-classic_ |
-| Fedora 25           | Supported   | 2.23.6  | _devmode_, _no-classic_ |
-| Fedora 26           | Supported   | 2.23.6  | _devmode_, _no-classic_ |
-| Fedora Rawhide      | Supported   | 2.23.6  | _devmode_, _no-classic_ |
+| Fedora 24           | Supported   | 2.24    | _devmode_, _no-classic_ |
+| Fedora 25           | Supported   | 2.24    | _devmode_, _no-classic_ |
+| Fedora 26           | Supported   | 2.24    | _devmode_, _no-classic_ |
+| Fedora Rawhide      | Supported   | 2.24    | _devmode_, _no-classic_ |
 | CentOS 7            | In progress | N/A     | _devmode_, _no-classic_ |
 | RHEL 7.3            | Unsupported | N/A     | N/A                     |
 | Arch                | Outdated    | 2.21    | _devmode_, _no-classic_ |
@@ -159,7 +159,7 @@ Loki release of elementary, snapd supports confinement based on apparmor.
 
 | Essential    | Data                                                             |
 | -----------: | ---------------------------------------------------------------- |
-| Version      | 2.23.6 (snapd, snap-confine)                                     |
+| Version      | 2.24 (snapd, snap-confine)                                       |
 | Confinement  | not available                                                    |
 | Vendorized   | no                                                               |
 | Automatic CI | no                                                               |
@@ -186,7 +186,7 @@ Packages are maintained in the Fedora git repository. The primary contact is _Zy
 | systemd     | 229      | 231      | 233      |
 | libseccomp  | 2.3.2    | 2.3.2    | 2.3.2    |
 | libselinux  | 2.5      | 2.5      | 2.6      |
-| golang      | 1.6.4    | 1.7.5    | 1.8.0    |
+| golang      | 1.6.4    | 1.7.5    | 1.8.1    |
 | gcc         | 6.3.1    | 6.3.1    | 7.x.x    |
 
 ## Gentoo
