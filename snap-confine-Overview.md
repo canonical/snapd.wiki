@@ -27,11 +27,16 @@ The filter file contains lines with syscall names, comments that start with "#" 
 
         VALUE = ( UNSIGNED INT | KEY )
 
-        KEY = ( SOCKET DOMAIN | SOCKET TYPE | PRCTL | PRIO )
+        KEY = ( SOCKET DOMAIN | SOCKET TYPE | PRCTL | PRIO | CLONE | TIO |
+        QUOTA | MKNOD | NETLINK )
 
         SOCKET DOMAIN = ( AF_UNIX | AF_LOCAL | AF_INET | AF_INET6 | AF_IPX |
         AF_NETLINK | AF_X25 | AF_AX25 | AF_ATMPVC | AF_APPLETALK | AF_PACKET |
-        AF_ALG | AF_CAN)
+        AF_ALG | AF_CAN | AF_BRIDE | AF_NETROM | AF_ROSE | AF_NETBEUI |
+        AF_SECURITY | AF_KEY | AF_ASH | AF_ECONET | AF_SNA | AF_IRDA |
+        AF_PPPOX | AF_WANPIPE | AF_BLUETOOTH | AF_RDS | AF_LLC | AF_TIPC |
+        AF_IUCV | AF_RXRPC | AF_ISDN | AF_PHONET | AF_IEEE802154 | AF_CAIF |
+        AF_NFC | AF_VSOCK | AF_IB | AF_MLPS | PF_* synonyms supported AF_* )
 
         SOCKET TYPE = ( SOCK_STREAM | SOCK_DGRAM | SOCK_SEQPACKET | SOCK_RAW |
         SOCK_RDM | SOCK_PACKET )
@@ -71,10 +76,18 @@ The filter file contains lines with syscall names, comments that start with "#" 
 
         MKNOD = ( S_IFREG | S_IFCHR | S_IFBLK | S_IFIFO | S_IFSOCK )
 
+        NETLINK = ( NETLINK_ROUTE | NETLINK_USERSOCK | NETLINK_FIREWALL |
+        NETLINK_SOCK_DIAG | NETLINK_NFLOG | NETLINK_XFRM | 
+        NETLINK_SELINUX | NETLINK_ISCSI | NETLINK_AUDIT |
+        NETLINK_FIB_LOOKUP | NETLINK_CONNECTOR | NETLINK_NETFILTER |
+        NETLINK_IP6_FW | NETLINK_DNRTMSG | NETLINK_KOBJECT_UEVENT |
+        NETLINK_GENERIC | NETLINK_SCSITRANSPORT | NETLINK_ECRYPTFS |
+        NETLINK_RDMA NETLINK_CRYPTO NETLINK_INET_DIAG )
+
 See `man 2 socket` for details on `SOCKET DOMAIN` and `SOCKET TYPE`,
 `man 2 prctl` for `PRCTL`, `man 2 getpriority` for `PRIO`, `man 2 setns`
-for `CLONE`, `man 4 tty_ioctl` for `TIO`, `man 2 quotactl` for `QUOTA`
-and `man 2 mknod` for `MKNOD`.
+for `CLONE`, `man 4 tty_ioctl` for `TIO`, `man 2 quotactl` for `QUOTA`,
+`man 2 mknod` for `MKNOD` and `man 7 netlink` for `NETLINK`.
 
 Specifying '-' as the argument skips filtering for that argument. Not
 specifying a conditional means use exact match. The syntax is meant to reflect
