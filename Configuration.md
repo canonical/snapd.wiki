@@ -1,0 +1,1 @@
+Content moved [to the forum](https://forum.snapcraft.io/t/configuration-in-snaps/510).
