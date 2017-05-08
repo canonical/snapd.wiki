@@ -6,7 +6,6 @@ Extend tests/main/searching to find things in any channel | Low hanging fruit |
 Extend tests/main/snap-info with "apps" | Low hanging fruit |
 Extend tests/main/snap-info with "size" | Low hanging fruit |
 Write spread test for the gpio interface | Low hanging fruit | 
-Extend network-control interface test to check network namespaces (PR #3230) | Medium | fgimenez
 Extend system-observe interface test to work with ps-mem | Medium | fgimenez
 Extend upower-observe interface test to check for snaps providing a slot | Medium | fgimenez
 Write spread test for core failover: systemd cyclic dependency scenario (PR #2930) | Medium | fgimenez
@@ -35,7 +34,6 @@ Write spread test for the network-manager interface | Medium |
 Write spread test for the network-setup-observe interface | Medium | 
 Write spread test for the ofono interface | Medium | 
 Write spread test for the opengl interface | Medium | 
-Write spread test for the openvswitch interface (PR #3205) | Medium | fgimenez
 Write spread test for the optical-drive interface | Medium | 
 Write spread test for the overmount interface (PR #2524) | Medium | 
 Write spread test for the physical-memory-control interface | Medium | 
