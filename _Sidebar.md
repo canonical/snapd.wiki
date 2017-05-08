@@ -3,7 +3,6 @@
 **[[Home]]**  
 
 **[[Basics]]**  
-**[[Configuration]]**  
 **[[Interfaces]]**  
 **[[Security]]**  
 **[[Assertions]]**  
