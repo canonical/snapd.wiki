@@ -2,7 +2,6 @@
 
 **[[Home]]**  
 
-**[[Basics]]**  
 **[[Interfaces]]**  
 **[[Security]]**  
 **[[Assertions]]**  
