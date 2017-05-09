@@ -17,7 +17,7 @@ Canonical publishes some reference gadget snaps as well as gadget snaps for main
 
 # Setup files
 
-In additional to traditional snap metadata, the gadget snap also holds some setup files fundamental to the initialization and lifecycle of the device:
+In addition to traditional snap metadata, the gadget snap also holds some setup files fundamental to the initialization and lifecycle of the device:
 
 - `meta/snap.yaml` - Traditional snap details, with `type: gadget` explicitly defined.
 - `meta/gadget.yaml` - Gadget-specific information. See below.
