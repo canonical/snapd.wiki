@@ -1,6 +1,6 @@
 <!--- These need to end in two spaces for the line to be broken (YES!) -->
 
-**[[Home]]**  
+**[Forum](https://forum.snapcraft.io)**
 
 **[[Interfaces]]**  
 **[[Assertions]]**  
