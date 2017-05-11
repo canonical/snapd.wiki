@@ -3,7 +3,6 @@
 **[[Home]]**  
 
 **[[Interfaces]]**  
-**[[Security]]**  
 **[[Assertions]]**  
 **[[Snap format]]**  
 **[[Gadget snap]]**  
