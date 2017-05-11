@@ -14,5 +14,3 @@
 **[[Development]]**  
 **[[Distributions]]**  
 **[[Getting involved]]**
-
-**[snapcraft.io](http://snapcraft.io)**
