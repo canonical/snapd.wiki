@@ -107,8 +107,12 @@ Example:
 * `terms-not-accepted`: the user has not accepted the store's terms of service.
 * `no-payment-methods`: the user does not have a payment method registered to complete a purchase.
 * `payment-declined`: the user's payment method was declined by the payment provider.
+* `password-policy`: provided password doesn't meet system policy.
 * `snap-already-installed`: the requested snap is already installed.
 * `snap-not-installed`: the requested snap is not installed.
+* `snap-needs-devmode`: the requested snap needs devmode to be installed.
+* `snap-needs-classic`: the requested snap needs classic confinement to be installed.
+* `snap-needs-classic-system`: the requested snap can't be installed on the current system.
 * `snap-no-update-available`: the requested snap does not have an update available.
 
 ## `GET /`
