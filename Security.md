@@ -1,1 +1,1 @@
-Content moved [to the forum](https://forum.snapcraft.io/t/security-policy-and-sandboxing/554).
+Content moved [to the forum](https://forum.snapcraft.io/t/the-gadget-snap/696).
