@@ -4,7 +4,6 @@
 
 **[[Interfaces]]**  
 **[[Assertions]]**  
-**[[Snap format]]**  
 
 **[[REST API]]**  
 
