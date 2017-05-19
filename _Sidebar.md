@@ -5,8 +5,6 @@
 **[[Interfaces]]**  
 **[[Assertions]]**  
 **[[Snap format]]**  
-**[[Gadget snap]]**  
-**[[Kernel snap]]**  
 
 **[[REST API]]**  
 
