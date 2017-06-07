@@ -9,9 +9,8 @@ Write spread test for the gpio interface | Low hanging fruit |
 Extend system-observe interface test to work with ps-mem | Medium | fgimenez
 Extend upower-observe interface test to check for snaps providing a slot | Medium | fgimenez
 Write spread test for core failover: systemd cyclic dependency scenario (PR #2930) | Medium | fgimenez
-Write spread test for the alsa interface | Medium | fgimenez
 Write spread test for the autopilot interface (PR #2678) | Medium | fgimenez 
-Write spread test for the avahi interface | Medium | 
+Write spread test for the avahi interface | Medium | fgimenez
 Write spread test for the bluetooth-control interface | Medium |
 Write spread test for the browser-support interface | Medium | 
 Write spread test for the camera interface | Medium | 
@@ -25,7 +24,7 @@ Write spread test for the hidraw interface | Medium |
 Write spread test for the i2c interface | Medium | 
 Write spread test for the io-ports interface | Medium | 
 Write spread test for the location-control interface | Medium | 
-Write spread test for the lxd interface | Medium | 
+Write spread test for the lxd interface | Medium | mvo5
 Write spread test for the lxd-support interface | Medium | 
 Write spread test for the media-hub interface (PR #2230) | Medium | 
 Write spread test for the modem-manager interface | Medium | 
