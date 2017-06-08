@@ -31,13 +31,16 @@ Write spread test for the modem-manager interface | Medium |
 Write spread test for the mpris interface | Medium | 
 Write spread test for the network-manager interface | Medium | 
 Write spread test for the network-setup-observe interface | Medium | 
+Write spread test for the network-status interface | Medium | 
 Write spread test for the ofono interface | Medium | 
 Write spread test for the opengl interface | Medium | 
+Write spread test for the online-accounts-service interface | Medium | 
 Write spread test for the optical-drive interface | Medium | 
 Write spread test for the overmount interface (PR #2524) | Medium | 
 Write spread test for the physical-memory-control interface | Medium | 
 Write spread test for the ppp interface | Medium | 
 Write spread test for the pulseaudio interface | Medium | 
+Write spread test for the random interface | Medium | 
 Write spread test for the raw-usb interface | Medium | 
 Write spread test for the realsense interface (PR #2236) | Medium | 
 Write spread test for the removable-media interface | Medium | 
