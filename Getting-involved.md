@@ -24,6 +24,7 @@ Write spread test for the hidraw interface | Medium |
 Write spread test for the i2c interface | Medium | 
 Write spread test for the io-ports interface | Medium | 
 Write spread test for the location-control interface | Medium | 
+Write spread test for the location-observe interface | Medium | 
 Write spread test for the lxd interface | Medium | mvo5
 Write spread test for the lxd-support interface | Medium | 
 Write spread test for the media-hub interface (PR #2230) | Medium | 
@@ -51,6 +52,7 @@ Write spread test for the screen-inhibit-control interface | Medium |
 Write spread test for the serial-port interface | Medium | 
 Write spread test for the shutdown interface | Medium | 
 Write spread test for the system-trace interface | Medium | 
+Write spread test for the thumbnailer-service interface | Medium | 
 Write spread test for the timeserver-control interface | Medium | 
 Write spread test for the timezone-control interface | Medium | 
 Write spread test for the tpm interface | Medium | 
