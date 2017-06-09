@@ -29,6 +29,8 @@ Write spread test for the lxd-support interface | Medium |
 Write spread test for the media-hub interface (PR #2230) | Medium | 
 Write spread test for the modem-manager interface | Medium | 
 Write spread test for the mpris interface | Medium | 
+Write spread test for the netlink-audit interface | Medium | 
+Write spread test for the netlink-connector interface | Medium | 
 Write spread test for the network-manager interface | Medium | 
 Write spread test for the network-setup-observe interface | Medium | 
 Write spread test for the network-status interface | Medium | 
