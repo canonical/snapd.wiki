@@ -233,8 +233,7 @@ Example:
 
 #### `q`
 
-Search for snaps that match the given string. This is a weighted broad
-search, meant as the main interface to searching for snaps.
+Search for snaps that match the given string. If the query contains spaces then the search is the logical and of each word in the search. This is a weighted broad search, meant as the main interface to searching for snaps.
 
 #### `name`
 
