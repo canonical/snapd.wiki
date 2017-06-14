@@ -251,6 +251,7 @@ Example:
 [{
       "channel": "stable",
       "confinement": "strict",
+      "contact": "mailto:developer@example.com",
       "description": "Moon-buggy is a simple character graphics game, where you drive some kind of car across the moon's surface.  Unfortunately there are dangerous craters there.  Fortunately your car can jump over them!\r\n",
       "developer": "dholbach",
       "download-size": 90112,
@@ -266,6 +267,7 @@ Example:
       "version": "1.0.51.11"
       "prices": {"EUR": 1.99, "USD": 2.49}
     }, {
+      "contact": "mailto:developer@example.com",
       "description": "no description",
       "developer": "chipaca",
       "download-size": 1110016,
@@ -285,6 +287,7 @@ Example:
 
 * `channel`: the channel this snap is from.
 * `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
+* `contact`: the method of contacting the developer.
 * `description`: snap description.
 * `developer`: developer who created the snap.
 * `download-size`: how big the download will be.
