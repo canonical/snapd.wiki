@@ -143,6 +143,11 @@ Example:
     "locations": {
         "snap-mount-dir": "/snap",
         "snap-bin-dir": "/snap/bin"
+    },
+    "refresh": {
+        "last": "",
+        "next": "",
+        "schedule": ""
     }
 }
 ```
@@ -157,11 +162,18 @@ Example:
 * `kernel-version`: version of the kernel on this system.
 * `store`: the name of the store being used (optional, omitted if using the standard store).
 * `locations`: dict containing directory locations used by snapd (see below).
+* `refresh`: dict containing refresh times (optional, see below). 
 
 #### Location fields
 
 * `snap-mount-dir`: directory where snaps are mounted in.
 * `snap-bin-dir`: directory where snap apps are run from.
+
+#### Refresh fields
+
+* `last`: last time a refresh was performed.
+* `next`: next time a refresh will be performed.
+* `schedule`: scheduled that updates are being checked with.
 
 ## `POST /v2/login`
 
