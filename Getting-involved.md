@@ -11,8 +11,8 @@ Extend upower-observe interface test to check for snaps providing a slot | Mediu
 Write spread test for core failover: systemd cyclic dependency scenario (PR #2930) | Medium | fgimenez
 Write spread test for the autopilot interface (PR #2678) | Medium | fgimenez 
 Write spread test for the avahi interface | Medium | fgimenez
-Write spread test for the bluetooth-control interface | Medium |
-Write spread test for the browser-support interface | Medium | 
+Write spread test for the bluetooth-control interface | Medium | fgimenez
+Write spread test for the browser-support interface | Medium | fgimenez
 Write spread test for the camera interface | Medium | 
 Write spread test for the classic-support interface (PR #2604) | Medium | 
 Write spread test for the core-support interface | Medium | 
