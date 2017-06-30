@@ -398,6 +398,7 @@ furthermore, `download-size`, `screenshots` and `prices` cannot occur in the out
 * `name`: Name of the app, i.e. the name of the executable.
 * `aliases`: A list of alias names for this app (optional).
 * `daemon`: The type of daemon this app is. One of "simple", "forking", "oneshot", "dbus" or "notify" (optional, only applicable for daemons)
+* `desktop-file`: Path to desktop file for this app (optional).
 
 ## `POST /v2/snaps`
 
