@@ -1,1 +1,1 @@
-Content moved [to the wiki](https://forum.snapcraft.io/t/the-snap-format/698).
+Content moved [to the forum](https://forum.snapcraft.io/t/the-snap-format/698).
