@@ -148,7 +148,8 @@ Example:
         "last": "",
         "next": "",
         "schedule": ""
-    }
+    },
+    "confinement": "strict"
 }
 ```
 
@@ -162,7 +163,8 @@ Example:
 * `kernel-version`: version of the kernel on this system.
 * `store`: the name of the store being used (optional, omitted if using the standard store).
 * `locations`: dict containing directory locations used by snapd (see below).
-* `refresh`: dict containing refresh times (optional, see below). 
+* `refresh`: dict containing refresh times (optional, see below).
+* `confinement`: the level of confinement the system supports; either `strict` or `partial`.
 
 #### Location fields
 
