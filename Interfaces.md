@@ -539,14 +539,14 @@ slot.
 
 ### io-ports-control
 
-Can make write to /dev/port to change the I/O port permissions and privilege
+Can write to `/dev/port` to change the I/O port permissions and privilege
 level of the calling process and disable interrupts (_2.21+_).
 
 * Auto-Connect: no
 
 ### joystick
 
-Can make write to /dev/js* (_2.24+_).
+Can access `/dev/js*` devices (_2.24+_).
 
 * Auto-Connect: no
 
