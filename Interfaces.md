@@ -361,6 +361,14 @@ Read, write and target can start with either ``$SNAP``, ``$SNAP_DATA`` or
 specified of the consuming snap (plug) must have a content attribute match in
 the providing snap (slot).
 
+### classic-support
+
+Allows resources necessary for running as classic dimension snap which gives
+device ownership to the snap. This interface is reserved for the `classic`
+snap (_2.23_).
+
+Auto-Connect: no
+
 ### core-support
 
 Can control all aspects of systemd via the systemctl command, update rsyslog
@@ -603,7 +611,7 @@ Can access all resources and syscalls on the device for LXD to mediate
 access for its containers. This interface currently may only be
 established with the upstream LXD project.
 
-* Auto-Connect: yes
+* Auto-Connect: no
 * Transitional: yes
 
 ### maliit
