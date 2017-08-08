@@ -460,6 +460,18 @@ Can query hardware information from the system.
 
 * Auto-Connect: no
 
+### hardware-random-control
+
+Allow read/write access to `/dev/hwrng` (_2.25+_).
+
+* Auto-Connect: no
+
+### hardware-random-observe
+
+Allow read access to `/dev/hwrng` (_2.25+_).
+
+* Auto-Connect: no
+
 ### hidraw
 
 Can access hidraw devices. This is restricted because it provides privileged
@@ -600,6 +612,12 @@ Can access snaps providing the maliit input interface (_2.24+_).
 
 * Auto-Connect: no
 
+### media-hub
+
+Can access snaps providing the media-hub interface (_2.25+_).
+
+* Auto-Connect: yes
+
 ### mir
 
 Can access snaps providing the mir display server interface.
@@ -669,6 +687,12 @@ Can access snaps providing the ofono interface which gives privileged access to
 configure, observe and use ofono devices.
 
 * Auto-Connect: no
+
+### online-accounts
+
+Can access snaps providing the Online Accounts interface (_2.25+_).
+
+* Auto-Connect: yes
 
 ### openvswitch
 
@@ -749,6 +773,12 @@ slot.
 ### snapd-control
 
 Can manage snaps via snapd.
+
+* Auto-Connect: no
+
+### storage-framework-service
+
+Can access snaps providing the Storage Framework Service interface (_2.25+_).
 
 * Auto-Connect: no
 
