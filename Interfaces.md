@@ -216,6 +216,15 @@ playback.
 
 * Auto-Connect: yes
 
+### password-manager-service
+
+Can access global password manager services provided by popular Desktop
+Environment (eg, Secret Service and KWallets) which gives privileged access
+to sensitive information stored in the user's session (_2.27+_).
+
+* Auto-Connect: no
+* Transitional: yes
+
 ### pulseaudio
 
 Can access the PulseAudio sound server which allows for sound playback in games
@@ -279,9 +288,36 @@ Can be introspected by autopilot _(snapd 2.24+)_.
 
 * Auto-Connect: no
 
+### avahi-control
+
+Can access and control snaps providing Avahi mDNS/DNS-SD services on the
+network which gives privileged access to the service (_2.28+_).
+
+* Auto-Connect: no
+
 ### avahi-observe
 
-Can browse for mDNS/DNS-SD services on the network via Avahi.
+Can access snaps providing Avahi to browse for mDNS/DNS-SD services on the
+network.
+
+* Auto-Connect: no
+
+### bluetooth-control
+
+Allow to manage the kernel side Bluetooth stack.
+
+* Auto-Connect: no
+
+### bluez
+
+Can access snaps providing the bluez interface which gives privileged access to
+bluetooth.
+
+* Auto-Connect: no
+
+### broadcom-asic-control
+
+Can access broadcom-asic devices and sysfs interfaces (_2.28+_).
 
 * Auto-Connect: no
 
@@ -303,19 +339,6 @@ internal sandbox and rely on strict confinement so that the snap uses
 
 * for electron, specify ``--no-sandbox`` on the command line for your app
 * for Oxide webviews, export ``OXIDE_NO_SANDBOX=1``
-
-### bluetooth-control
-
-Allow to manage the kernel side Bluetooth stack.
-
-* Auto-Connect: no
-
-### bluez
-
-Can access snaps providing the bluez interface which gives privileged access to
-bluetooth.
-
-* Auto-Connect: no
 
 ### content
 
@@ -498,6 +521,12 @@ Can insert kernel modules. This interface gives privileged access to the device.
 
 * Auto-Connect: no
 
+### kvm
+
+Can access `/dev/kvm` which gives privileged access to the kvm hypervisor (_2.28+_).
+
+* Auto-Connect: no
+
 ### libvirt
 
 Can access the libvirt control socket, which gives privileged access to control
@@ -551,7 +580,7 @@ established with the upstream LXD project.
 
 ### maliit
 
-Can access snaps providing the maliit input interface (_snapd 2.24+_).
+Can access snaps providing the maliit input interface (_2.24+_).
 
 * Auto-Connect: no
 
@@ -718,7 +747,7 @@ trusted apps.
 
 ### thumbnailer-service
 
-Can access snaps providing the thumbnailer service interface (_snapd 2.22+_).
+Can access snaps providing the thumbnailer service interface (_2.22+_).
 
 * Auto-Connect: no
 
@@ -768,7 +797,7 @@ privileged access to HID transport drivers.
 
 ### unity8
 
-Can access Unity8 (_snapd 2.22+_). This interface is in active development and
+Can access Unity8 (_2.22+_). This interface is in active development and
 should not yet be used in production and its use is therefore restricted.
 
 * Auto-Connect: yes
