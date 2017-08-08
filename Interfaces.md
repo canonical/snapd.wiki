@@ -340,6 +340,14 @@ internal sandbox and rely on strict confinement so that the snap uses
 * for electron, specify ``--no-sandbox`` on the command line for your app
 * for Oxide webviews, export ``OXIDE_NO_SANDBOX=1``
 
+### classic-support
+
+Allows resources necessary for running as classic dimension snap which gives
+device ownership to the snap. This interface is reserved for the `classic`
+snap (_2.23_).
+
+Auto-Connect: no
+
 ### content
 
 Can access content from the providing snap from within the consuming snap's
@@ -360,14 +368,6 @@ Read, write and target can start with either ``$SNAP``, ``$SNAP_DATA`` or
 ``$SNAP_COMMON`` to refer to the designated directory. The content attribute
 specified of the consuming snap (plug) must have a content attribute match in
 the providing snap (slot).
-
-### classic-support
-
-Allows resources necessary for running as classic dimension snap which gives
-device ownership to the snap. This interface is reserved for the `classic`
-snap (_2.23_).
-
-Auto-Connect: no
 
 ### core-support
 
