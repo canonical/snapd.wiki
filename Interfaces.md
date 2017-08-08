@@ -445,6 +445,14 @@ devices for the system can be seen with `snap interfaces`. Once connected,
 the consuming snap can use the device via `/sys/class/gpio/gpioN` where `N` is
 the pin number specified by the connected slot.
 
+### greengrass-support
+
+Can access resources and syscalls necessary to run Amazon Greengrass
+services and lambda functions. Providing snaps specifying this interface
+currently may only be established with the Amazon Greengrass project.
+
+* Auto-Connect: no
+
 ### hardware-observe
 
 Can query hardware information from the system.
