@@ -653,6 +653,18 @@ apps.
 
 * Auto-Connect: no
 
+### netlink-audit
+
+Can communicate via NETLINK_AUDIT (_2.26+_).
+
+* Auto-Connect: no
+
+### netlink-connector
+
+Can communicate via NETLINK_CONNECTOR (_2.26+_).
+
+* Auto-Connect: no
+
 ### network-control
 
 Can configure networking and network namespaces via `ip netns` (_2.20+_) which
