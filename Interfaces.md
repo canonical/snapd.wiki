@@ -130,7 +130,7 @@ webcams.
 ### dbus
 
 Providing snaps implementing a DBus API may be accessed via their
-well-known DBus connection name _(snapd 2.20+)_.
+well-known DBus connection name (_2.20+_).
 
 * Auto-Connect: no
 * Attributes:
@@ -272,7 +272,7 @@ since X does not prevent eavesdropping or apps interfering with one another.
 ### account-control
 
 Can create and delete non-system extra users and change the password for
-non-system extra users _(snapd 2.22+)_.
+non-system extra users (_2.22+_).
 
 * Auto-Connect: no
 
@@ -284,7 +284,7 @@ Can directly access ALSA devices in /dev/snd.
 
 ### autopilot-introspection
 
-Can be introspected by autopilot _(snapd 2.24+)_.
+Can be introspected by autopilot (_2.24+_).
 
 * Auto-Connect: no
 
@@ -366,7 +366,7 @@ the providing snap (slot).
 Can control all aspects of systemd via the systemctl command, update rsyslog
 configuration, update systemd-timesyncd configuration and update/apply
 sysctl configuration which gives privileged access to the system
-_(snapd 2.22+)_. Reserved for `core` snaps (`type: os`). 
+(_2.22+_). Reserved for `core` snaps (`type: os`). 
 
 * Auto-Connect: no
 
@@ -412,7 +412,7 @@ Can configure network firewalling giving privileged access to networking.
 
 ### framebuffer
 
-Can use the universal framebuffer (/dev/fb[0-9]*, _(snapd 2.22+)_).
+Can use the universal framebuffer (/dev/fb[0-9]*, (_2.22+_)).
 
 * Auto-Connect: no
 
@@ -449,7 +449,8 @@ the pin number specified by the connected slot.
 
 Can access resources and syscalls necessary to run Amazon Greengrass
 services and lambda functions. Providing snaps specifying this interface
-currently may only be established with the Amazon Greengrass project.
+currently may only be established with the Amazon Greengrass project
+ (_2.26+_).
 
 * Auto-Connect: no
 
@@ -503,7 +504,7 @@ slot.
 ### iio
 
 Can access IIO devices. This is restricted because it provides privileged
-access to IIO hardware _(snapd 2.20+)_.
+access to IIO hardware (_2.20+_).
 
 * Auto-Connect: no
 * Attributes:
@@ -526,6 +527,13 @@ level of the calling process and disable interrupts (_2.21+_).
 ### kernel-module-control
 
 Can insert kernel modules. This interface gives privileged access to the device.
+
+* Auto-Connect: no
+
+### kubernetes-support
+
+Can access resources and syscalls necessary to operate as the Kubernetes
+service and run application containers (_2.25+_).
 
 * Auto-Connect: no
 
@@ -638,7 +646,7 @@ networking information.
 
 Can read/write network setup configuration files. This is restricted because it gives
 access to system network configuration which can container network security details
-_(snapd 2.22+)_.
+(_2.22+_).
 
  * Auto-Connect: no
 
@@ -648,6 +656,12 @@ Can read network setup configuration files. This is restricted because it gives
 access to system network configuration which can contain network security details.
 
 * Auto-Connect: no
+
+### network-status
+
+Can access snaps providing the NetworkingStatus interface (_2.25+_).
+
+* Auto-Connect: yes
 
 ### ofono
 
@@ -659,13 +673,13 @@ configure, observe and use ofono devices.
 ### openvswitch
 
 Can access the openvswitch control socket, which gives privileged access to
-control openvswitch on the host _(snapd 2.20+)_.
+control openvswitch on the host (_2.20+_).
 
 * Auto-Connect: no
 
 ### openvswitch-support
 
-Enables kernel support for openvswitch _(snapd 2.20+)_.
+Enables kernel support for openvswitch (_2.20+_).
 
 * Auto-Connect: no
 
@@ -702,7 +716,7 @@ Can manage processes via signals and nice.
 
 ### raw-usb
 
-Can directly access connected USB devices via a raw interface _(snapd 2.18+)_.
+Can directly access connected USB devices via a raw interface (_2.18+_).
 
 * Auto-Connect: no
 
