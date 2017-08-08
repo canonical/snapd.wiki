@@ -714,9 +714,9 @@ configure, observe and use ofono devices.
 
 * Auto-Connect: no
 
-### online-accounts
+### online-accounts-service
 
-Can access snaps providing the Online Accounts interface (_2.25+_).
+Can access snaps providing the Online Accounts Service interface (_2.25+_).
 
 * Auto-Connect: yes
 
