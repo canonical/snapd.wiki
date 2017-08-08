@@ -544,6 +544,12 @@ level of the calling process and disable interrupts (_2.21+_).
 
 * Auto-Connect: no
 
+### joystick
+
+Can make write to /dev/js* (_2.24+_).
+
+* Auto-Connect: no
+
 ### kernel-module-control
 
 Can insert kernel modules. This interface gives privileged access to the device.
