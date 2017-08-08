@@ -238,17 +238,17 @@ Can access files from removable media in /media and /run/media
 
 * Auto-Connect: no
 
-### shutdown
-
-Can control the system power state and rebooting, powering off or halting the system.
-
-* Auto-Connect: no
-
 ### screen-inhibit-control
 
 Can access desktop session manager screen inhibit and uninhibit functionality.
 
 * Auto-Connect: yes
+
+### shutdown
+
+Can control the system power state and rebooting, powering off or halting the system.
+
+* Auto-Connect: no
 
 ### unity7
 
