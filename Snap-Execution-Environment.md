@@ -24,7 +24,7 @@ The apparmor profile defines most of the policy. It specifies which files can be
 
 Apparmor profiles use a standardised syntax that is documented extensively by the apparmor project. If you want to learn more about that please visit http://apparmor.net/
 
-The seccomp profile is stored on disk and is loaded and parsed each time. The profiles are in `/var/lib/snapd/seccomp/profiles` and are named the same way as their apparmor brethren. Seccomp profiles mainly define which system calls are allowed. In some cases system calls are also filtered by the particular arguments.
+The seccomp profile is stored on disk and is loaded and parsed each time. The profiles are in `/var/lib/snapd/seccomp/bpf/*.src` (formerly `/var/lib/snapd/seccomp/profiles`) and are named the same way as their apparmor brethren. Seccomp profiles mainly define which system calls are allowed. In some cases system calls are also filtered by the particular arguments.
 
 The syntax for expressing seccomp profiles is unique to snapd. You can find more about this in the snapd source code.
 
