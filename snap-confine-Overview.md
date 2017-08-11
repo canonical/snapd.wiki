@@ -13,7 +13,7 @@ The apparmor part is similar to aa-exec -p, i.e. it will launch the application 
 
 ## Seccomp
 
-The seccomp filter profile in expected to be located in /var/lib/snapd/seccomp/profiles
+The seccomp filter profile in expected to be located in /var/lib/snapd/seccomp/bpf/*.src (formerly /var/lib/snapd/seccomp/profiles).
 
 The filter file contains lines with syscall names, comments that start with "#" or special directives that start with a "@". Lines with syscall names may optionally specify additional arguments. Eg:
 
