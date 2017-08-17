@@ -260,6 +260,12 @@ one another.
 * Auto-Connect: yes
 * Transitional: yes
 
+### wayland
+
+Can access compositors supporting the wayland protocol  (_2.28+_).
+
+* Auto-Connect: yes
+
 ### x11
 
 Can access the X server which gives privileged access to the user's session
@@ -801,6 +807,22 @@ slot.
 Can manage snaps via snapd.
 
 * Auto-Connect: no
+
+### spi
+
+Can access SPI devices. This is restricted because it provides privileged
+access to SPI hardware (_2.28+_).
+
+* Auto-Connect: no
+* Attributes:
+
+    * path (slot): path to SPI device node e.g. /dev/spidev0.0
+
+Snaps that want to consume an SPI device simply `plugs: [ spi ]` and the SPI
+device to connect is specified during interface connection. Available SPI
+devices for the system can be seen with `snap interfaces`. Once connected,
+the consuming snap can use the device via the path specified by the connected
+slot.
 
 ### storage-framework-service
 
