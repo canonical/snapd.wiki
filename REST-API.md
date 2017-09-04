@@ -23,6 +23,12 @@ Authorization is provided by sending a Macaroon with the HTTP Authorization head
 Authorization: Macaroon root="serialized-store-macaroon",discharge="discharge-for-macaroon-authentication"
 ```
 
+Authorization may also be performed using [Polkit](https://www.freedesktop.org/wiki/Software/polkit/) if that is available. The client may choose to allow user interaction for authentication, e.g. for a dialog to show in a graphical session. This is done by setting an HTTP header (defaults to false):
+
+```
+X-Allow-Interaction: true
+````
+
 ## Responses
 
 ### Synchronous Response
