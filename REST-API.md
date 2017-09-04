@@ -276,6 +276,7 @@ Example:
       "download-size": 90112,
       "icon": "",
       "id": "2kkitQurgOkL3foImG4wDwn9CIANuHlt",
+      "license": "GPL-2.0+",
       "name": "moon-buggy",
       "private": false,
       "resource": "/v2/snaps/moon-buggy",
@@ -312,6 +313,7 @@ Example:
 * `download-size`: how big the download will be.
 * `icon`: a url to the snap icon, possibly relative to this server.
 * `id`: unique ID for this snap.
+* `license`: an [SPDX](https://spdx.org/licenses/) license expression.
 * `name`: the snap name.
 * `prices`: JSON object with properties named by ISO 4217 currency code. The values of the properties are numerics representing the cost in each currency. For free snaps, the "prices" property is omitted.
 * `private`: true if this snap is only available to its author.
@@ -359,6 +361,7 @@ Example:
       "id": "2kkitQurgOkL3foImG4wDwn9CIANuHlt",
       "install-date": "2016-05-17T09:36:53+12:00",
       "installed-size": 90112,
+      "license": "GPL-2.0+",
       "name": "moon-buggy",
       "private": false,
       "resource": "/v2/snaps/moon-buggy",
