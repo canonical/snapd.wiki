@@ -161,6 +161,22 @@ Note: when developing snaps using devmode for DBus system services, the slot
 implementation must use this interface so that snapd may adjust the DBus bus
 policy so the snap may use the system bus.
 
+### desktop
+
+Can access basic desktop graphical resources (_2.28+_). This interface is
+designed to be used with other interfaces, such as wayland.
+
+* Auto-Connect: yes
+
+### desktop-legacy
+
+Can access desktop legacy methods such as a11y and input methods which gives
+privileged access to sensitive information and does not prevent eavesdropping
+or apps interfering with each other (_2.28+_).
+
+* Auto-Connect: yes
+* Transitional: yes
+
 ### gsettings
 
 Can access global gsettings of the user's session which gives privileged access
