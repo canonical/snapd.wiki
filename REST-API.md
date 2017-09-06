@@ -269,6 +269,24 @@ Example:
 ```javascript
 [{
       "channel": "stable",
+      "channels": {
+          "latest/beta": {
+              "revision": "12",
+              "confinement": "strict",
+              "version": "1.0.51.12",
+              "channel": "beta",
+              "epoch": "0",
+              "size": 100486
+          },
+          "latest/stable": {
+              "revision": "11",
+              "confinement": "strict",
+              "version": "1.0.51.11",
+              "channel": "stable",
+              "epoch": "0",
+              "size": 90112
+          }
+      },
       "confinement": "strict",
       "contact": "mailto:developer@example.com",
       "description": "Moon-buggy is a simple character graphics game, where you drive some kind of car across the moon's surface.  Unfortunately there are dangerous craters there.  Fortunately your car can jump over them!\r\n",
@@ -306,11 +324,12 @@ Example:
 #### Fields
 
 * `channel`: the channel this snap is from.
+* `channels`: available channels to download. See below for fields.
 * `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
 * `contact`: the method of contacting the developer.
 * `description`: snap description.
 * `developer`: developer who created the snap.
-* `download-size`: how big the download will be.
+* `download-size`: how big the download will be in bytes.
 * `icon`: a url to the snap icon, possibly relative to this server.
 * `id`: unique ID for this snap.
 * `license`: an [SPDX](https://spdx.org/licenses/) license expression.
@@ -324,6 +343,15 @@ Example:
 * `summary`: one-line summary.
 * `type`: the type of snap; one of `app`, `kernel`, `gadget`, or `os`.
 * `version`: a string representing the version.
+
+#### Channel Fields
+
+* `channel`: the channel this snap is from.
+* `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
+* `epoch`: ?. Must be in the form of an integer.
+* `revision`: a number representing the revision in this channel.
+* `size`: how big the download will be in bytes.
+* `version`: a string representing the version in this channel.
 
 #### Response meta data:
 
@@ -402,7 +430,7 @@ In addition to the fields described in `/v2/find`:
 * `tracking-channel`: the channel updates will be installed from.
 * `trymode`: `true` if the app was installed in try mode.
 
-furthermore, `download-size`, `screenshots` and `prices` cannot occur in the output of `/v2/snaps`.
+furthermore, `channels`, `download-size`, `screenshots` and `prices` cannot occur in the output of `/v2/snaps`.
 
 #### App Fields
 
