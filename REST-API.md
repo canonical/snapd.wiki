@@ -301,6 +301,7 @@ Example:
       "revision": "11",
       "status": "available",
       "summary": "Drive a car across the moon",
+      "tracks": ["latest"],
       "type": "app",
       "version": "1.0.51.11"
       "prices": {"EUR": 1.99, "USD": 2.49}
@@ -316,6 +317,7 @@ Example:
       "screenshots": [{url: "https://myapps.developer.ubuntu.com/site_media/appmedia/2015/10/screenshot.png", width: 800, height: 1280}],
       "status": "available",
       "summary": "HTTPie in a snap",
+      "tracks": ["latest"],
       "type": "app",
       "version": "4.6692016"
 }]
@@ -340,6 +342,7 @@ Example:
 * `revision`: a number representing the revision.
 * `screenshots`: JSON array of the screenshots for this snap. Each screenshot has a `url` field for the image and optionally `width` and `height` (in pixels).
 * `status`: can be either `available`, or `priced` (i.e. needs to be bought to become available).
+* `tracks`: names of tracks that are available (ordered).
 * `summary`: one-line summary.
 * `type`: the type of snap; one of `app`, `kernel`, `gadget`, or `os`.
 * `version`: a string representing the version.
