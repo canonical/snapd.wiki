@@ -306,6 +306,18 @@ Example:
       "version": "1.0.51.11"
       "prices": {"EUR": 1.99, "USD": 2.49}
     }, {
+      "channel": "stable",
+      "channels": {
+          "latest/stable": {
+              "revision": "11",
+              "confinement": "strict",
+              "version": "4.6692016",
+              "channel": "stable",
+              "epoch": "0",
+              "size": 1110016
+          }
+      },
+      "confinement": "strict",
       "contact": "mailto:developer@example.com",
       "description": "no description",
       "developer": "chipaca",
