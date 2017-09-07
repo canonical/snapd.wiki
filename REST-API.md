@@ -445,7 +445,7 @@ In addition to the fields described in `/v2/find`:
 * `tracking-channel`: the channel updates will be installed from.
 * `trymode`: `true` if the app was installed in try mode.
 
-furthermore, `channels`, `download-size`, `screenshots` and `prices` `tracks` cannot occur in the output of `/v2/snaps`.
+furthermore, `channels`, `download-size`, `screenshots`,`prices` and `tracks` cannot occur in the output of `/v2/snaps`.
 
 #### App Fields
 
