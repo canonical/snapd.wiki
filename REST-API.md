@@ -1026,6 +1026,7 @@ Example:
         }
     }
 }
+```
 
 The result dict is keyed by snap names. Each snap entry is a dict of aliases keyed by alias name (i.e. the command that will trigger the alias).
 
@@ -1035,5 +1036,3 @@ The result dict is keyed by snap names. Each snap entry is a dict of aliases key
 * `status`: Alias status, one of `auto`, `manual` or `disabled`.
 * `manual`: the command that is used if `status` is `manual` (optional).
 * `auto`: the command that is used if `status` is `auto` (optional).
-
-```
