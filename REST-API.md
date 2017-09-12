@@ -1039,9 +1039,9 @@ The result dict is keyed by snap names. Each snap entry is a dict of aliases key
 
 ## `POST /v2/aliases`
 
-* Description: Get the available app aliases
-* Access: open
-* Operation: sync
+* Description: Modify aliases
+* Access: authenticated
+* Operation: async
 * Return: Dict containing the aliases for each snap.
 
 ### Request
