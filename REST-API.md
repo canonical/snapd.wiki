@@ -1036,3 +1036,28 @@ The result dict is keyed by snap names. Each snap entry is a dict of aliases key
 * `status`: Alias status, one of `auto`, `manual` or `disabled`.
 * `manual`: the command that is used if `status` is `manual` (optional).
 * `auto`: the command that is used if `status` is `auto` (optional).
+
+## `POST /v2/aliases`
+
+* Description: Get the available app aliases
+* Access: open
+* Operation: sync
+* Return: Dict containing the aliases for each snap.
+
+### Request
+
+Example:
+```javascript
+{
+    "action": "alias",
+    "snap": "moon-buggy",
+    "alias": "foo"
+}
+```
+
+#### Fields
+
+* `action`: Either `alias`, `unalias` or `prefer`.
+* `snap`: Snap name to modify (optional for unalias).
+* `app`: App to modify (optional).
+* `alias`: Alias to modify.
