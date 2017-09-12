@@ -997,3 +997,43 @@ Example:
 ```javascript
 [ "featured", "database", "ops", "messaging", "media", "internet-of-things" ]
 ```
+
+## `GET /v2/aliases`
+
+* Description: Get the available app aliases
+* Access: open
+* Operation: sync
+* Return: Dict containing the aliases for each snap.
+
+### Response
+
+Example:
+```javascript
+{
+    "snap":
+    {
+        "app":
+        {
+            "command": "snap.app",
+            "status": "auto",
+            "auto": "command"
+        },
+        "foo":
+        {
+            "command": "snap.app",
+            "status": "manual",
+            "manual": "foo"
+        }
+    }
+}
+
+The result dict is keyed by snap names. Each snap entry is a dict of aliases keyed by alias name (i.e. the command that will trigger the alias).
+
+#### Alias Fields
+
+* `command`: The full command this alias runs.
+* `status`: Alias status, one of `auto`, `manual` or `disabled`.
+* `manual`: the command that is used if `status` is `manual` (optional).
+* `auto`: the command that is used if `status` is `auto` (optional).
+
+```
