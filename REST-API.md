@@ -1042,7 +1042,7 @@ The result dict is keyed by snap names. Each snap entry is a dict of aliases key
 * Description: Modify aliases
 * Access: authenticated
 * Operation: async
-* Return: Dict containing the aliases for each snap.
+* Return: Return: background operation or standard error.
 
 ### Request
 
