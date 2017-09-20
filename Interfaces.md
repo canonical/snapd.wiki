@@ -382,7 +382,7 @@ Consult [dedicated page about the content interface](Content-Interface)
     * read (slot): read-only paths from providing snap to expose to the consuming snap
     * write (slot): read-write paths from providing snap to expose to the consuming snap
     * content (slot): reference to plug side of connection. Defaults to local slot name
-    * default-provider (plug): name preferred providing snap
+    * default-provider (plug): name and slot of preferred providing snap (`<SNAP>:<SLOT>`) 
     * target (plug): path in consuming snap to find providing snap's files
     * content (plug): reference to slot side of connection. Defaults to local plug name
 
