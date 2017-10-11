@@ -890,6 +890,7 @@ Example:
 * `spawn-time`: the time this change started in in RFC3339 UTC format with µs precision.
 * `ready-time`: the time this change completed in RFC3339 UTC format with µs precision. (omitted if not completed).
 * `data`: result of the change (optional, omitted until completed).
+* `err`: Human readable error description if transaction has failed (optional, omitted until completed).
 
 #### Task Fields
 
