@@ -437,6 +437,7 @@ Example:
 In addition to the fields described in `/v2/find`:
 
 * `apps`: JSON array of apps the snap provides. See below for fields.
+* `broken`: a string describing if this snap is not working (optional).
 * `devmode`: `true` if the snap is currently installed in development mode.
 * `installed-size`: how much space the snap itself (not its data) uses.
 * `install-date`: the date and time when the snap was installed in RFC3339 UTC format.
