@@ -785,7 +785,7 @@ Example:
 #### Fields
 
 * email: the email of the user to create
-* sudoers: if true adds "sudo" access to the created user
+* sudoer: if true adds "sudo" access to the created user
 * known: use the local system-user assertions to create the user
          (see assertions.md for details about the system-user assertion)
 
