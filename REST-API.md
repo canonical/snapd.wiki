@@ -1036,8 +1036,8 @@ The result dict is keyed by snap names. Each snap entry is a dict of aliases key
 
 * `command`: The full command this alias runs.
 * `status`: Alias status, one of `auto`, `manual` or `disabled`.
-* `manual`: the app the alias is for if `status` is `manual` (optional).
-* `auto`: the app the alias is for if `status` is `auto` or `disabled` (optional).
+* `auto`: the app the alias is for as assigned by an assertion (optional).
+* `manual`: the app the alias is for if `status` is `manual` (optional). Overrides `auto`.
 
 ## `POST /v2/aliases`
 
