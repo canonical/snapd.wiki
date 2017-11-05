@@ -786,7 +786,7 @@ Example:
 
 * email: the email of the user to create
 * sudoer: if true adds "sudo" access to the created user
-* known: use the local system-user assertions to create the user
+* known: if true use the local system-user assertions to create the user
          (see assertions.md for details about the system-user assertion)
 
 As a special case: if email is empty and known is set to true, the
