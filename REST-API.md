@@ -800,7 +800,6 @@ Example:
 {
     "username": "mvo",
     "ssh-keys": ["key1","key2"]
-    "ssk-key-count": 2,
 }
 ```
 
