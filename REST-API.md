@@ -1014,23 +1014,24 @@ Example:
 {
     "snap":
     {
-        "foo":
+        "alias1":
         {
             "command": "snap.app",
             "status": "auto",
             "auto": "app"
         },
-        "bar":
+        "alias2":
         {
-            "command": "snap.app",
+            "command": "foo",
             "status": "manual",
-            "manual": "app"
+            "manual": "app1"
+            "manual": "app2"
         }
     }
 }
 ```
 
-The result dict is keyed by snap names. Each snap entry is a dict of aliases keyed by alias name (i.e. the command that will trigger the alias).
+The result dict is keyed by snap names. Each snap entry is a dict of aliases keyed by alias name.
 
 #### Alias Fields
 
