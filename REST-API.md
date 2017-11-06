@@ -1063,3 +1063,32 @@ Example:
 * `snap`: Snap name to modify (optional for unalias).
 * `app`: App to modify (optional).
 * `alias`: Alias to modify.
+
+## `GET /v2/logs`
+
+* Description: Get log contents
+* Access: open
+* Operation: sync
+* Return: a sequence of log messages
+
+### Parameters:
+
+#### `n`
+
+Number of entries to return or `all` for all entries. Defaults to 10 entries.
+
+#### `follow`
+
+If set then returns log entries as they occur.
+
+### Response
+
+Example:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json-seq
+<http-headers>
+
+<>{"timestamp":"2017-11-06T02:13:29.707407Z","message":"Thing occurred","sid":"service1","pid":"1000"}
+<>{"timestamp":"2017-11-06T02:13:29.708319Z","message":"Other thing occurred","sid":"service1","pid":"1000"}
+```
