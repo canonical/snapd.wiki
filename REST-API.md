@@ -585,6 +585,22 @@ Example:
 
 This is *not* a standard return type.
 
+## `GET /v2/assertions`
+
+* Description: Get the list of assertion types.
+* Access: open
+* Operation: sync
+* Return: list of assertion types
+
+### Response
+
+Example:
+```javascript
+{
+    "types": ["account","account-key","account-key-request","base-declaration","device-session-request","model","repair","serial","serial-request","snap-build","snap-declaration","snap-developer","snap-revision","store","system-user","validation"]
+}
+```
+
 ## `GET /v2/assertions/[assertionType]`
 
 * Description: Get all the assertions in the system assertion database of the given type
