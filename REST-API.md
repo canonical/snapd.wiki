@@ -1,4 +1,5 @@
 ## Versioning
+
  The API evolves, some changes are deemed backwards-compatible (such
 as adding methods or verbs, or adding members to the returned JSON
 objects) and don't warrant an endpoint change; some changes won't be
@@ -127,7 +128,7 @@ Reserved for human-readable content describing the service.
 
 ## `GET /v2/system-info`
 
-* Description: Server configuration and environment information
+* Description: Server configuration and environment information.
 * Access: open
 * Operation: sync
 * Return: Dict with the operating system's key values.
@@ -185,7 +186,7 @@ Example:
 
 ## `POST /v2/login`
 
-* Description: Log user in the store
+* Description: Log user in the store.
 * Access: root
 * Operation: sync
 * Return: Dict with the authenticated user information or error.
@@ -224,15 +225,15 @@ Example:
 
 ## `POST /v2/logout`
 
-* Description: Log user out of the store
+* Description: Log user out of the store.
 * Access: root
 * Operation: sync
-* Return: 200 OK or an error
+* Return: 200 OK or an error.
 
 ## `GET /v2/find`
 
-* Description: Find snaps in the store
-* Access: open or authenticated
+* Description: Find snaps in the store.
+* Access: open or authenticated.
 * Operation: sync
 * Return: list of snaps in the store that match the search term and
   that this system can handle.
@@ -384,10 +385,10 @@ Example:
 
 ## `GET /v2/snaps`
 
-* Description: List installed snaps
+* Description: List installed snaps.
 * Access: open
 * Operation: sync
-* Return: list of snaps installed in this Ubuntu Core system, as for `/v2/find`
+* Return: list of snaps installed in this Ubuntu Core system, as for `/v2/find`.
 
 ### Response
 
@@ -452,15 +453,15 @@ furthermore, `channels`, `download-size`, `screenshots`,`prices` and `tracks` ca
 
 * `name`: Name of the app, i.e. the name of the executable.
 * `aliases`: A list of alias names for this app (optional).
-* `daemon`: The type of daemon this app is. One of "simple", "forking", "oneshot", "dbus" or "notify" (optional, only applicable for daemons)
+* `daemon`: The type of daemon this app is. One of "simple", "forking", "oneshot", "dbus" or "notify" (optional, only applicable for daemons).
 * `desktop-file`: Path to desktop file for this app (optional).
 
 ## `POST /v2/snaps`
 
-* Description: Install, refresh, revert, remove, enable, disable snaps
+* Description: Install, refresh, revert, remove, enable, disable snaps.
 * Access: authenticated
 * Operation: async
-* Return: background operation or standard error
+* Return: Background operation or standard error.
 
 ### Store Request
 
@@ -472,7 +473,8 @@ Example:
 }
 ```
 
-Fields:
+#### Fields
+
 * `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
 * `channel`: Channel to install from (optional, only applicable with `action` set to `install` or `refresh`).
 * `classic` Put snap in classic mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`).
@@ -515,17 +517,17 @@ The following fields are supported:
 
 ## `GET /v2/snaps/[name]`
 
-* Description: Details for an installed snap
+* Description: Details for an installed snap.
 * Access: open
 * Operation: sync
-* Return: snap details (as in `/v2/snaps`)
+* Return: Snap details (as in `/v2/snaps`).
 
 ## `POST /v2/snaps/[name]`
 
-* Description: Install, refresh, remove, revert, enable or disable
+* Description: Install, refresh, remove, revert, enable or disable.
 * Access: authenticated
 * Operation: async
-* Return: background operation or standard error
+* Return: Background operation or standard error.
 
 ### Request
 
@@ -544,10 +546,10 @@ Example:
 
 ## `GET /v2/snaps/[name]/conf`
 
-* Description: Configuration details for an installed snap
+* Description: Configuration details for an installed snap.
 * Access: root
 * Operation: sync
-* Return: JSON map of configuration keys and values
+* Return: JSON map of configuration keys and values.
 
 ### Parameters
 
@@ -558,10 +560,10 @@ Request the configuration values corresponding to the specific keys
 
 ## `PUT /v2/snaps/[name]/conf`
 
-* Description: Set the configuration details for an installed snap
+* Description: Set the configuration details for an installed snap.
 * Access: root
 * Operation: async
-* Return: background operation or standard error
+* Return: Background operation or standard error.
 
 ### Request
 
@@ -721,10 +723,10 @@ Example:
 
 ## `POST /v2/interfaces`
 
-* Description: Issue an action to the interface system
+* Description: Issue an action to the interface system.
 * Access: authenticated
 * Operation: async
-* Return: background operation or standard error
+* Return: Background operation or standard error.
 
 Example:
 ```javascript
@@ -737,13 +739,13 @@ Example:
 
 #### Fields
 
-* `action`: Action to perform, either `"connect"` or `"disconnect"`
+* `action`: Action to perform, either `"connect"` or `"disconnect"`.
 * `plugs`: Array of plugs to connect. Each plug is referred to by the `snap` it is part of and the name of the `plug`.
 * `slots`: Array of slots to connect to. Each slot is referred to by the `snap` it is part of and the name of the `slot`.
 
 ## `POST /v2/buy`
 
-* Description: Buy the specified snap
+* Description: Buy the specified snap.
 * Access: authenticated
 * Operation: sync
 * Return: Dict with buy state.
@@ -761,9 +763,9 @@ Example:
 
 #### Fields
 
-* `snap-id`: id of the snap being purchased
-* `price`: Amount to be paid
-* `currency`: The currency to be paid with as an ISO 4217 code
+* `snap-id`: id of the snap being purchased.
+* `price`: Amount to be paid.
+* `currency`: The currency to be paid with as an ISO 4217 code.
 
 ### Response
 
@@ -783,10 +785,10 @@ Example:
 
 ## `POST /v2/create-user`
 
-* Description: Create a local user
+* Description: Create a local user.
 * Access: root
 * Operation: sync
-* Return: an object with the created username and the ssh keys imported.
+* Return: An object with the created username and the ssh keys imported.
 
 ### Request
 
@@ -800,10 +802,10 @@ Example:
 
 #### Fields
 
-* email: the email of the user to create
-* sudoer: if true adds "sudo" access to the created user
+* email: the email of the user to create.
+* sudoer: if true adds "sudo" access to the created user.
 * known: if true use the local system-user assertions to create the user
-         (see assertions.md for details about the system-user assertion)
+         (see assertions.md for details about the system-user assertion).
 
 As a special case: if email is empty and known is set to true, the
 command will create users for all system-user assertions that are
@@ -821,9 +823,9 @@ Example:
 
 #### Fields
 
-* username: the username of the created user
-* ssh-keys: a list of strings with the ssh keys that got added
-* ssh-key-count: (deprecated) the number of ssh keys that got added
+* username: the username of the created user.
+* ssh-keys: a list of strings with the ssh keys that got added.
+* ssh-key-count: (deprecated) the number of ssh keys that got added.
 
 As a special case: if the input email was empty and known set to true,
 multiple users can be created, so the return type is a list of the above
@@ -831,10 +833,10 @@ objects.
 
 ## `GET /v2/changes/[id]`
 
-* Description: Get the current status of a change
+* Description: Get the current status of a change.
 * Access: authenticated
 * Operation: sync
-* Return: current status of change or standard error
+* Return: Current status of change or standard error.
 
 ### Response
 
@@ -920,10 +922,10 @@ Example:
 
 ## `POST /v2/changes/[id]`
 
-* Description: Abort a change in progress
+* Description: Abort a change in progress.
 * Access: authenticated
 * Operation: sync
-* Return: current status of change or standard error
+* Return: Current status of change or standard error.
 
 ### Request
 
@@ -940,19 +942,19 @@ See return from GET.
 
 ## `GET /v2/changes`
 
-* Description: Get all the changes in progress
+* Description: Get all the changes in progress.
 * Access: authenticated
 * Operation: sync
-* Return: current changes or standard error
+* Return: Current changes or standard error.
 
 Returns an array containing all the changes as that would have been returned from `/v2/changes/[id]`.
 
 ## `POST /v2/snapctl`
 
-* Description: Run snapctl command
+* Description: Run snapctl command.
 * Access: authenticated
 * Operation: sync
-* Return: command output or standard error
+* Return: Command output or standard error.
 
 ### Request
 
@@ -989,7 +991,7 @@ Example:
 * Description: TBD
 * Access: root
 * Operation: sync
-* Return: array of users
+* Return: Array of users.
 
 ### Response
 
@@ -1003,10 +1005,10 @@ Example:
 
 ## `GET /v2/sections`
 
-* Description: Get the store sections
+* Description: Get the store sections.
 * Access: open
 * Operation: sync
-* Return: an array containing the store section names
+* Return: An array containing the store section names.
 
 ### Response
 
@@ -1017,7 +1019,7 @@ Example:
 
 ## `GET /v2/aliases`
 
-* Description: Get the available app aliases
+* Description: Get the available app aliases.
 * Access: open
 * Operation: sync
 * Return: Dict containing the aliases for each snap.
@@ -1057,7 +1059,7 @@ The result dict is keyed by snap names. Each snap entry is a dict of aliases key
 
 ## `POST /v2/aliases`
 
-* Description: Modify aliases
+* Description: Modify aliases.
 * Access: authenticated
 * Operation: async
 * Return: Return: background operation or standard error.
@@ -1082,10 +1084,10 @@ Example:
 
 ## `GET /v2/logs`
 
-* Description: Get log contents
+* Description: Get log contents.
 * Access: open
 * Operation: sync
-* Return: a sequence of log messages
+* Return: A sequence of log messages.
 
 ### Parameters:
 
