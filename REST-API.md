@@ -458,7 +458,7 @@ furthermore, `channels`, `download-size`, `screenshots`,`prices` and `tracks` ca
 
 ## `POST /v2/snaps`
 
-* Description: Install, refresh, revert, remove, enable, disable snaps.
+* Description: Install, refresh, revert, remove, enable, disable or switch snaps.
 * Access: authenticated
 * Operation: async
 * Return: Background operation or standard error.
@@ -475,13 +475,13 @@ Example:
 
 #### Fields
 
-* `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
-* `channel`: Channel to install from (optional, only applicable with `action` set to `install` or `refresh`).
+* `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, `disable` or `switch`.
+* `channel`: Channel to install from (optional, only applicable with `action` set to `install`, `refresh`, or `switch`).
 * `classic` Put snap in classic mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`).
 * `devmode` Put snap in development mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
 * `ignore-validation`: Ignore validation by other snaps blocking the refresh if `true` (optional, only applicable with `action` set to `refresh`).
 * `jailmode`: Put snap in enforced confinement mode if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
-* `revision`: Revision to install (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
+* `revision`: Revision to install (optional, only applicable with `action` set to `install`, `refresh` or `revert`. Not allowed when more than one snap requested).
 * `snaps`: Array of snap names to perform action on (optional, interpreted as all snaps if not present for a refresh).
 
 ### Sideload Request
