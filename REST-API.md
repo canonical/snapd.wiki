@@ -831,6 +831,29 @@ As a special case: if the input email was empty and known set to true,
 multiple users can be created, so the return type is a list of the above
 objects.
 
+## `GET /v2/users`
+
+* Description: Get information on user accounts.
+* Access: root
+* Operation: sync
+* Return: Array of user account information.
+
+### Response
+
+Example:
+```javascript
+[
+    { "id": 1, "user1", "email": "user1@example.com" },
+    { "id": 2, "email": "user2@example.com" }
+]
+```
+
+#### Fields
+
+* `id`: Unique ID for this user account.
+* `email`: Email address associated with this account.
+* `username`: Local username associated with this account (optional).
+
 ## `GET /v2/changes/[id]`
 
 * Description: Get the current status of a change.
@@ -985,29 +1008,6 @@ Example:
 
 * `stdout`: Data written to stdout from snapctl command.
 * `stderr`: Data written to stderr from snapctl command.
-
-## `GET /v2/users`
-
-* Description: TBD
-* Access: root
-* Operation: sync
-* Return: Array of user account information.
-
-### Response
-
-Example:
-```javascript
-[
-    { "id": 1, "user1", "email": "user1@example.com" },
-    { "id": 2, "email": "user2@example.com" }
-]
-```
-
-#### Fields
-
-* `id`: Unique ID for this user account.
-* `email`: Email address associated with this account.
-* `username`: Local username associated with this account (optional).
 
 ## `GET /v2/sections`
 
