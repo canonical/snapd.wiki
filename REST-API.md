@@ -196,7 +196,7 @@ Example:
 Example:
 ```javascript
 {
-     "username": "foo@bar.com",
+     "email": "foo@bar.com",
      "password": "swordfish",
      "otp": "123456"
 }
@@ -204,7 +204,7 @@ Example:
 
 #### Fields
 
-* `username`: The username being logged in with. This must be a valid email address.
+* `email`: The email address being logged in with. This must be a valid email address (also supported with legacy `username` field).
 * `password`: Password for this account.
 * `otp`: One time password for this account (optional). This field being wrong will generate the `two-factor-required` or `two-factor-failed` errors.
 
@@ -213,6 +213,9 @@ Example:
 Example:
 ```javascript
 {
+    "id": 1,
+    "username": "user1",
+    "email": "user1@example.com",
     "macaroon": "serialized-store-macaroon",
     "discharges": ["discharge-for-macaroon-authentication"]
 }
@@ -220,6 +223,9 @@ Example:
 
 #### Fields
 
+* `id`: Unique ID for this user account.
+* `email`: Email address associated with this account.
+* `username`: Local username associated with this account (optional).
 * `macaroon`: Serialized macaroon to be passed back in the HTTP `Authorization` header.
 * `discharges`: Array of serialized discharges to be passed back in the HTTP `Authorization` header.
 
