@@ -991,17 +991,23 @@ Example:
 * Description: TBD
 * Access: root
 * Operation: sync
-* Return: Array of users.
+* Return: Array of user account information.
 
 ### Response
 
 Example:
 ```javascript
 [
-    { "id": 1, "username": "user1@example.com" },
-    { "id": 2, "username": "user2@example.com" }
+    { "id": 1, "user1", "email": "user1@example.com" },
+    { "id": 2, "email": "user2@example.com" }
 ]
 ```
+
+#### Fields
+
+* `id`: Unique ID for this user account.
+* `email`: Email address associated with this account.
+* `username`: Local username associated with this account (optional).
 
 ## `GET /v2/sections`
 
