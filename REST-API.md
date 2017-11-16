@@ -976,7 +976,20 @@ See return from GET.
 * Operation: sync
 * Return: Current changes or standard error.
 
-Returns an array containing all the changes as that would have been returned from `/v2/changes/[id]`.
+Returns an array containing all the changes that have occurred. Changes are returned in the same form as `GET /v2/change/[id]`.
+
+### Parameters:
+
+#### `select`
+
+Limit which changes are returned. One of:
+* `all`: All changes returned
+* `in-progress`: Only changes that are in progress are returned (default)
+* `ready`: Only changes that are ready
+
+#### `for`
+
+Optional snap name to limit results to.
 
 ## `POST /v2/snapctl`
 
