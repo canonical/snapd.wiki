@@ -351,7 +351,7 @@ sandboxes in major browsers from vendors like Google and Mozilla. The
 ``allow-sandbox`` attribute may be used to give the necessary access to use
 the browser's sandbox functionality.
 
-* Auto-Connect: yes
+* Auto-Connect: no when `allow-sandbox: true`, yes otherwise
 * Attributes:
     * allow-sandbox: true|false (defaults to ``false``)
 
