@@ -875,7 +875,7 @@ Example:
     "id": "123",
     "kind": "make-lamington",
     "summary": "Make a tasty Lamington",
-    "status": "Done",
+    "status": "Doing",
     "tasks": [
         {
             "id": "1353",
@@ -895,29 +895,26 @@ Example:
             "id": "1354",
             "kind": "dip",
             "summary": "Dip cake into chocolate",
-            "status": "Done",
+            "status": "Doing",
             "progress":
             {
                 "label": "Dipping piece",
-                "done": 16,
+                "done": 7,
                 "total": 16
             },
             "spawn-time": "2017-01-23T12:00:44.806945878+13:00",
-            "ready-time": "2017-01-23T12:00:45.125187175+13:00"
         },
         {
             "id": "1355",
             "kind": "coat",
             "summary": "Coating cake in desiccated coconut",
-            "status": "Done",
+            "status": "Do",
             "progress":
             {
                  "label": "Coating piece",
-                 "done": 16,
+                 "done": 0,
                  "total": 16
             },
-            "spawn-time": "2017-01-23T12:00:44.806951938+13:00",
-            "ready-time": "2017-01-23T12:00:45.448964018+13:00"
         },
     ],
     "ready": true,
