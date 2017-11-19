@@ -902,7 +902,7 @@ Example:
                 "done": 7,
                 "total": 16
             },
-            "spawn-time": "2017-01-23T12:00:44.806945878+13:00",
+            "spawn-time": "2017-01-23T12:00:44.806931498+13:00",
         },
         {
             "id": "1355",
@@ -915,6 +915,7 @@ Example:
                  "done": 0,
                  "total": 16
             },
+            "spawn-time": "2017-01-23T12:00:44.806931498+13:00",
         },
     ],
     "ready": false,
@@ -927,7 +928,7 @@ Example:
 * `id`: A unique ID for this change.
 * `kind`: A code describing what type of change this is.
 * `summary`: Human readable description of the change.
-* `status`: Human readable description of the change status.
+* `status`: Summary status of the current combined task statuses (see below).
 * `tasks`: array of objects describing tasks in this change (optional, see below).
 * `ready`: true if this change has completed.
 * `spawn-time`: the time this change started in in RFC3339 UTC format with µs precision.
@@ -950,7 +951,7 @@ Example:
   * `"Hold"` - Task will not be run (probably due to failure of another task).
   * `"Error"` - Task completed with an error.
 * `progress`: object containing the current progress of this task. `label` is a human readable description of the progress, `done` and `total` are numbers showing the progress of this task.
-* `spawn-time`: the time this task started in RFC3339 UTC format with µs precision.
+* `spawn-time`: the time this task was created in RFC3339 UTC format with µs precision.
 * `ready-time`: the time this task completed in RFC3339 UTC format with µs precision (omitted if not completed).
 
 ## `POST /v2/changes/[id]`
