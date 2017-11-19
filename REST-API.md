@@ -945,14 +945,14 @@ Example:
 * `kind`: A code describing what type of task this is.
 * `summary`: Human readable description of the task.
 * `status`: One of the following status codes:
- * "Do" - Task ready to start.
- * "Doing" - Task in progress.
- * "Done" - Task is complete.
- * "Abort" - Task has been aborted.
- * "Undo" - Task needs to be undone.
- * "Undoing" - Task is being undone.
- * "Hold" - Task will not be run (probably due to failure of another task).
- * "Error" - Task completed with an error.
+  * `"Do"` - Task ready to start.
+  * `"Doing"` - Task in progress.
+  * `"Done"` - Task is complete.
+  * `"Abort"` - Task has been aborted.
+  * `"Undo"` - Task needs to be undone.
+  * `"Undoing"` - Task is being undone.
+  * `"Hold"` - Task will not be run (probably due to failure of another task).
+  * `"Error"` - Task completed with an error.
 * `progress`: object containing the current progress of this task. `label` is a human readable description of the progress, `done` and `total` are numbers showing the progress of this task.
 * `spawn-time`: the time this task started in RFC3339 UTC format with µs precision.
 * `ready-time`: the time this task completed in RFC3339 UTC format with µs precision (omitted if not completed).
