@@ -345,7 +345,7 @@ Example:
 #### Fields
 
 * `channel`: the channel this snap is from.
-* `channels`: available channels to download. See below for fields.
+* `channels`: available channels to download. See below for fields. (only returned for searches with name parameter).
 * `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
 * `contact`: the method of contacting the developer.
 * `description`: snap description.
