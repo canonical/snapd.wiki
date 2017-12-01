@@ -475,6 +475,13 @@ devices for the system can be seen with `snap interfaces`. Once connected,
 the consuming snap can use the device via `/sys/class/gpio/gpioN` where `N` is
 the pin number specified by the connected slot.
 
+### gpio-memory-control
+
+Can access all GPIO memory via /dev/gpiomem. This is restricted because it
+provides privileged access to all GPIO devices.
+
+* Auto-Connect: no
+
 ### greengrass-support
 
 Can access resources and syscalls necessary to run Amazon Greengrass
