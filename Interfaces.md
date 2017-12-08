@@ -459,6 +459,18 @@ to update UEFI capsule format firmware.
 
 * Auto-Connect: no
 
+### gpg-keys
+
+Can read GnuPG user configuration, public and private keys (_2.30+_).
+
+* Auto-Connect: no
+
+### gpg-public-keys
+
+Can read GnuPG non-sensitive user configuration and public keys (_2.30+_).
+
+* Auto-Connect: no
+
 ### gpio
 
 Can access GPIO devices. This is restricted because it provides privileged
@@ -846,6 +858,18 @@ device to connect is specified during interface connection. Available SPI
 devices for the system can be seen with `snap interfaces`. Once connected,
 the consuming snap can use the device via the path specified by the connected
 slot.
+
+### ssh-keys
+
+Can read SSH user configuration, public and private keys (_2.30+_).
+
+* Auto-Connect: no
+
+### ssh-public-keys
+
+Can read SSH non-sensitive user configuration and public keys (_2.30+_).
+
+* Auto-Connect: no
 
 ### storage-framework-service
 
