@@ -250,7 +250,7 @@ and media application. Recording not supported but will be in a future release.
 
 ### removable-media
 
-Can access files from removable media in /media and /run/media
+Can access files from removable media in /media and /run/media. This can be used to give an app access to mounted USB sticks and external hard drives on a desktop.
 
 * Auto-Connect: no
 
