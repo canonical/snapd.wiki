@@ -28,7 +28,7 @@ Authorization may also be performed using [Polkit](https://www.freedesktop.org/w
 
 ```
 X-Allow-Interaction: true
-````
+```
 
 ## Responses
 
