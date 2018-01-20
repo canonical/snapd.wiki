@@ -490,7 +490,7 @@ the pin number specified by the connected slot.
 ### gpio-memory-control
 
 Can access all GPIO memory via /dev/gpiomem. This is restricted because it
-provides privileged access to all GPIO devices (_2.30+_)..
+provides privileged access to all GPIO devices (_2.31+_)..
 
 * Auto-Connect: no
 
