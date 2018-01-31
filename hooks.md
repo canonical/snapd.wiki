@@ -7,15 +7,15 @@ consumable by the new version. Or when an interface is connected or
 disconnected, the snap might need to obtain attributes specific to that
 connection. These types of situations are handled by hooks.
 
-A hook is defined as an executable contained within the `snap/hooks/` directory
+A hook is defined as an executable contained within the `meta/hooks/` directory
 inside the snap. The file name of the executable is the name of the hook (e.g.
-the upgrade hook executable would be `snap/hooks/upgrade`).
+the upgrade hook executable would be `meta/hooks/upgrade`).
 
 As long as the file name of the executable corresponds to a supported hook name,
 that's all one needs to do in order to utilize a hook within their snap. Note
 that hooks, like apps, are executed within a confined environment. By default
 hooks will run with no plugs; if a hook needs more privileges one can use the
-top-level attribute `hooks` in `snapcraft.yaml` to request plugs, like so:
+top-level attribute `hooks` in `snap.yaml` to request plugs, like so:
 
     hooks: # Top-level YAML attribute, parallel to `apps`
         upgrade: # Hook name, corresponds to executable name
@@ -47,7 +47,7 @@ Say the user runs:
 $ snap set <snapname> username=foo password=bar
 ```
 
-The `configure` hook would be located within the snap at `snap/hooks/configure`.
+The `configure` hook would be located within the snap at `meta/hooks/configure`.
 An example of what it might contain is:
 
 ```bash
