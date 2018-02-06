@@ -63,4 +63,4 @@ Keep in mind that the core snap which now acts as the root file system is read o
 
 ## Preserving the mount namespace
 
-`snap-confine` prepares the mount namespace and then preserves it for subsequent runs of applications in the same snap. The prepared namespace is saved as a bind mounted `nsfs` (namespace file system) file in `/run/ns/snapd/$SNAP_NAME.mnt`. As with all files in `/run` the mount namespace is not preserved across system reboots.
+`snap-confine` prepares the mount namespace and then preserves it for subsequent runs of applications in the same snap. The prepared namespace is saved as a bind mounted `nsfs` (namespace file system) file in `/run/snapd/ns/$SNAP_NAME.mnt`. As with all files in `/run` the mount namespace is not preserved across system reboots.
