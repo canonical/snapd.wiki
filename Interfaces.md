@@ -461,13 +461,13 @@ to update UEFI capsule format firmware.
 
 ### gpg-keys
 
-Can read GnuPG user configuration, public and private keys (_2.30+_).
+Can read GnuPG user configuration, public and private keys (_2.31+_).
 
 * Auto-Connect: no
 
 ### gpg-public-keys
 
-Can read GnuPG non-sensitive user configuration and public keys (_2.30+_).
+Can read GnuPG non-sensitive user configuration and public keys (_2.31+_).
 
 * Auto-Connect: no
 
@@ -861,13 +861,13 @@ slot.
 
 ### ssh-keys
 
-Can read SSH user configuration, public and private keys (_2.30+_).
+Can read SSH user configuration, public and private keys (_2.31+_).
 
 * Auto-Connect: no
 
 ### ssh-public-keys
 
-Can read SSH non-sensitive user configuration and public keys (_2.30+_).
+Can read SSH non-sensitive user configuration and public keys (_2.31+_).
 
 * Auto-Connect: no
 
