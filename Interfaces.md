@@ -122,7 +122,7 @@ Can add users and change password. Suitable for administration tools.
 
 ### camera
 
-Can access the first video camera. Suitable for programs wanting to use
+Can access all video cameras. Suitable for programs wanting to use
 webcams.
 
 * Auto-Connect: no
