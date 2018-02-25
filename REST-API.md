@@ -117,7 +117,7 @@ Example:
 * `password-policy`: provided password doesn't meet system policy.
 * `snap-already-installed`: the requested snap is already installed.
 * `snap-not-installed`: the requested snap is not installed.
-* `snap-not-found`: the requested snap couldn't be found on the local system.
+* `snap-not-found`: the requested snap couldn't be found.
 * `snap-local`: the requested snap couldn't be found in the store.
 * `snap-needs-devmode`: the requested snap needs devmode to be installed.
 * `snap-needs-classic`: the requested snap needs classic confinement to be installed.
