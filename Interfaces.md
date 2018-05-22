@@ -227,10 +227,11 @@ Can access OpenGL hardware.
 
 ### optical-drive
 
-Can access the first optical drive in read-only mode. Suitable for CD/DVD
-playback.
+Can access the first optical drive. Suitable for CD/DVD playback (`write` added in (_2.33+_).
 
-* Auto-Connect: yes
+* Auto-Connect: by default, yes; when `write: true`, no
+* Attributes:
+    * write: true|false (defaults to ``false``)
 
 ### password-manager-service
 
