@@ -278,14 +278,15 @@ one another.
 
 ### wayland
 
-Can access compositors supporting the wayland protocol  (_2.28+_).
+Can access compositors providing the wayland protocol  (_2.28+_).
 
 * Auto-Connect: yes
 
 ### x11
 
-Can access the X server which gives privileged access to the user's session
-since X does not prevent eavesdropping or apps interfering with one another.
+Can access snaps providing the X server which typically gives privileged
+access to the user's session since X does not prevent eavesdropping or
+apps interfering with one another.
 
 * Auto-Connect: yes
 * Transitional: yes
