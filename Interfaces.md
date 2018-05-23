@@ -193,6 +193,9 @@ owned by the user to read/write/lock.
 
 * Auto-Connect: yes on classic (traditional distributions), no otherwise
 * Transitional: yes
+* Attributes:
+    * read (plug): optional, when set to 'all' allow reading non-hidden files
+      in home directories of all users as traditional file permissions allow.
 
 ### mpris
 
