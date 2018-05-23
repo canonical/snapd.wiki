@@ -196,6 +196,7 @@ owned by the user to read/write/lock.
 * Attributes:
     * read (plug): optional, when set to 'all' allow reading non-hidden files
       in home directories of all users as traditional file permissions allow.
+      (_2.33+_)
 
 ### mpris
 
