@@ -352,6 +352,7 @@ Example:
 
 * `channel`: the channel this snap is from.
 * `channels`: available channels to download. See below for fields. (only returned for searches with name parameter).
+* `common-ids`: common IDs used by the apps in this snap.
 * `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
 * `contact`: the method of contacting the developer.
 * `description`: snap description.
@@ -465,6 +466,7 @@ furthermore, `channels`, `download-size`, `screenshots`,`prices` and `tracks` ca
 
 * `name`: Name of the app, i.e. the name of the executable.
 * `aliases`: A list of alias names for this app (optional).
+* `common-id`: A common ID associated with this app (optional).
 * `daemon`: The type of daemon this app is. One of "simple", "forking", "oneshot", "dbus" or "notify" (optional, only applicable for daemons).
 * `desktop-file`: Path to desktop file for this app (optional).
 
