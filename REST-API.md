@@ -160,7 +160,8 @@ Example:
         "next": "",
         "schedule": ""
     },
-    "confinement": "strict"
+    "confinement": "strict",
+    "build-id": "efdd0b5e69b0742fa5e5bad0771df4d1df2459d1"
 }
 ```
 
@@ -176,6 +177,7 @@ Example:
 * `locations`: dict containing directory locations used by snapd (see below).
 * `refresh`: dict containing refresh times (optional, see below).
 * `confinement`: the level of confinement the system supports; either `strict` or `partial`.
+* `build-id`: a unique ID for this build of snapd.
 
 #### Location fields
 
