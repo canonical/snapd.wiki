@@ -593,7 +593,8 @@ level of the calling process and disable interrupts (_2.21+_).
 
 ### joystick
 
-Can access `/dev/input/js*` (_2.24+_) and `/dev/input/event*` (_2.34_) devices that udev marked with `ID_INPUT_JOYSTICK=1`. 
+Can access `/dev/input/js*` (_2.24+_) and `/dev/input/event*` (_2.33_)
+devices that are udev marked with `ID_INPUT_JOYSTICK=1`. 
 
 * Auto-Connect: no
 
