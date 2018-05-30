@@ -599,7 +599,7 @@ Can access `/dev/input/js*` (_2.24+_) and `/dev/input/event*` (_2.34_) devices t
 
 ### juju-client-observe
 
-Can access the user's `$HOME/.local/share/juju` (_2.34+_). 
+Can access the user's `$HOME/.local/share/juju` (_2.33+_). 
 
 * Auto-Connect: no
 
