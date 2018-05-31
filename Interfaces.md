@@ -413,6 +413,12 @@ printing.
 
 * Auto-Connect: no
 
+### daemon-notify
+
+Can access service manager for sending status changes (_2.33+_).
+
+* Auto-Connect: no
+
 ### dcdbas-control
 
 Can interact with the Dell Systems Management Base Driver which provides
@@ -551,6 +557,12 @@ the hidraw device to connect is specified during interface connection. Available
 hidraw devices for the system can be seen with `snap interfaces`. Once connected,
 the consuming snap can use the device via the path specified by the connected
 slot.
+
+### hostname-control
+
+Can configure system hostname (_2.33+_). 
+
+* Auto-Connect: no
 
 ### i2c
 
