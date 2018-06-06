@@ -403,6 +403,15 @@ Example:
 * Operation: sync
 * Return: list of snaps installed in this Ubuntu Core system, as for `/v2/find`.
 
+### Parameters:
+
+#### `select`
+
+Alter the results:
+
+* `all`: show all snaps installed.
+* `enabled`: show only enabled snaps (default).
+
 ### Response
 
 Example:
