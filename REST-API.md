@@ -407,10 +407,14 @@ Example:
 
 #### `select`
 
-Alter the results:
+Filter snaps to return information about:
 
 * `all`: show all snaps installed.
 * `enabled`: show only enabled snaps (default).
+
+#### `snaps`
+
+Return only information for the given snaps. Snap names are separated by commas.
 
 ### Response
 
