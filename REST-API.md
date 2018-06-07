@@ -409,8 +409,8 @@ Example:
 
 Filter snaps to return information about:
 
-* `all`: show all snaps installed.
-* `enabled`: show only enabled snaps (default).
+* `all`: show all snap revisions installed.
+* `enabled`: show only revisions of snaps that are active (default).
 
 #### `snaps`
 
