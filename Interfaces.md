@@ -452,6 +452,12 @@ Can configure network firewalling giving privileged access to networking.
 
 * Auto-Connect: no
 
+### dvb
+
+Can use all DVB (Digital Video Broadcasting) devices and APIs (_2.34+_).
+
+* Auto-Connect: no
+
 ### framebuffer
 
 Can use the universal framebuffer (/dev/fb[0-9]*, (_2.22+_)).
