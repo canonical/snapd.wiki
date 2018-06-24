@@ -310,6 +310,11 @@ Example:
       "license": "GPL-2.0+",
       "name": "moon-buggy",
       "private": false,
+      "publisher": {
+          "id": "dholbach",
+          "username": "dholbach",
+          "display-name": "Daniel Holbach"
+      },
       "resource": "/v2/snaps/moon-buggy",
       "revision": "11",
       "status": "available",
@@ -337,6 +342,11 @@ Example:
       "download-size": 1110016,
       "icon": "https://myapps.developer.ubuntu.com/site_media/appmedia/2015/10/http.png",
       "name": "http",
+      "publisher": {
+          "id": "chipaca",
+          "username": "chipaca",
+          "display-name": "John Lenton"
+      },
       "resource": "/v2/snaps/http",
       "revision": 14,
       "screenshots": [{url: "https://myapps.developer.ubuntu.com/site_media/appmedia/2015/10/screenshot.png", width: 800, height: 1280}],
@@ -356,7 +366,7 @@ Example:
 * `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
 * `contact`: the method of contacting the developer.
 * `description`: snap description.
-* `developer`: developer who created the snap.
+* `developer`: developer who created the snap (deprecated, use `username` from `publisher` instead).
 * `download-size`: how big the download will be in bytes.
 * `icon`: a url to the snap icon, possibly relative to this server.
 * `id`: unique ID for this snap.
@@ -364,6 +374,7 @@ Example:
 * `name`: the snap name.
 * `prices`: JSON object with properties named by ISO 4217 currency code. The values of the properties are numerics representing the cost in each currency. For free snaps, the "prices" property is omitted.
 * `private`: true if this snap is only available to its author.
+* `publisher`: publisher information, made up of an `id`, `username` and `display-name`.
 * `resource`: HTTP resource for this snap.
 * `revision`: a number representing the revision.
 * `screenshots`: JSON array of the screenshots for this snap. Each screenshot has a `url` field for the image and optionally `width` and `height` (in pixels).
