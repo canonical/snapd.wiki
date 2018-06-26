@@ -313,7 +313,7 @@ Example:
       "name": "moon-buggy",
       "private": false,
       "publisher": {
-          "id": "dholbach",
+          "id": "VpjZ7WSXe8QZPiS50MF2Js4SsBChBf",
           "username": "dholbach",
           "display-name": "Daniel Holbach"
       },
@@ -345,7 +345,7 @@ Example:
       "icon": "https://myapps.developer.ubuntu.com/site_media/appmedia/2015/10/http.png",
       "name": "http",
       "publisher": {
-          "id": "chipaca",
+          "id": "BCg5nG3DxIp20UXrnTSlJWw3wjHS7wKL",
           "username": "chipaca",
           "display-name": "John Lenton"
       },
