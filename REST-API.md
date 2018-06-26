@@ -156,9 +156,9 @@ Example:
         "snap-bin-dir": "/snap/bin"
     },
     "refresh": {
-        "last": "",
-        "next": "",
-        "schedule": ""
+        "last": "2018-06-26T08:45:00+12:00",
+        "next": "2018-06-26T16:43:00+12:00",
+        "timer": "00:00~24:00/4"
     },
     "confinement": "strict",
     "build-id": "efdd0b5e69b0742fa5e5bad0771df4d1df2459d1"
@@ -186,9 +186,11 @@ Example:
 
 #### Refresh fields
 
-* `last`: last time a refresh was performed.
+* `last`: last time a refresh was performed (optional).
 * `next`: next time a refresh will be performed.
-* `schedule`: scheduled that updates are being checked with.
+* `hold`: time that refreshes will be applied (optional, if missing then applied immediately).
+* `timer`: times that updates are checked for.
+* `schedule`: schedule that updates are being checked with (legacy, replaced with `timer`). 
 
 ## `POST /v2/login`
 
