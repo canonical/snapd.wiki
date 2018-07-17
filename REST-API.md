@@ -104,6 +104,7 @@ Example:
 
 * `message`: Description of the error, suitable for displaying to a user.
 * `kind`: Unique code for the error, to enable a snapd client to display appropriate behaviour (optional).
+* `value`: extra information on the error, typically a string for the snap name or an object with fields dependent on the kind (optional).
 
 #### Error kinds
 
@@ -118,13 +119,21 @@ Example:
 * `snap-already-installed`: the requested snap is already installed.
 * `snap-not-installed`: the requested snap is not installed.
 * `snap-not-found`: the requested snap couldn't be found.
+* `app-not-found`: the requested app couldn't be found.
 * `snap-local`: the requested snap couldn't be found in the store.
 * `snap-needs-devmode`: the requested snap needs devmode to be installed.
 * `snap-needs-classic`: the requested snap needs classic confinement to be installed.
 * `snap-needs-classic-system`: the requested snap can't be installed on the current system.
 * `snap-no-update-available`: the requested snap does not have an update available.
+* `snap-revision-not-available`: no snap revision available as specified.
+* `snap-channel-not-available`: no snap revision on specified channel. The `value` of the error is a rich object with requested `snap-name`, `action`, `channel`, `architecture`, and actually available `releases` as list of `{"architecture":... , "channel": ...}` objects.
+* `snap-architecture-not-available`: no snap revision on specified architecture. Value has the same format as for `snap-channel-not-available`:
+* `snap-change-conflict`: the requested operation would conflict with currently ongoing change. This is a temporary error. The error `value` is an object with optional fields `snap-name`, ̀change-kind` of the ongoing change.
+* `snap-not-a-snap`: the given snap or directory does not look like a snap.
 * `bad-query`: a bad query was provided.
 * `network-timeout`: a timeout occurred during the request.
+* `interfaces-unchanged`: the requested interfaces' operation would have no effect.
+* `option-not-found`: the given configuration option does not exist.
 
 ## `GET /`
 
