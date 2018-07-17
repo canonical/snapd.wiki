@@ -128,7 +128,7 @@ Example:
 * `snap-revision-not-available`: no snap revision available as specified.
 * `snap-channel-not-available`: no snap revision on specified channel. The `value` of the error is a rich object with requested `snap-name`, `action`, `channel`, `architecture`, and actually available `releases` as list of `{"architecture":... , "channel": ...}` objects.
 * `snap-architecture-not-available`: no snap revision on specified architecture. Value has the same format as for `snap-channel-not-available`:
-* `snap-change-conflict`: the requested operation would conflict with currently ongoing change. This is a temporary error. The error `value` is an object with optional fields `snap-name`, ̀change-kind` of the ongoing change.
+* `snap-change-conflict`: the requested operation would conflict with currently ongoing change. This is a temporary error. The error `value` is an object with optional fields `snap-name`, `change-kind` of the ongoing change.
 * `snap-not-a-snap`: the given snap or directory does not look like a snap.
 * `bad-query`: a bad query was provided.
 * `network-timeout`: a timeout occurred during the request.
