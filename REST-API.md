@@ -391,6 +391,7 @@ Example:
 * `screenshots`: JSON array of the screenshots for this snap. Each screenshot has a `url` field for the image and optionally `width` and `height` (in pixels).
 * `status`: can be either `available`, or `priced` (i.e. needs to be bought to become available).
 * `summary`: one-line summary.
+* `title`: human readable title for snap.
 * `tracks`: names of tracks that are available (ordered).
 * `type`: the type of snap; one of `app`, `kernel`, `gadget`, or `os`.
 * `version`: a string representing the version.
@@ -495,7 +496,7 @@ In addition to the fields described in `/v2/find`:
 * `tracking-channel`: the channel updates will be installed from.
 * `trymode`: `true` if the app was installed in try mode.
 
-furthermore, `channels`, `download-size`, `screenshots`,`prices` and `tracks` cannot occur in the output of `/v2/snaps`.
+furthermore, `channels`, `download-size`, `screenshots`,`prices`, `title` and `tracks` cannot occur in the output of `/v2/snaps`.
 
 #### App Fields
 
