@@ -390,8 +390,8 @@ Example:
 * `revision`: a number representing the revision.
 * `screenshots`: JSON array of the screenshots for this snap. Each screenshot has a `url` field for the image and optionally `width` and `height` (in pixels).
 * `status`: can be either `available`, or `priced` (i.e. needs to be bought to become available).
-* `tracks`: names of tracks that are available (ordered).
 * `summary`: one-line summary.
+* `tracks`: names of tracks that are available (ordered).
 * `type`: the type of snap; one of `app`, `kernel`, `gadget`, or `os`.
 * `version`: a string representing the version.
 
