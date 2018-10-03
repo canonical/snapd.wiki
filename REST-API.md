@@ -371,6 +371,7 @@ Example:
 
 #### Fields
 
+* `base`: the base snap this snap relies on (optional)
 * `channel`: the channel this snap is from.
 * `channels`: available channels to download. See below for fields. (only returned for searches with name parameter).
 * `common-ids`: common IDs used by the apps in this snap.
