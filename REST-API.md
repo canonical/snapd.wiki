@@ -493,6 +493,7 @@ In addition to the fields described in `/v2/find`:
 * `installed-size`: how much space the snap itself (not its data) uses.
 * `install-date`: the date and time when the snap was installed in RFC3339 UTC format.
 * `jailmode`: `true` if the app is currently installed in jail mode.
+* `mounted-from`: path the snap is mounted from,  which is a .snap file for installed snaps and a directory for snaps in try mode.
 * `status`: can be either `installed` or `active` (i.e. is current).
 * `tracking-channel`: the channel updates will be installed from.
 * `trymode`: `true` if the app was installed in try mode.
