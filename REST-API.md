@@ -32,26 +32,48 @@ X-Allow-Interaction: true
 
 ## Responses
 
-### Synchronous Response
-
-For a standard synchronous operation, the following JSON object is
-returned:
+For each request the following JSON object is returned:
 
 Example:
 ```javascript
 {
-    "type": "sync"
+    "type": "sync",
     "status-code": 200,
     "status": "OK",
-    "result": { "name": "value" }
+    "maintenance": { "kind": "system-restart", "message": "system is restarting" }
 }
 ```
 
 #### Fields
 
-* `type`: Always `sync`.
+* `type`: One of `sync`, `async` or `error`.
 * `status-code`: HTTP status code matching the HTTP status line.
 * `status`: HTTP reason phrase matching the HTTP status line.
+* `maintenance`: JSON object containing maintenance information (optional).
+
+#### Maintenance Fields
+
+* `type`: Type of maintenance message, one of `system-restart` or `daemon-restart`.
+* `message`: Test to show to user.
+
+### Synchronous Response
+
+For a standard synchronous operation, the following JSON object is returned:
+
+Example:
+```javascript
+{
+    "type": "sync",
+    "status-code": 200,
+    "status": "OK",
+    "result": { "name": "value" }，
+}
+```
+
+#### Fields
+
+In addition to the standard response fields the following can be present:
+
 * `result`: Result from the request. This can be any JSON structure and is commonly either an object or an array.
 
 ### Asynchronous Response
@@ -62,18 +84,17 @@ The request is assigned a change id, which can be checked by requesting `GET /v2
 Example:
 ```javascript
 {
-    "type": "async"
+    "type": "async",
     "status-code": 202,
     "status": "Accepted",
-    "change": "401"
+    "change": "401",
 }
 ```
 
 #### Fields
 
-* `type`: Always `async`.
-* `status-code`: HTTP status code matching the HTTP status line (always 202).
-* `status`: HTTP reason phrase matching the HTTP status line (always `Accepted`).
+In addition to the standard response fields the following can be present:
+
 * `change`: Id of the change in progress.
 
 ### Error Response
@@ -83,7 +104,7 @@ If a request cannot be completed, an error response is returned.
 Example:
 ```javascript
 {
-    "type": "error"
+    "type": "error",
     "status-code": 401,
     "status": "Unauthorized",
     "result": {
@@ -95,9 +116,8 @@ Example:
 
 #### Fields
 
-* `type`: Always `error`.
-* `status-code`: HTTP status code matching the HTTP status line.
-* `status`: HTTP reason phrase matching the HTTP status line.
+In addition to the standard response fields the following can be present:
+
 * `result`: Error information.
 
 #### Result Fields
