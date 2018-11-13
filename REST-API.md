@@ -136,6 +136,8 @@ Example:
 * `option-not-found`: the given configuration option does not exist.
 * `auth-cancelled`: authentication was cancelled by the user.
 * `snap-not-classic`: snap not compatible with classic mode.
+* `system-restart`: request cannot be completed due to system restarting.
+* `daemon-restart`: request cannot be completed due to snapd daemon restarting.
 
 ## `GET /`
 
