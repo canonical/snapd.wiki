@@ -134,6 +134,8 @@ Example:
 * `network-timeout`: a timeout occurred during the request.
 * `interfaces-unchanged`: the requested interfaces' operation would have no effect.
 * `option-not-found`: the given configuration option does not exist.
+* `auth-cancelled`: authentication was cancelled by the user.
+* `snap-not-classic`: snap not compatible with classic mode.
 
 ## `GET /`
 
