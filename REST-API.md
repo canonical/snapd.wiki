@@ -283,7 +283,7 @@ Example:
 * Return: list of snaps in the store that match the search term and
   that this system can handle.
 
-### Parameters:
+### Parameters
 
 #### `q`
 
@@ -449,7 +449,7 @@ Example:
 * Operation: sync
 * Return: list of snaps installed in this Ubuntu Core system, as for `/v2/find`.
 
-### Parameters:
+### Parameters
 
 #### `select`
 
@@ -617,6 +617,61 @@ Example:
 
 * `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
 * `channel`: From which channel to pull the new package (and track henceforth). Channels are a means to discern the maturity of a package or the software it contains, although the exact meaning is left to the application developer. One of `edge`, `beta`, `candidate`, and `stable` which is the default. (optional, only applicable when `action` is `install` or `refresh`).
+
+## `GET /v2/apps`
+
+* Description: List available apps.
+* Access: open
+* Operation: sync
+* Return: list of apps available
+
+### Parameters
+
+#### `select`
+
+Limit which apps are returned. One of:
+* `service`: Return only services.
+
+#### `names`
+
+Comma separated list of snaps to get apps for.
+
+### Response
+
+Example:
+```javascript
+[
+    {
+        "snap": "spotify",
+        "name": "spotify",
+        "desktop-file": "/path/to/file.desktop",
+    },
+    {
+        "snap": "lxd",
+        "name": "daemon",
+        "daemon": "simple",
+        "enabled": true,
+        "active": true,
+    }
+]
+```
+
+#### Fields
+
+* `snap`: the snap providing the app (optional)
+* `name`: the name of the app.
+* `desktop-file`: the desktop file for the app (optional).
+* `daemon`: the daemon type if a service (optional).
+* `enabled`: true if an enabled service (optional).
+* `active`: true if an active service (optional).
+* `common-id`: common ID associated with this app (optional).
+
+## `POST /v2/apps`
+
+* Description: ?.
+* Access: open
+* Operation: sync
+* Return: ?
 
 ## `GET /v2/snaps/[name]/conf`
 
@@ -1051,7 +1106,7 @@ See return from GET.
 
 Returns an array containing all the changes that have occurred. Changes are returned in the same form as `GET /v2/change/[id]`.
 
-### Parameters:
+### Parameters
 
 #### `select`
 
@@ -1187,7 +1242,7 @@ Example:
 * Operation: sync
 * Return: A sequence of log messages.
 
-### Parameters:
+### Parameters
 
 #### `n`
 
