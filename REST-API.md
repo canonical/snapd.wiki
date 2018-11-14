@@ -1160,7 +1160,7 @@ The result dict is keyed by snap names. Each snap entry is a dict of aliases key
 * Description: Modify aliases.
 * Access: authenticated
 * Operation: async
-* Return: Return: background operation or standard error.
+* Return: background operation or standard error.
 
 ### Request
 
@@ -1208,3 +1208,62 @@ Content-Type: application/json-seq
 <0x1E>{"timestamp":"2017-11-06T02:13:29.707407Z","message":"Thing occurred","sid":"service1","pid":"1000"}
 <0x1E>{"timestamp":"2017-11-06T02:13:29.708319Z","message":"Other thing occurred","sid":"service1","pid":"1000"}
 ```
+
+## `GET /v2/warnings`
+
+* Description: Get the warnings in snapd.
+* Access: open
+* Operation: sync
+* Return: List containing the warning messages
+
+### Response
+
+Example:
+```javascript
+[
+    {
+        "message": "hello world",
+        "first-seen": "2017-01-23T12:00:44.806931498+13:00",
+        "last-seen": "2017-01-23T12:00:44.806931498+13:00"
+    },
+    {
+        "message": "hello again",
+        "first-seen": "2017-01-23T12:00:44.806931498+13:00",
+        "last-seen": "2017-01-23T12:00:44.806931498+13:00",
+        "delete-after": "1h30m"
+    },
+]
+```
+
+#### Warning Fields
+
+* `message`: Message for this warning.
+* `first-seen`: The first time one of these messages was created in RFC3339 UTC format.
+* `last-seen`: The last time one of these messages was created in RFC3339 UTC format.
+* `last-shown`: The last time one of these messages was shown to the user in RFC3339 UTC format (optional).
+* `delete-after`: How much time since one of these was last seen should we drop the message (optional).
+* `repeat-after`: How much time since one of these was last shown should we repeat it (optional).
+
+The durations are in the form "72h3m0.5s" or "1us" or "1ns".
+
+## `POST /v2/warnings`
+
+* Description: Respond to warnings.
+* Access: authenticated
+* Operation: sync
+* Return: 200 OK or an error.
+
+### Request
+
+Example:
+```javascript
+{
+    "action": "okay",
+    "timestamp": "2017-01-23T12:00:44.806931498+13:00"
+}
+```
+
+#### Fields
+
+* `action`: Must be `okay`.
+* `timestamp`: time to clear warnings before in RFC3339 UTC format.
