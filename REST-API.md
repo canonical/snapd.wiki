@@ -365,7 +365,8 @@ Example:
               "version": "4.6692016",
               "channel": "stable",
               "epoch": "0",
-              "size": 1110016
+              "size": 1110016,
+              "released-at": "2017-05-17T21:18:31.267647Z"
           }
       },
       "confinement": "strict",
@@ -424,6 +425,7 @@ Example:
 * `channel`: the channel this snap is from.
 * `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
 * `epoch`: ?. Must be in the form of an integer.
+* `released-at`: date this revision was released into the channel in RFC3339 UTC format.
 * `revision`: a number representing the revision in this channel.
 * `size`: how big the download will be in bytes.
 * `version`: a string representing the version in this channel.
