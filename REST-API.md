@@ -271,7 +271,7 @@ Example:
 ## `POST /v2/logout`
 
 * Description: Log user out of the store.
-* Access: root
+* Access: authenticated
 * Operation: sync
 * Return: 200 OK or an error.
 
@@ -670,15 +670,34 @@ Example:
 
 ## `POST /v2/apps`
 
-* Description: ?.
-* Access: open
-* Operation: sync
-* Return: ?
+* Description: Modify attributes of applications.
+* Access: authenticated
+* Operation: async
+* Return: Background operation or standard error.
+
+### Request
+
+Example:
+```javascript
+{
+    "action": "stop",
+    "names": ["lxd"]
+}
+```
+
+#### Fields
+
+* `names`: a list of names of snaps (e.g. `multipass`, meaning "all apps in this snap") or apps (e.g. `multipass.multipassd`) to operate on. Cannot be empty.
+* `action`: The action to perform. Must be one of `stop`, `start`, or `restart`. As these actions only work for services, the `names` given must resolve to at least one service.
+* `enable`: a boolean (optional, defaults to `false`), when `action` is `start`, arranges to have the service start at system start.
+* `disable`: a boolean (optional, defaults to `false`), when `action` is `stop`, arranges to no longer start the service at system start.
+* `reload`: a boolean (optional, defaults to `false`), when `action` is `restart`, try to reload the service instead of restarting, if it supports it -- otherwise, restart.
+
 
 ## `GET /v2/snaps/[name]/conf`
 
 * Description: Configuration details for an installed snap.
-* Access: root
+* Access: authenticated
 * Operation: sync
 * Return: JSON map of configuration keys and values.
 
@@ -692,7 +711,7 @@ Request the configuration values corresponding to the specific keys
 ## `PUT /v2/snaps/[name]/conf`
 
 * Description: Set the configuration details for an installed snap.
-* Access: root
+* Access: authenticated
 * Operation: async
 * Return: Background operation or standard error.
 
@@ -775,7 +794,7 @@ Note, to determine the boundary between assertions the headers need to be decode
 ## `POST /v2/assertions`
 
 * Description: Tries to add an assertion to the system assertion database.
-* Authorization: root
+* Authorization: authenticated
 * Operation: sync
 * Return: 200 OK or an error
 
