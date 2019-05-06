@@ -820,56 +820,68 @@ sign-key-sha3-384: <key>
 
 ## `GET /v2/interfaces`
 
-* Description: Get all the plugs, slots and their connections.
+* Description: Get the available interfaces and associated metadata.
 * Access: authenticated
 * Operation: sync
-* Return: an object with two arrays of plugs, slots and their connections.
+* Return: an array of interface information
 
-### Response
+### Parameters
+
+#### `select`
+
+Set to `all` to get all interfaces or `connected` to only return connected interfaces. If this parameter is omitted then the call returns the legacy format of an object containing all the connected plugs and slots in the same format as `GET /v2/connections` (no interface metadata is returned).
+
+#### slots
+
+If `true`, then slot information is returned.
+
+#### plugs
+
+If `true`, then plug information is returned.
+
+#### doc
+
+If `true` then interface documentation is returned.
+
+#### names
+
+If given, then only interfaces that match the comma separated names are returned.
 
 Example:
 ```javascript
-{
-    "slots": [
-        {
-            "snap":  "canonical-pi2",
-            "slot":  "pin-13",
-            "interface":  "bool-file",
-            "label": "Pin 13",
-            "connections": [
-                {"snap": "keyboard-lights", "plug": "capslock-led"}
-            ]
-        },
-        {
-            "snap":  "canonical-pi2",
-            "slot":  "port-0",
-            "interface":  "serial-port",
-            "label": "Serial Port 0",
-            "attrs": {"path": "/dev/ttyS0"}
-        }
-    ],
-    "plugs": [
-        {
-            "snap":  "keyboard-lights",
-            "plug":  "capslock-led",
-            "interface": "bool-file",
-            "label": "Capslock indicator LED",
-            "connections": [
-                {"snap": "canonical-pi2", "slot": "pin-13"}
-            ]
-        }
-    ]
-}
-```
+[
+    {
+        "name": "content",
+        "summary": "allows sharing code and data with other snaps"
+        "plugs": [
+            { "snap": "foo", "plug": "foo-data" }
+        ]
+    },
+    {
+        "name": "home",
+        "summary": "allows access to non-hidden files in the home directory",
+        "plugs": [
+            { "snap": "foo", "plug": "home" }
+        ]
+    },
+    {
+        "name": "network-control",
+        "summary": "allows configuring networking and network namespaces"
+        "plugs": [
+            { "snap": "foo", "plug": "network-control" }
+        ]
+    }
+]
 
-#### Fields for plugs / slots
+#### Fields
 
-* `snap`: The snap this plug / slot is part of.
-* `plug` or `slot`: The name of this plug / slot.
-* `interface`: The interface this plug / slot uses.
-* `attrs`: Dict containing attributes for the interface in use. Attributes values can be of any type, e.g. boolean, strings etc.
-* `label`: Human readable description of plug / slot.
-* `connections`: List of current slots / plugs that are connected to this. Each connection contains the name of the snap and the connected slot / plug.
+* `name`: Name of interface.
+* `summary`: Human-readable summary of interface (optional).
+* `doc-url`: URL to further documentation (optional).
+* `plugs`: Plugs using this interface (only if using `plugs=true`).
+* `slots`: Plugs using this interface (only if using `slots=true`).
+
+
 
 ## `POST /v2/interfaces`
 
@@ -967,8 +979,17 @@ Example:
 
 * `established`: Array of connections made with slots and plugs.
 * `undesired`: Array of connections that have been manually disconnected. These connections would otherwise be automatically made.
-* `plugs`: Array of connected plugs. In the same format as `GET /v2/interfaces`.
-* `slots`: Array of connected slots. In the same format as `GET /v2/interfaces`.
+* `plugs`: Array of connected plugs.
+* `slots`: Array of connected slots.
+
+#### Fields for plugs / slots
+
+* `snap`: The snap this plug / slot is part of.
+* `plug` or `slot`: The name of this plug / slot.
+* `interface`: The interface this plug / slot uses.
+* `attrs`: Dict containing attributes for the interface in use. Attributes values can be of any type, e.g. boolean, strings etc.
+* `label`: Human readable description of plug / slot.
+* `connections`: List of current slots / plugs that are connected to this. Each connection contains the name of the snap and the connected slot / plug.
 
 #### Connection fields
 
