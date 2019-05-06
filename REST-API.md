@@ -893,6 +893,93 @@ Example:
 * `plugs`: Array of plugs to connect. Each plug is referred to by the `snap` it is part of and the name of the `plug`.
 * `slots`: Array of slots to connect to. Each slot is referred to by the `snap` it is part of and the name of the `slot`.
 
+## `GET /v2/connections`
+
+* Description: Get all the interface connections.
+* Access: authenticated
+* Operation: sync
+* Return: connection status of plugs and slots
+
+Example:
+```javascript
+{
+    "established": [
+        {
+            "slot": { "snap": "core", "slot": "home" },
+            "plug": { "snap": "foo", "plug": "home" },
+            "interface": "home",
+        },
+        {
+            "slot": { "snap": "core", "slot": "network-control" },
+            "plug": { "snap": "foo", "plug": "network-control" },
+            "interface": "network-control",
+            "manual": true
+        }
+    ],
+    "undesired": [
+        {
+            "slot": { "snap": "core", "slot": "foo-data" },
+            "plug": { "snap": "foo", "plug": "foo-data" },
+            "interface": "content",
+            "manual": true
+        }
+    ],
+    "plugs": [
+        {
+            "snap": "foo",
+            "slot": "home",
+            "interface": "home",
+            "connections": [
+                { "snap": "core", "slot": "home" }
+            ]
+        },
+        {
+            "snap": "foo",
+            "slot": "network-control",
+            "interface": "network-control",
+            "connections": [
+                { "snap": "core", "slot": "network-control" }
+            ]
+        }
+    ],
+    "slots": [
+        {
+            "snap": "core",
+            "slot": "home",
+            "interface": "home",
+            "connections": [
+                { "snap": "foo", "plug": "home" }
+            ]
+        },
+        {
+            "snap": "core",
+            "slot": "network-control",
+            "interface": "network-control",
+            "connections": [
+                { "snap": "foo", "plug": "network-control" }
+            ]
+        }
+    ]
+}
+```
+
+#### Fields
+
+* `established`: Array of connections made with slots and plugs.
+* `undesired`: Array of connections that have been manually disconnected. These connections would otherwise be automatically made.
+* `plugs`: Array of connected plugs. In the same format as `GET /v2/interfaces`.
+* `slots`: Array of connected slots. In the same format as `GET /v2/interfaces`.
+
+#### Connection fields
+
+* `slot`: Snap and slot name connected.
+* `plug`: Plug and slot name connected.
+* `interface`: Name of interface in use.
+* `manual`: Set to `true` if this interface was manually connected by a user.
+* `gadget`: Set to `true` if this interface was connected by the gadget snap.
+* `slot-attrs`: Object of slot attributes for this connection.
+* `plug-attrs`: Object of plug attributes for this connection.
+
 ## `POST /v2/buy`
 
 * Description: Buy the specified snap.
