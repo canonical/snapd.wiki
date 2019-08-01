@@ -558,6 +558,7 @@ Example:
 * `ignore-validation`: Ignore validation by other snaps blocking the refresh if `true` (optional, only applicable with `action` set to `refresh`).
 * `jailmode`: Put snap in enforced confinement mode if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
 * `revision`: Revision to install (optional, only applicable with `action` set to `install`, `refresh` or `revert`. Not allowed when more than one snap requested).
+* `purge`: Don't save a snapshot the snaps data when removing if set to `true` (optional, only applicable with `action` set to `remove`).
 * `snaps`: Array of snap names to perform action on (optional, interpreted as all snaps if not present for a refresh).
 
 ### Sideload Request
