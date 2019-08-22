@@ -382,7 +382,7 @@ Example:
           "display-name": "John Lenton"
       },
       "resource": "/v2/snaps/http",
-      "revision": 14,
+      "revision": "14",
       "screenshots": [{url: "https://myapps.developer.ubuntu.com/site_media/appmedia/2015/10/screenshot.png", width: 800, height: 1280}],
       "status": "available",
       "summary": "HTTPie in a snap",
@@ -411,7 +411,7 @@ Example:
 * `private`: true if this snap is only available to its author.
 * `publisher`: publisher information, made up of an `id`, `username` and `display-name`.
 * `resource`: HTTP resource for this snap.
-* `revision`: a number representing the revision.
+* `revision`: a number representing the revision, as a base 10 string.
 * `screenshots`: JSON array of the screenshots for this snap. Each screenshot has a `url` field for the image and optionally `width` and `height` (in pixels).
 * `status`: can be either `available`, or `priced` (i.e. needs to be bought to become available).
 * `summary`: one-line summary.
@@ -426,7 +426,7 @@ Example:
 * `confinement`: the confinement requested by the snap itself; one of `strict`, `classic` or `devmode`.
 * `epoch`: ?. Must be in the form of an integer.
 * `released-at`: date this revision was released into the channel in RFC3339 UTC format.
-* `revision`: a number representing the revision in this channel.
+* `revision`: a number representing the revision in this channel, as a base 10 string.
 * `size`: how big the download will be in bytes.
 * `version`: a string representing the version in this channel.
 
