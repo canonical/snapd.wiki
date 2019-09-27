@@ -419,6 +419,7 @@ Example:
 * `tracks`: names of tracks that are available (ordered).
 * `type`: the type of snap; one of `app`, `kernel`, `gadget`, or `os`.
 * `version`: a string representing the version.
+* `website`: website for this snap.
 
 #### Channel Fields
 
