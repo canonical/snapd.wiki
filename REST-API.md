@@ -553,13 +553,6 @@ Example:
 #### Fields
 
 * `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, `disable` or `switch`.
-* `channel`: Channel to install from (optional, only applicable with `action` set to `install`, `refresh`, or `switch`).
-* `classic` Put snap in classic mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`).
-* `devmode` Put snap in development mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
-* `ignore-validation`: Ignore validation by other snaps blocking the refresh if `true` (optional, only applicable with `action` set to `refresh`).
-* `jailmode`: Put snap in enforced confinement mode if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`. Not allowed when more than one snap requested).
-* `revision`: Revision to install (optional, only applicable with `action` set to `install`, `refresh` or `revert`. Not allowed when more than one snap requested).
-* `purge`: Don't save a snapshot the snap's data when removing if set to `true` (optional, only applicable with `action` set to `remove`).
 * `snaps`: Array of snap names to perform action on (optional, interpreted as all snaps if not present for a refresh).
 
 ### Sideload Request
@@ -621,6 +614,12 @@ Example:
 
 * `action`: Either `install`, `refresh`, `remove`, `revert`, `enable`, or `disable`.
 * `channel`: From which channel to pull the new package (and track henceforth). Channels are a means to discern the maturity of a package or the software it contains, although the exact meaning is left to the application developer. One of `edge`, `beta`, `candidate`, and `stable` which is the default. (optional, only applicable when `action` is `install` or `refresh`).
+* `classic` Put snap in classic mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`).
+* `devmode` Put snap in development mode and disable security confinement if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`).
+* `ignore-validation`: Ignore validation by other snaps blocking the refresh if `true` (optional, only applicable with `action` set to `refresh`).
+* `jailmode`: Put snap in enforced confinement mode if `true` (optional, only applicable with `action` set to `install`, `refresh`, `revert`).
+* `revision`: Revision to install (optional, only applicable with `action` set to `install`, `refresh` or `revert`).
+* `purge`: Don't save a snapshot the snap's data when removing if set to `true` (optional, only applicable with `action` set to `remove`).
 
 ## `GET /v2/apps`
 
