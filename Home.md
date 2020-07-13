@@ -1,3 +1,3 @@
-This wiki is obsolete and all content in here will be gradually moved into the forum:
+This wiki is obsolete.
 
-https://forum.snapcraft.io 
+Its content has moved to https://forum.snapcraft.io for general topics, and https://forum.snapcraft.io/c/doc for documentation. 
