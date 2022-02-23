@@ -1,1 +1,1 @@
-[violethaze74](https://launchpad.net/~lmd-jazzededtech)This is the snapd wiki, feel free to edit!
+[violethaze74](https://launchpad.net/~lmd-jazzededtech)This is the snapd wiki, feel free!
